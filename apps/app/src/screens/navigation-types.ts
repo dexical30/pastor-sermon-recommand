@@ -1,8 +1,11 @@
-import { NativeStackScreenProps } from "@react-navigation/native-stack";
+import { NavigatorScreenParams } from "@react-navigation/native";
+import { AuthStackParamList } from "./auth/navigation-types";
+import { DebugStackParamList } from "./debug/navigation-types";
+import { PastorStackParamList } from "./pastor/navigation-types";
 
 export type RootStackParamList = {
-  Auth: undefined;
+  debug: NavigatorScreenParams<DebugStackParamList>;
+  auth: NavigatorScreenParams<AuthStackParamList>;
+  pastor: NavigatorScreenParams<PastorStackParamList>;
 };
 
-export type RootStackScreenProps<T extends keyof RootStackParamList> =
-  NativeStackScreenProps<RootStackParamList, T>;

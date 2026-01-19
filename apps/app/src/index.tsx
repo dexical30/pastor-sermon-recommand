@@ -1,20 +1,13 @@
-import { NavigationContainer } from "@react-navigation/native";
 import { registerRootComponent } from "expo";
+import App from "./App";
 import constants from "./constants/constnats";
-import Router from "./screens/Router";
-
-function App() {
-  return (
-    <NavigationContainer>
-      <Router />
-    </NavigationContainer>
-  );
-}
 
 let AppEntryPoint = App;
 
-console.log("constants.isStorybookEnabled", constants.isStorybookEnabled);
-
+/**
+ * storybook 모드인 경우 스토리북 앱을 사용
+ * 그 외의 경우 앱 앱을 사용
+ */
 if (constants.isStorybookEnabled) {
   AppEntryPoint = require("../.rnstorybook").default;
 }

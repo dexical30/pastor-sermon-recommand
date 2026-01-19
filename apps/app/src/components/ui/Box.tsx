@@ -1,4 +1,5 @@
-import { StyleSheet, View, ViewProps } from "react-native";
+import { View, ViewProps } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 
 export interface BoxProps extends ViewProps {
   flex?: number;
