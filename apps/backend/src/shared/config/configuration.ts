@@ -28,6 +28,15 @@ export default async () => {
       gemini: {
         apiKey: process.env.SERVER_GEMINI_API_KEY!,
       },
+      openai: process.env.SERVER_OPENAI_API_KEY
+        ? {
+            apiKey: process.env.SERVER_OPENAI_API_KEY,
+          }
+        : undefined,
+    },
+    embedding: {
+      dbPath: process.env.SERVER_EMBEDDING_DB_PATH,
+      model: process.env.SERVER_EMBEDDING_MODEL,
     },
   });
 };

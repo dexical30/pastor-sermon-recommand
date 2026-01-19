@@ -38,9 +38,21 @@ export const aiSchema = z.object({
   gemini: z.object({
     apiKey: z.string(),
   }),
+  openai: z
+    .object({
+      apiKey: z.string(),
+    })
+    .optional(),
 });
 
 export type AiSchema = z.infer<typeof aiSchema>;
+
+export const embeddingSchema = z.object({
+  dbPath: z.string().optional(),
+  model: z.string().optional(),
+});
+
+export type EmbeddingSchema = z.infer<typeof embeddingSchema>;
 
 // 전체 환경변수 스키마
 export const envSchema = z.object({
@@ -51,6 +63,7 @@ export const envSchema = z.object({
   auth: authSchema,
   storage: storageSchema,
   ai: aiSchema,
+  embedding: embeddingSchema.optional(),
 });
 
 export type EnvSchema = z.infer<typeof envSchema>;
