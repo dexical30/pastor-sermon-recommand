@@ -1,0 +1,79 @@
+
+
+// 설교 모델
+model Sermon {
+  id Int @id @default(autoincrement())
+
+  title String
+  description String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  pastorId Int
+  pastor Pastor @relation(fields: [pastorId], references: [id])
+
+  media SermonMedia?
+  chunks SermonChunk[]
+  timelines SermonTimeline[]
+
+  @@map("sermon")
+}
+
+enum MediaType {
+  YOUTUBE
+}
+
+// 셜교 에셋
+model SermonMedia {
+  id Int @id @default(autoincrement())
+
+  sermonId Int @unique
+  sermon Sermon @relation(fields: [sermonId], references: [id], onDelete: Cascade)
+
+  mediaType MediaType
+  mediaUrl String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  @@map("sermon_media")
+}
+
+// whisper 모델로 생성된 오디오 파일의 타임라인 모델
+model SermonTimeline {
+  id Int @id @default(autoincrement())
+
+  sermonId Int
+  sermon Sermon @relation(fields: [sermonId], references: [id])
+
+  startAt Int
+  endAt Int
+
+  text String
+  confidence Float
+
+  createdAt DateTime @default(now())
+
+  @@map("sermon_timeline")
+}
+
+model SermonChunk {
+
+  id Int @id @default(autoincrement())
+
+  startAt Int
+  endAt Int
+  text String
+
+  sermonId Int
+  sermon Sermon @relation(fields: [sermonId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  @@map("sermon_chunk")
+}

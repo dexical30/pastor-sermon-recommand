@@ -1,0 +1,7 @@
+appId: com.example.expoapp
+---
+- launchApp
+- tapOn: "Alert"
+- tapOn:
+    id: "open-alert-button"
+- takeScreenshot: ./screenshots/AlertScreen.png

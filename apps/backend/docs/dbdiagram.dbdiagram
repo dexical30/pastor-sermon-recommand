@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "darkMode": true,
+  "gridEnabling": false,
+  "detailLevel": "All",
+  "tablePositions": [
+    {
+      "name": "user",
+      "schemaName": "public",
+      "x": 12,
+      "y": 12
+    },
+    {
+      "name": "auth_socials",
+      "schemaName": "public",
+      "x": 502.2392578125,
+      "y": 12
+    },
+    {
+      "name": "feed",
+      "schemaName": "public",
+      "x": 416.0591438757924,
+      "y": 223.56902670892745
+    },
+    {
+      "name": "feed_assets",
+      "schemaName": "public",
+      "x": 818.4303419409605,
+      "y": 140.8922134833222
+    }
+  ],
+  "tableGroupCollapseStates": [],
+  "stickyNoteLayouts": [],
+  "referencePaths": []
+}

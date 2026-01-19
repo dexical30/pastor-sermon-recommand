@@ -1,0 +1,17 @@
+
+
+model Pastor {
+  id Int @id @default(autoincrement())
+
+  name String
+  thunbnail String
+  description String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  sermons Sermon[]
+
+  @@map("pastor")
+}

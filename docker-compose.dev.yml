@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: churchpastor-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: churchpastor
+      POSTGRES_PASSWORD: churchpastor
+      POSTGRES_DB: churchpastor
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U churchpastor -d churchpastor"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7
+    container_name: churchpastor-redis
+    ports:
+      - "6379:6379"
+
+  # rabbitmq:
+  #   image: rabbitmq:3-management
+  #   container_name: churchpastor-rabbitmq
+  #   ports:
+  #     - "5672:5672"
+  #     - "15672:15672" # management UI
+  #   environment:
+  #     RABBITMQ_DEFAULT_USER: churchpastor
+  #     RABBITMQ_DEFAULT_PASS: churchpastor
+
+volumes:
+  pg_data:

@@ -1,0 +1,56 @@
+import { z } from "zod";
+import ms, { StringValue } from "ms";
+
+const msValue = z.custom<StringValue>((val) => ms(val as StringValue));
+
+export const databaseSchema = z.object({
+  host: z.string(),
+  port: z.number().int().positive(),
+});
+
+export const redisSchema = z.object({
+  host: z.string(),
+  port: z.number().int().positive(),
+});
+
+export type DatabaseSchema = z.infer<typeof databaseSchema>;
+export type RedisSchema = z.infer<typeof redisSchema>;
+
+export const authSchema = z.object({
+  rounds: z.number().int().positive(),
+  jwt: z.object({
+    secret: z.string(),
+    accessTokenExpiresIn: msValue,
+    refreshTokenExpiresIn: msValue,
+  }),
+});
+
+export type AuthSchema = z.infer<typeof authSchema>;
+
+export const storageSchema = z.object({
+  driver: z.enum(["local", "s3"]),
+  url: z.string(),
+});
+
+export type StorageSchema = z.infer<typeof storageSchema>;
+
+export const aiSchema = z.object({
+  gemini: z.object({
+    apiKey: z.string(),
+  }),
+});
+
+export type AiSchema = z.infer<typeof aiSchema>;
+
+// 전체 환경변수 스키마
+export const envSchema = z.object({
+  rootUrl: z.string(),
+  port: z.number().int().positive(),
+  database: databaseSchema,
+  redis: redisSchema,
+  auth: authSchema,
+  storage: storageSchema,
+  ai: aiSchema,
+});
+
+export type EnvSchema = z.infer<typeof envSchema>;
