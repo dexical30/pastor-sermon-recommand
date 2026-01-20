@@ -9,6 +9,7 @@ import {
   SearchQueryDto,
   SearchResultDto,
 } from "./dto";
+import { SummaryDto } from "./dto/summary.dto";
 
 interface VectorSearchResult {
   id: number;
@@ -246,6 +247,15 @@ ${question}`,
     };
   }
 
+  async getSummaries(sermonId: number): Promise<{ summaries: SummaryDto[] }> {
+    const summaries = await this.prisma.sermonSummary.findMany({
+      where: { sermonId },
+    });
+    return {
+      summaries: summaries.map((summary) => this.toSummaryDto(summary)),
+    };
+  }
+
   /**
    * ms를 시:분:초 형식으로 변환
    */
@@ -258,5 +268,16 @@ ${question}`,
       return `${hours}:${String(minutes % 60).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
     }
     return `${minutes}:${String(seconds % 60).padStart(2, "0")}`;
+  }
+
+  private toSummaryDto(summary: any): SummaryDto {
+    return {
+      id: summary.id,
+      sermonId: summary.sermonId,
+      summary: summary.summary,
+      startAt: summary.startAt,
+      endAt: summary.endAt,
+      summaryType: summary.summaryType,
+    };
   }
 }

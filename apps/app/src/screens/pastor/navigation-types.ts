@@ -2,7 +2,9 @@ import { NativeStackScreenProps } from "@react-navigation/native-stack";
 
 export type PastorStackParamList = {
   home: undefined;
-  detail: undefined;
+  detail: {
+    sermonId: number;
+  };
   talk: {
     sermonId: number;
   };

@@ -2,7 +2,7 @@
 
 import type { Client, Options as Options2, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AuthControllerLoginData, AuthControllerLoginResponses, AuthControllerMeData, AuthControllerMeResponses, ChatControllerAskData, ChatControllerAskResponses, ChatControllerGetChunkByIdData, ChatControllerGetChunkByIdResponses, ChatControllerGetChunksData, ChatControllerGetChunksResponses, ChatControllerSearchData, ChatControllerSearchResponses, UserControllerCreateData, UserControllerCreateResponses, UserControllerFindAllData, UserControllerFindAllResponses, UserControllerFindOneData, UserControllerFindOneResponses, UserControllerRemoveData, UserControllerRemoveResponses, UserControllerUpdateData, UserControllerUpdateResponses } from './types.gen';
+import type { AuthControllerLoginData, AuthControllerLoginResponses, AuthControllerMeData, AuthControllerMeResponses, ChatControllerAskData, ChatControllerAskResponses, ChatControllerGetChunkByIdData, ChatControllerGetChunkByIdResponses, ChatControllerGetChunksData, ChatControllerGetChunksResponses, ChatControllerGetSummariesData, ChatControllerGetSummariesResponses, ChatControllerSearchData, ChatControllerSearchResponses, UserControllerCreateData, UserControllerCreateResponses, UserControllerFindAllData, UserControllerFindAllResponses, UserControllerFindOneData, UserControllerFindOneResponses, UserControllerRemoveData, UserControllerRemoveResponses, UserControllerUpdateData, UserControllerUpdateResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean> = Options2<TData, ThrowOnError> & {
     /**
@@ -99,3 +99,8 @@ export const chatControllerAsk = <ThrowOnError extends boolean = false>(options:
 export const chatControllerGetChunks = <ThrowOnError extends boolean = false>(options: Options<ChatControllerGetChunksData, ThrowOnError>) => (options.client ?? client).get<ChatControllerGetChunksResponses, unknown, ThrowOnError>({ url: '/api/v1/chat/chunks', ...options });
 
 export const chatControllerGetChunkById = <ThrowOnError extends boolean = false>(options: Options<ChatControllerGetChunkByIdData, ThrowOnError>) => (options.client ?? client).get<ChatControllerGetChunkByIdResponses, unknown, ThrowOnError>({ url: '/api/v1/chat/chunks/{id}', ...options });
+
+/**
+ * 설교 요약 목록 조회
+ */
+export const chatControllerGetSummaries = <ThrowOnError extends boolean = false>(options: Options<ChatControllerGetSummariesData, ThrowOnError>) => (options.client ?? client).get<ChatControllerGetSummariesResponses, unknown, ThrowOnError>({ url: '/api/v1/chat/summaries/{sermonId}', ...options });

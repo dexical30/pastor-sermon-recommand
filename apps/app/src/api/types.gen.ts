@@ -233,6 +233,40 @@ export type AskResultDto = {
     question: string;
 };
 
+export type SummaryDto = {
+    /**
+     * 요약 ID
+     */
+    id: number;
+    /**
+     * 설교 ID
+     */
+    sermonId: number;
+    /**
+     * 요약 내용
+     */
+    summary: string;
+    /**
+     * 시작 시간 (ms)
+     */
+    startAt: number;
+    /**
+     * 종료 시간 (ms)
+     */
+    endAt: number;
+    /**
+     * 요약 타입
+     */
+    summaryType: string;
+};
+
+export type SummaryResultDto = {
+    /**
+     * 요약 목록
+     */
+    summaries: Array<SummaryDto>;
+};
+
 export type UserControllerFindAllData = {
     body?: never;
     path?: never;
@@ -387,3 +421,18 @@ export type ChatControllerGetChunkByIdResponses = {
 };
 
 export type ChatControllerGetChunkByIdResponse = ChatControllerGetChunkByIdResponses[keyof ChatControllerGetChunkByIdResponses];
+
+export type ChatControllerGetSummariesData = {
+    body?: never;
+    path: {
+        sermonId: string;
+    };
+    query?: never;
+    url: '/api/v1/chat/summaries/{sermonId}';
+};
+
+export type ChatControllerGetSummariesResponses = {
+    200: SummaryResultDto;
+};
+
+export type ChatControllerGetSummariesResponse = ChatControllerGetSummariesResponses[keyof ChatControllerGetSummariesResponses];

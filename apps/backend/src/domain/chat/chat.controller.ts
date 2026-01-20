@@ -17,6 +17,7 @@ import {
   SearchQueryDto,
   SearchResultDto,
 } from "./dto";
+import { SummaryResultDto } from "./dto/summary.dto";
 
 @ApiTags("Chat")
 @Controller("chat")
@@ -61,5 +62,15 @@ export class ChatController {
       throw new NotFoundException(`Chunk with ID ${id} not found`);
     }
     return chunk;
+  }
+
+  @Get("summaries/:sermonId")
+  @Public()
+  @ApiOkResponse({ type: SummaryResultDto })
+  @ApiOperation({ summary: "설교 요약 목록 조회" })
+  async getSummaries(
+    @Param("sermonId") sermonId: string
+  ): Promise<SummaryResultDto> {
+    return await this.chatService.getSummaries(Number(sermonId));
   }
 }

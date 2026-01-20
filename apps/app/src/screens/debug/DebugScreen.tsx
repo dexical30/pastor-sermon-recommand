@@ -20,7 +20,7 @@ const navigationItems: NavigationItem[] = [
   { id: "auth-signup", title: "Signup", category: "auth", screen: "signup" },
   // Pastor Screens
   { id: "pastor-home", title: "Home", category: "pastor", screen: "home" },
-  { id: "pastor-detail", title: "Detail", category: "pastor", screen: "detail" },
+  { id: "pastor-detail", title: "Detail", category: "pastor", screen: "detail", params: { sermonId: 1 } },
   { id: "pastor-talk", title: "Talk", category: "pastor", screen: "talk", params: { sermonId: 1 } },
 ];
 
