@@ -4,10 +4,10 @@ export class ChunkDto {
   @ApiProperty({ description: "청크 ID" })
   id: number;
 
-  @ApiProperty({ description: "시작 시간 (초)" })
+  @ApiProperty({ description: "시작 시간 (ms)" })
   start: number;
 
-  @ApiProperty({ description: "종료 시간 (초)" })
+  @ApiProperty({ description: "종료 시간 (ms)" })
   end: number;
 
   @ApiProperty({ description: "텍스트 내용" })
@@ -33,6 +33,12 @@ export class ChunkDto {
 
   @ApiProperty({ description: "검색 유사도 거리 (낮을수록 유사)" })
   distance: number;
+
+  @ApiPropertyOptional({ description: "설교 ID" })
+  sermonId?: number;
+
+  @ApiPropertyOptional({ description: "설교 제목" })
+  sermonTitle?: string;
 }
 
 export class SearchResultDto {

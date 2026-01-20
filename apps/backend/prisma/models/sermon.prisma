@@ -61,19 +61,43 @@ model SermonTimeline {
 }
 
 model SermonChunk {
-
   id Int @id @default(autoincrement())
 
   startAt Int
   endAt Int
   text String
 
+  avgLogprob Float?
+  noSpeechRatio Float?
+  summary String?
+  topic String?
+  keywords String?
+  importance Float?
+
   sermonId Int
   sermon Sermon @relation(fields: [sermonId], references: [id])
+
+  vector SermonChunkVector?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   deletedAt DateTime?
 
+  @@index([sermonId])
+  @@index([startAt, endAt])
   @@map("sermon_chunk")
+}
+
+model SermonChunkVector {
+  id Int @id @default(autoincrement())
+
+  chunkId Int @unique
+  chunk SermonChunk @relation(fields: [chunkId], references: [id], onDelete: Cascade)
+
+  embedding Unsupported("vector(1536)")
+
+  createdAt DateTime @default(now())
+
+  @@index([chunkId])
+  @@map("sermon_chunk_vector")
 }

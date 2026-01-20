@@ -60,3 +60,5 @@ database/
 dev.db
 
 uploads/
+
+*.db

@@ -7,10 +7,16 @@ import {
   Post,
   Query,
 } from "@nestjs/common";
-import { ApiOkResponse, ApiTags } from "@nestjs/swagger";
+import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { Public } from "../auth/strategy/jwt.guard";
 import { ChatService } from "./chat.service";
-import { ChunkDto, SearchQueryDto, SearchResultDto } from "./dto";
+import {
+  AskQueryDto,
+  AskResultDto,
+  ChunkDto,
+  SearchQueryDto,
+  SearchResultDto,
+} from "./dto";
 
 @ApiTags("Chat")
 @Controller("chat")
@@ -20,8 +26,17 @@ export class ChatController {
   @Post("search")
   @Public()
   @ApiOkResponse({ type: SearchResultDto })
+  @ApiOperation({ summary: "설교 내용 시맨틱 검색" })
   search(@Body() searchQuery: SearchQueryDto): Promise<SearchResultDto> {
     return this.chatService.search(searchQuery);
+  }
+
+  @Post("ask")
+  @Public()
+  @ApiOkResponse({ type: AskResultDto })
+  @ApiOperation({ summary: "설교 내용 기반 AI 답변 생성 (RAG)" })
+  ask(@Body() askQuery: AskQueryDto): Promise<AskResultDto> {
+    return this.chatService.ask(askQuery);
   }
 
   @Get("chunks")

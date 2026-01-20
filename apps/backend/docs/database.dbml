@@ -1,0 +1,135 @@
+// Church Pastor Database Schema
+// PostgreSQL + pgvector
+
+Project church_pastor {
+  database_type: 'PostgreSQL'
+  Note: '교회 목사 설교 검색 서비스 데이터베이스'
+}
+
+// ===========================
+// User & Auth
+// ===========================
+
+Table user {
+  id int [pk, increment]
+  username varchar [unique, not null]
+  nickname varchar [not null]
+  password varchar [not null]
+  created_at timestamp [default: `now()`]
+  updated_at timestamp
+  deleted_at timestamp
+}
+
+Table auth_socials {
+  id int [pk, increment]
+  user_id int [unique, ref: > user.id]
+}
+
+// ===========================
+// Pastor & Sermon
+// ===========================
+
+Table pastor {
+  id int [pk, increment]
+  name varchar [not null]
+  thumbnail varchar [not null]
+  description varchar [not null]
+  created_at timestamp [default: `now()`]
+  updated_at timestamp
+  deleted_at timestamp
+}
+
+Table sermon {
+  id int [pk, increment]
+  title varchar [not null]
+  description varchar [not null]
+  pastor_id int [ref: > pastor.id, not null]
+  created_at timestamp [default: `now()`]
+  updated_at timestamp
+  deleted_at timestamp
+}
+
+Enum media_type {
+  YOUTUBE
+}
+
+Table sermon_media {
+  id int [pk, increment]
+  sermon_id int [unique, ref: > sermon.id]
+  media_type media_type [not null]
+  media_url varchar
+  created_at timestamp [default: `now()`]
+  updated_at timestamp
+  deleted_at timestamp
+}
+
+// ===========================
+// Sermon Timeline (STT 원본)
+// ===========================
+
+Table sermon_timeline {
+  id int [pk, increment]
+  sermon_id int [ref: > sermon.id, not null]
+  start_at int [not null, note: '시작 시간 (ms)']
+  end_at int [not null, note: '종료 시간 (ms)']
+  text varchar [not null, note: 'STT 인식 텍스트']
+  confidence float [not null, note: '인식 신뢰도']
+  created_at timestamp [default: `now()`]
+
+  indexes {
+    sermon_id
+  }
+}
+
+// ===========================
+// Sermon Chunk (의미 단위 묶음)
+// ===========================
+
+Table sermon_chunk {
+  id int [pk, increment]
+  sermon_id int [ref: > sermon.id, not null]
+  start_at int [not null, note: '시작 시간 (ms)']
+  end_at int [not null, note: '종료 시간 (ms)']
+  text text [not null, note: '합쳐진 텍스트']
+  avg_logprob float [note: '평균 로그 확률']
+  no_speech_ratio float [note: '무음 비율']
+  summary text [note: '요약']
+  topic varchar [note: '주제']
+  keywords varchar [note: '키워드 (JSON)']
+  importance float [note: '중요도']
+  created_at timestamp [default: `now()`]
+  updated_at timestamp
+  deleted_at timestamp
+
+  indexes {
+    sermon_id
+    (start_at, end_at)
+  }
+}
+
+// ===========================
+// Sermon Chunk Vector (임베딩)
+// ===========================
+
+Table sermon_chunk_vector {
+  id int [pk, increment]
+  chunk_id int [unique, ref: > sermon_chunk.id, not null]
+  embedding "vector(1536)" [not null, note: 'OpenAI text-embedding-3-small']
+  created_at timestamp [default: `now()`]
+
+  indexes {
+    chunk_id
+  }
+
+  Note: 'pgvector 확장 사용. HNSW 또는 IVFFlat 인덱스 권장'
+}
+
+// ===========================
+// 관계도
+// ===========================
+// user 1--* auth_socials
+// pastor 1--* sermon
+// sermon 1--1 sermon_media
+// sermon 1--* sermon_timeline
+// sermon 1--* sermon_chunk
+// sermon_chunk 1--1 sermon_chunk_vector
