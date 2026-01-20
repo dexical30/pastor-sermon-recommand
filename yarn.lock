@@ -141,6 +141,7 @@ __metadata:
     "@tanstack/react-query": "npm:^5.90.19"
     "@types/react": "npm:~19.1.0"
     babel-loader: "npm:^8.4.1"
+    dotenv: "npm:^17.2.3"
     eslint: "npm:^9.25.0"
     eslint-config-expo: "npm:~10.0.0"
     expo: "npm:~54.0.30"
