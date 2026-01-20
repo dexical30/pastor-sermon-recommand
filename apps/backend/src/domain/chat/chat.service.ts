@@ -203,6 +203,11 @@ export class ChatService {
       )
       .join("\n\n");
 
+    const sermonSummary = await this.prisma.sermonSummary.findFirst({
+      where: { sermonId, summaryType: "SERMON" },
+      orderBy: { startAt: "asc" },
+    });
+
     // 3. OpenAI로 답변 생성
     const completion = await this.openai.chat.completions.create({
       model: "gpt-4o-mini",
@@ -218,8 +223,12 @@ export class ChatService {
           role: "user",
           content: `다음 설교 내용을 참고하여 질문에 답변해주세요.
 
+## 설교 요약
+${sermonSummary?.summary}
+
 ## 설교 내용
 ${context}
+
 
 ## 질문
 ${question}`,
