@@ -6,6 +6,7 @@ model Sermon {
 
   title String
   description String
+  summary String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -17,6 +18,7 @@ model Sermon {
   media SermonMedia?
   chunks SermonChunk[]
   timelines SermonTimeline[]
+  chunkSummaries SermonSummary[]
 
   @@map("sermon")
 }
@@ -100,4 +102,25 @@ model SermonChunkVector {
 
   @@index([chunkId])
   @@map("sermon_chunk_vector")
+}
+
+enum SummaryType {
+  CHUNK
+  SERMON
+}
+
+model SermonSummary {
+  id Int @id @default(autoincrement())
+
+  sermonId Int
+  sermon Sermon @relation(fields: [sermonId], references: [id])
+
+  summary String
+
+  startAt Int
+  endAt Int
+  summaryType SummaryType
+
+  createdAt DateTime @default(now())
+  @@map("sermon_summary")
 }

@@ -22,7 +22,7 @@ class OpenAIStore:
         database: str = "churchpastor",
         user: str = "churchpastor",
         password: str = "churchpastor",
-        openai_api_key: str = None,
+        openai_api_key: str = None
     ):
         self.conn = psycopg2.connect(
             host=host,

@@ -17,13 +17,16 @@ class DownloaderResult:
 
 class Downloader:
 
-    def __init__(self, options: dict):
+    def __init__(self, options: Optional[dict] = None):
+        if options is None:
+            options = {}
+        
         self.settings = DownloaderOptions(
             download_path=options.get('download_path', settings.temp_path),
             filename=options.get('filename', 'audio.mp3')
         )
 
-    def download(self, url: str, **kwargs) -> str:
+    def download(self, url: str, **kwargs) -> DownloaderResult:
         download_path = Path(self.settings.download_path)
         download_path.mkdir(parents=True, exist_ok=True)
         
@@ -48,7 +51,10 @@ class Downloader:
             
             # 다운로드된 파일 경로 반환
             if output_file.exists():
-                return str(output_file)
+                return DownloaderResult(
+                    file_path=str(output_file),
+                    file_name=output_file.name
+                )
             else:
                 # postprocessor가 다른 이름으로 저장했을 수 있으므로 확인
                 mp3_files = list(download_path.glob("*.mp3"))

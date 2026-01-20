@@ -48,7 +48,8 @@ class Settings(BaseSettings):
     """
     
     # Google API 설정
-    google_api_key: str = Field(
+    google_api_key: Optional[str] = Field(
+        default=None,
         description="YouTube Data API 키",
         validation_alias="GOOGLE_API_KEY"
     )
@@ -87,6 +88,7 @@ class Settings(BaseSettings):
         extra="ignore",  # 정의되지 않은 환경변수는 무시
         env_ignore_empty=True,  # 빈 환경변수 무시
     )
+
 
 
 # 싱글톤 패턴으로 설정 인스턴스 생성

@@ -11,6 +11,7 @@ interface NavigationItem {
   title: string;
   category: "auth" | "pastor";
   screen: string;
+  params?: Record<string, any>;
 }
 
 const navigationItems: NavigationItem[] = [
@@ -20,7 +21,7 @@ const navigationItems: NavigationItem[] = [
   // Pastor Screens
   { id: "pastor-home", title: "Home", category: "pastor", screen: "home" },
   { id: "pastor-detail", title: "Detail", category: "pastor", screen: "detail" },
-  { id: "pastor-talk", title: "Talk", category: "pastor", screen: "talk" },
+  { id: "pastor-talk", title: "Talk", category: "pastor", screen: "talk", params: { sermonId: 1 } },
 ];
 
 export default function DebugScreen() {
@@ -28,10 +29,11 @@ export default function DebugScreen() {
 
   const handleNavigate = useCallback(
     (item: NavigationItem) => {
+      const params: any = item.params || undefined;
       if (item.category === "auth") {
-        navigation.navigate("auth", { screen: item.screen as any });
+        navigation.navigate("auth", { screen: item.screen as any, params });
       } else if (item.category === "pastor") {
-        navigation.navigate("pastor", { screen: item.screen as any });
+        navigation.navigate("pastor", { screen: item.screen as any, params });
       }
     },
     [navigation]

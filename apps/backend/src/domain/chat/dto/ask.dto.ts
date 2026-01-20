@@ -1,8 +1,23 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 import { Type } from "class-transformer";
-import { IsInt, IsOptional, IsString, Max, Min } from "class-validator";
+import {
+  IsInt,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  Max,
+  Min,
+} from "class-validator";
 
 export class AskQueryDto {
+  @ApiProperty({
+    description: "설교 ID",
+    example: 1,
+  })
+  @IsInt()
+  @IsNotEmpty()
+  sermonId: number;
+
   @ApiProperty({
     description: "질문",
     example: "영국 성공회와 청교도의 관계는 어땠나요?",

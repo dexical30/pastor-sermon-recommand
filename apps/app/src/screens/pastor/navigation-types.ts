@@ -3,7 +3,9 @@ import { NativeStackScreenProps } from "@react-navigation/native-stack";
 export type PastorStackParamList = {
   home: undefined;
   detail: undefined;
-  talk: undefined;
+  talk: {
+    sermonId: number;
+  };
 };
 
 export type HomeScreenProps = NativeStackScreenProps<PastorStackParamList, 'home'>;

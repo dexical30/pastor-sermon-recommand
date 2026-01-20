@@ -1,5 +1,7 @@
 import { Bubble, MessageBox, MessageRole } from "@/src/components/chat";
 import BaseLayout from "@/src/components/layout/BaseLayout";
+import { askSermon } from "@/src/features/pastor/ask-sermon";
+import { useMutation } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import { FlatList } from "react-native";
 import { KeyboardAvoidingView } from "react-native-keyboard-controller";
@@ -11,14 +13,19 @@ interface Message {
   role: MessageRole;
 }
 
-export default function TalkScreen({ navigation }: TalkScreenProps) {
+export default function TalkScreen({ navigation, route }: TalkScreenProps) {
+  const { sermonId } = route.params;
+  const { mutate: askSermonMutation, isPending } = useMutation({
+    mutationFn: (question: string) => askSermon(sermonId, question),
+  })
+
   const [inputText, setInputText] = useState("");
   const [messages, setMessages] = useState<Message[]>([
     { id: "1", text: "안녕하세요! 무엇을 도와드릴까요?", role: "receiver" },
   ]);
 
   const handleSend = useCallback(() => {
-    if (!inputText.trim()) return;
+    if (!inputText.trim() || isPending) return;
 
     const newMessage: Message = {
       id: Date.now().toString(),
@@ -29,18 +36,26 @@ export default function TalkScreen({ navigation }: TalkScreenProps) {
     setMessages((prev) => [...prev, newMessage]);
     setInputText("");
 
-    // 시뮬레이션: receiver 응답
-    setTimeout(() => {
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: (Date.now() + 1).toString(),
-          text: `"${inputText.trim()}"라고 말씀하셨군요.`,
+    askSermonMutation(inputText.trim(), {
+      onSuccess: (data) => {
+        setMessages((prev) => [...prev, {
+          id: Date.now().toString(),
+          text: data?.answer || "답변을 생성할 수 없습니다.",
           role: "receiver",
-        },
-      ]);
-    }, 1000);
-  }, [inputText]);
+        }]);
+      },
+      onError: (error) => {
+        setMessages((prev) => [...prev, {
+          id: Date.now().toString(),
+          text: error.message || "오류가 발생했습니다.",
+          role: "receiver",
+        }]);
+      },
+    });
+
+    },
+    [inputText, isPending, askSermonMutation]
+  );
 
   const renderMessage = useCallback(
     ({ item }: { item: Message }) => <Bubble text={item.text} role={item.role} />,

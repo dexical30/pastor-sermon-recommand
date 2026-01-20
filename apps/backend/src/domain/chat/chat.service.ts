@@ -52,7 +52,7 @@ export class ChatService {
    * 텍스트 쿼리로 유사한 청크를 검색합니다
    */
   async search(searchQuery: SearchQueryDto): Promise<SearchResultDto> {
-    const { query, limit = 5 } = searchQuery;
+    const { sermonId, query, limit = 5 } = searchQuery;
 
     // 쿼리 텍스트를 임베딩으로 변환
     const embedding = await this.generateEmbedding(query);
@@ -65,6 +65,8 @@ export class ChatService {
         scv."chunkId",
         scv.embedding <=> ${embeddingStr}::vector AS distance
       FROM sermon_chunk_vector scv
+      INNER JOIN sermon_chunk sc ON sc.id = scv."chunkId"
+      WHERE sc."sermonId" = ${sermonId}
       ORDER BY distance
       LIMIT ${limit}
     `;
@@ -175,10 +177,14 @@ export class ChatService {
    * 질문에 대해 관련 청크를 검색하고 AI로 답변을 생성합니다 (RAG)
    */
   async ask(askQuery: AskQueryDto): Promise<AskResultDto> {
-    const { question, limit = 5 } = askQuery;
+    const { sermonId, question, limit = 5 } = askQuery;
 
     // 1. 관련 청크 검색
-    const searchResult = await this.search({ query: question, limit });
+    const searchResult = await this.search({
+      query: question,
+      limit,
+      sermonId,
+    });
 
     if (searchResult.chunks.length === 0) {
       return {
@@ -223,8 +229,7 @@ ${question}`,
     });
 
     const answer =
-      completion.choices[0]?.message?.content ||
-      "답변을 생성할 수 없습니다.";
+      completion.choices[0]?.message?.content || "답변을 생성할 수 없습니다.";
 
     return {
       answer,
