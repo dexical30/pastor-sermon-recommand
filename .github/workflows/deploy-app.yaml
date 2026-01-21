@@ -1,0 +1,56 @@
+name: Deploy App
+
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: "테스트 메시지"
+        required: false
+        default: "hello self-hosted runner"
+
+jobs:
+  smoke-test:
+    runs-on: self-hosted
+
+    concurrency:
+      group: selfhosted-smoke-test
+      cancel-in-progress: false
+
+    steps:
+      - name: 🟢 Runner 기본 정보 출력
+        run: |
+          echo "Runner name: $RUNNER_NAME"
+          echo "Runner OS: $RUNNER_OS"
+          echo "Runner arch: $RUNNER_ARCH"
+          echo "Hostname: $(hostname)"
+          echo "User: $(whoami)"
+          echo "Workdir: $(pwd)"
+
+      - name: 📦 GitHub Context 확인
+        run: |
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Workflow: $GITHUB_WORKFLOW"
+          echo "Actor: $GITHUB_ACTOR"
+          echo "Event: $GITHUB_EVENT_NAME"
+
+      - name: ✉️ Input 파라미터 확인
+        run: |
+          echo "Message: ${{ inputs.message }}"
+
+      - name: 📁 파일 시스템 쓰기 테스트
+        run: |
+          echo "write test" > runner_test.txt
+          cat runner_test.txt
+          ls -la
+
+      - name: ⏱️ CPU / Memory 간단 체크
+        run: |
+          echo "CPU:"
+          uname -a
+          echo "Memory:"
+          free -h || vm_stat || true
+
+      - name: 🧹 정리
+        run: |
+          rm -f runner_test.txt
+          echo "cleanup done"

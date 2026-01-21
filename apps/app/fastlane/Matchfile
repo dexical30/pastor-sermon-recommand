@@ -1,0 +1,18 @@
+storage_mode("s3")
+
+app_identifier([ENV["EXPO_APP_IDENTIFIER"] || "com.yourcompany.yourapp"])
+
+team_id(ENV["FASTLANE_TEAM_ID"] || "ABCD123456")
+
+type("appstore")
+s3_region("ap-northeast-2")
+s3_bucket(ENV["MATCH_S3_BUCKET_NAME"] || raise("MATCH_S3_BUCKET_NAME environment variable is required"))
+s3_access_key(ENV["MATCH_S3_ACCESS_KEY_ID"] || raise("MATCH_S3_ACCESS_KEY_ID environment variable is required"))
+s3_secret_access_key(ENV["MATCH_S3_SECRET_ACCESS_KEY"] || raise("MATCH_S3_SECRET_ACCESS_KEY environment variable is required"))
+
+
+api_key_path("./credentials/zenithmaker-apikey.json")
+
+output_path("./credentials/match")
+
+keychain_password(ENV["MATCH_KEYCHAIN_PASSWORD"])

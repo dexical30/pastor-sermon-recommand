@@ -1,0 +1,136 @@
+# fastlane/Fastfile
+default_platform(:ios)
+
+def validate_env_var(name)
+  value = ENV[name]
+  if value.nil? || value.empty?
+    UI.user_error!("❌ Environment variable #{name} is required but not set")
+  end
+  value
+end
+
+
+platform :ios do
+
+
+  lane :beta do
+
+    # node 버전확인
+    sh("node -v")
+
+    # 환경변수 확인
+    validate_env_var("EXPO_APP_IDENTIFIER")
+    validate_env_var("EXPO_APP_NAME")
+    validate_env_var("EXPO_APP_SCHEME")
+    validate_env_var("FASTLANE_TEAM_ID")
+
+    # match를 사용하여 인증서와 프로비저닝 프로파일 다운로드 및 설치
+    # force: true로 설정하면 현재 키체인에 있는 인증서와 일치하는 프로파일 강제 재생성
+    match(
+      type: "appstore",
+      readonly: false,
+      app_identifier: ENV["EXPO_APP_IDENTIFIER"],
+      force: true,  # 프로파일을 강제로 재생성하여 현재 인증서와 일치시킴
+      force_for_new_devices: true  # 새 디바이스 추가 시에도 프로파일 재생성
+    )
+
+    profile_path = "./credentials/match/AppStore_#{ENV['EXPO_APP_IDENTIFIER']}.mobileprovision"
+    profile_name = "match AppStore #{ENV['EXPO_APP_IDENTIFIER']}"
+    
+    # 프로파일 파일에서 실제 이름 추출
+    # if File.exist?(profile_path)
+    #   profile_info = sh("security cms -D -i '#{profile_path}' 2>/dev/null", log: false)
+    #   if profile_info && !profile_info.empty?
+    #     name_match = profile_info.match(/<key>Name<\/key>\s*<string>(.*?)<\/string>/m)
+    #     if name_match
+    #       profile_name = name_match[1]
+    #       UI.message("✅ 프로파일 이름: #{profile_name}")
+    #     end
+    #   end
+    # end
+
+    update_code_signing_settings(
+      use_automatic_signing: false,
+      path: "./ios/#{ENV['EXPO_APP_NAME']}.xcodeproj",
+      team_id: ENV["FASTLANE_TEAM_ID"],
+      bundle_identifier: ENV["EXPO_APP_IDENTIFIER"],
+      profile_name: profile_name,
+      code_sign_identity: "iPhone Distribution"
+    )
+    
+    gym(
+      scheme: ENV["EXPO_APP_SCHEME"],
+      workspace: "./ios/#{ENV['EXPO_APP_NAME']}.xcworkspace",
+      export_method: "app-store",
+      codesigning_identity: "iPhone Distribution",
+      export_options: {
+        teamID: ENV["FASTLANE_TEAM_ID"],
+        signingStyle: "manual",
+        provisioningProfiles: {
+          ENV["EXPO_APP_IDENTIFIER"] => profile_name
+        }
+      }
+    )
+
+    # 환경변수확인
+    validate_env_var("APPLE_STORE_CONNECT_API_KEY_ID")
+    validate_env_var("APPLE_STORE_CONNECT_API_KEY_ISSUER_ID")
+    validate_env_var("APPLE_STORE_CONNECT_API_KEY_PATH")
+
+    api_key = app_store_connect_api_key(
+      key_id: ENV["APPLE_STORE_CONNECT_API_KEY_ID"],
+      issuer_id: ENV["APPLE_STORE_CONNECT_API_KEY_ISSUER_ID"],
+      key_filepath: ENV["APPLE_STORE_CONNECT_API_KEY_PATH"],
+      duration: 1200,
+      in_house: false
+    )
+    
+    begin
+      pilot(api_key: api_key)
+      
+      # 성공 시 슬랙 메시지 (선택적)
+      if ENV["FASTLANE_SLACK_WEBHOOK"]
+        slack(
+          message: "✅ iOS beta build 배포 완료!\n앱: #{ENV['APP_IDENTIFIER']}\n스키마: #{ENV['EXPO_APP_SCHEMA']}",
+          slack_url: ENV["FASTLANE_SLACK_WEBHOOK"]
+        )
+      end
+    rescue => ex
+      # 실패 시 슬랙 메시지 (선택적)
+      if ENV["FASTLANE_SLACK_WEBHOOK"]
+        slack(
+          message: "❌ iOS beta build 배포 실패!\n앱: #{ENV['EXPO_APP_IDENTIFIER']}\n스키마: #{ENV['EXPO_APP_SCHEMA']}\n에러: #{ex.message}",
+          slack_url: ENV["FASTLANE_SLACK_WEBHOOK"]
+        )
+      end
+      raise ex
+    end
+  end
+end
+
+platform :android do
+  lane :beta do
+    # 환경변수 확인
+    validate_env_var("GOOGLE_PLAY_JSON_KEY_PATH")
+    
+    gradle(
+      task: "bundle",
+      build_type: "Release",
+      project_dir: "./android"  # 상대 경로
+    )
+    
+    upload_to_play_store(
+      track: "internal",
+      aab: "./android/app/build/outputs/bundle/release/app-release.aab",
+      json_key: ENV["GOOGLE_PLAY_JSON_KEY_PATH"]
+    )
+
+    # 성공 시 슬랙 메시지 (선택적)
+    if ENV["FASTLANE_SLACK_WEBHOOK"]
+      slack(
+        message: "✅ Android beta build 배포 완료!\n패키지: #{ENV['EXPO_APP_IDENTIFIER']}",
+        slack_url: ENV["FASTLANE_SLACK_WEBHOOK"]
+      )
+    end
+  end
+end
