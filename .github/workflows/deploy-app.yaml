@@ -54,3 +54,12 @@ jobs:
         run: |
           rm -f runner_test.txt
           echo "cleanup done"
+      
+      - name: Android 키스토어 생성
+        run: /opt/ci/scripts/ensure_android_keystore.sh
+        env:
+          FASTLANE_JKS: android-release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ALLOW_KEYSTORE_AUTO_CREATE: true

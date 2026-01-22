@@ -5,14 +5,14 @@ const ENV = {
   EAS_PROJECT_ID: process.env.EAS_PROJECT_ID,
   SCHEME: 'churchpastor',
   IDENTIFIER: 'com.zenithmaker.churchpastorapp',
-  SLUG: 'churchpastor'
-  
+  SLUG: 'churchpastor',
+  NAME: 'churchpastor',
 }
 
 module.exports = {
   expo: {
     owner: "zenithmaker",
-    name: "church-pastor-app",
+    name: ENV.NAME,
     slug: ENV.SLUG,
     version: "1.0.0",
     runtimeVersion: "1.0.0",
