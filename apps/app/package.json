@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@babel/core": "^7.28.5",
+    "@dexical/expo-store-signing": "^1.0.14",
     "@expo/vector-icons": "^15.0.3",
     "@gorhom/bottom-sheet": "^5.2.8",
     "@hey-api/client-fetch": "^0.10.0",
