@@ -10,7 +10,8 @@
     "app": "yarn workspace @apps/app",
     "backend": "yarn workspace @apps/backend",
     "docker:dev": "docker-compose -f docker-compose.dev.yml up -d",
-    "cloudflare": "cloudflared tunnel run macbook"
+    "cloudflare": "cloudflared tunnel run macbook",
+    "deploy:app": "yarn app deploy"
   },
   "packageManager": "yarn@4.12.0"
 }
