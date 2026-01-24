@@ -3,6 +3,7 @@ import 'dotenv/config';
 const ENV = {
   STORYBOOK_ENABLED: process.env.EXPO_PUBLIC_STORYBOOK_ENABLED === "true",
   EAS_PROJECT_ID: process.env.EAS_PROJECT_ID,
+  EAS_UPDATES_URL: process.env.EAS_UPDATES_URL,
   SCHEME: 'churchpastor',
   IDENTIFIER: process.env.APP_IDENTIFIER,
   SLUG: 'churchpastor',
@@ -47,7 +48,7 @@ module.exports = {
       predictiveBackGestureEnabled: false,
       package: ENV.IDENTIFIER,
       scheme: ENV.SCHEME,
-      versionCode: ENV.APP_BUILD_NUMBER,
+      versionCode: +ENV.APP_BUILD_NUMBER,
     },
     plugins: [
       [
@@ -80,6 +81,9 @@ module.exports = {
     ],
     experiments: {
       reactCompiler: true,
+    },
+    "updates": {
+      "url": ENV.EAS_UPDATES_URL,
     },
   },
 };

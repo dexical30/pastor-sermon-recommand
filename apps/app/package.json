@@ -16,7 +16,8 @@
     "test:e2e": "maestro test ./e2e/flow.yaml",
     "storybook-generate": "sb-rn-get-stories",
     "apigen": "tsx scripts/apigen.ts",
-    "deploy": "/opt/developer/app-ci/scripts/deploy.sh"
+    "deploy": "/opt/developer/app-ci/scripts/deploy.sh",
+    "ota": "eas update --channel production"
   },
   "dependencies": {
     "@babel/core": "^7.28.5",
@@ -49,6 +50,7 @@
     "expo-status-bar": "~3.0.9",
     "expo-symbols": "~1.0.8",
     "expo-system-ui": "~6.0.9",
+    "expo-updates": "~29.0.16",
     "expo-web-browser": "~15.0.10",
     "lucide-react-native": "^0.562.0",
     "react": "19.1.0",
