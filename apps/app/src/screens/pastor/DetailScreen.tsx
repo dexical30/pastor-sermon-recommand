@@ -1,54 +1,36 @@
 import BaseLayout from "@/src/components/layout/BaseLayout";
-import { Box } from "@/src/components/ui";
 import Text from "@/src/components/ui/Text";
-import { querySummarySermonOptions } from "@/src/features/pastor/summary-sermon";
 import { useQuery } from "@tanstack/react-query";
-import { FlatList, ScrollView } from "react-native";
 
-import { SummaryDto } from "@/src/api";
-import { useCallback } from "react";
-import { DetailScreenProps } from "./navigation-types";
+import { SermonResponseDto } from "@/src/api";
+import { queryPastorDetailOptions } from "@/src/features/pastor/pastor-detail";
+import { DetailScreenProps } from "@/src/screens/pastor/navigation-types";
+import { Image } from "expo-image";
+import { ScrollView } from "react-native";
+import SermonList from "./components/SermonList";
 
 
+export default function DetailScreen({ route, navigation }: DetailScreenProps) {
+  const { pastorId } = route.params;
 
-export default function DetailScreen({ route }: DetailScreenProps) {
-  const { sermonId } = route.params;
-
-  const { data: summaries } = useQuery({
-    ...querySummarySermonOptions(sermonId),
+  const { data: pastor } = useQuery({
+    ...queryPastorDetailOptions(pastorId),
   });
 
-
-  const renderSummary = useCallback(({ item }: { item: SummaryDto }) => {
-
-    
-
-    return (
-      <Box style={{ padding: 10, borderBottomWidth: 1, borderBottomColor: "gray" }}>
-        <Text>{item.startAt / 1000 / 60}분 - {item.endAt/ 1000 / 60}분</Text>
-        <Text style={{ fontSize: 18 }}>{item.summary}</Text>
-        <Text>{item.summaryType}</Text>
-      </Box>
-    );
-  }, []);
-
-
+  const handleSermonPress = (sermon: SermonResponseDto) => {
+    navigation.navigate("sermonDetail", { sermonId: sermon.id });
+  }
 
   return (
     <BaseLayout>
       <ScrollView>
-        <Box>
-          <Text>Detail</Text>
-        </Box>
-
-        <Box>
-          <Text>Summaries</Text>
-          <FlatList
-            data={summaries?.summaries}
-            renderItem={renderSummary}
-          />
-        </Box>
+        <Image source={require("@/assets/mock/sample-banner.png")} style={{ width: "100%", height: 200 }} />
+        <Text>{pastor?.data?.name}</Text>
+        <Text>{pastor?.data?.description}</Text>
+        <Text>{pastor?.data?.thumbnail}</Text>
+        <SermonList pastorId={pastorId} scrollEnabled={false} onItemPress={handleSermonPress} />
       </ScrollView>
     </BaseLayout>
   );
+
 }

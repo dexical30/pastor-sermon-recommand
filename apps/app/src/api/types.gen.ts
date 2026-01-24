@@ -267,6 +267,115 @@ export type SummaryResultDto = {
     summaries: Array<SummaryDto>;
 };
 
+export type SermonResponseDto = {
+    /**
+     * 설교 ID
+     */
+    id: number;
+    /**
+     * 설교 제목
+     */
+    title: string;
+    /**
+     * 설교 설명
+     */
+    description: string;
+};
+
+export type OffsetPaginationMeta = {
+    /**
+     * The total number of items
+     */
+    total: number;
+    /**
+     * The current page
+     */
+    page: number;
+    /**
+     * The limit per page
+     */
+    limit: number;
+    /**
+     * The total number of pages
+     */
+    totalPages: number;
+    /**
+     * The current page
+     */
+    currentPage: number;
+    /**
+     * The next page
+     */
+    nextPage: {
+        [key: string]: unknown;
+    };
+    /**
+     * The previous page
+     */
+    previousPage: {
+        [key: string]: unknown;
+    };
+    /**
+     * Whether there is a next page
+     */
+    hasNextPage: boolean;
+    /**
+     * Whether there is a previous page
+     */
+    hasPreviousPage: boolean;
+};
+
+export type SermonListResponseDto = {
+    items: Array<SermonResponseDto>;
+    meta: OffsetPaginationMeta;
+};
+
+export type SermonTimelineItem = {
+    /**
+     * 시작 시간 (ms)
+     */
+    startAt: number;
+    /**
+     * 종료 시간 (ms)
+     */
+    endAt: number;
+    /**
+     * 텍스트
+     */
+    text: string;
+};
+
+export type SermonTimelineResponseDto = {
+    items: Array<SermonTimelineItem>;
+    meta: OffsetPaginationMeta;
+};
+
+export type SermonSummaryResponseDto = {
+    /**
+     * 요약 목록
+     */
+    items: Array<SummaryDto>;
+};
+
+export type PastorResponseDto = {
+    /**
+     * 목사님 ID
+     */
+    id: number;
+    /**
+     * 목사님 이름
+     */
+    name: string;
+    /**
+     * 목사님 썸네일
+     */
+    thumbnail: string;
+    /**
+     * 목사님 설명
+     */
+    description: string;
+};
+
 export type UserControllerFindAllData = {
     body?: never;
     path?: never;
@@ -436,3 +545,95 @@ export type ChatControllerGetSummariesResponses = {
 };
 
 export type ChatControllerGetSummariesResponse = ChatControllerGetSummariesResponses[keyof ChatControllerGetSummariesResponses];
+
+export type SermonControllerListByPastorIdData = {
+    body?: never;
+    path: {
+        pastorId: string;
+    };
+    query?: never;
+    url: '/api/v1/sermon/pastor/{pastorId}';
+};
+
+export type SermonControllerListByPastorIdResponses = {
+    200: SermonListResponseDto;
+};
+
+export type SermonControllerListByPastorIdResponse = SermonControllerListByPastorIdResponses[keyof SermonControllerListByPastorIdResponses];
+
+export type SermonControllerGetTimelineData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/sermon/{id}/timeline';
+};
+
+export type SermonControllerGetTimelineResponses = {
+    200: SermonTimelineResponseDto;
+};
+
+export type SermonControllerGetTimelineResponse = SermonControllerGetTimelineResponses[keyof SermonControllerGetTimelineResponses];
+
+export type SermonControllerGetSummaryData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/sermon/{id}/summary';
+};
+
+export type SermonControllerGetSummaryResponses = {
+    200: SermonSummaryResponseDto;
+};
+
+export type SermonControllerGetSummaryResponse = SermonControllerGetSummaryResponses[keyof SermonControllerGetSummaryResponses];
+
+export type SermonControllerAskData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query: {
+        question: string;
+    };
+    url: '/api/v1/sermon/{id}/ask';
+};
+
+export type SermonControllerAskResponses = {
+    200: AskResultDto;
+};
+
+export type SermonControllerAskResponse = SermonControllerAskResponses[keyof SermonControllerAskResponses];
+
+export type SermonControllerFindOneData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/sermon/{id}';
+};
+
+export type SermonControllerFindOneResponses = {
+    200: SermonResponseDto;
+};
+
+export type SermonControllerFindOneResponse = SermonControllerFindOneResponses[keyof SermonControllerFindOneResponses];
+
+export type PastorControllerFindOneData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/pastor/{id}';
+};
+
+export type PastorControllerFindOneResponses = {
+    200: PastorResponseDto;
+};
+
+export type PastorControllerFindOneResponse = PastorControllerFindOneResponses[keyof PastorControllerFindOneResponses];

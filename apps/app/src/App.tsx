@@ -1,5 +1,4 @@
 import '@components/unistyle/configure';
-import { NavigationContainer } from "@react-navigation/native";
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Router from "./screens/Router";
 
@@ -21,9 +20,7 @@ function App() {
       <GestureHandlerRootView style={{ flex: 1 }}>
         <KeyboardProvider>
           <QueryClientProvider client={queryClient}>
-            <NavigationContainer>
-              <Router />
-            </NavigationContainer>
+            <Router />
           </QueryClientProvider>
         </KeyboardProvider>
       </GestureHandlerRootView>

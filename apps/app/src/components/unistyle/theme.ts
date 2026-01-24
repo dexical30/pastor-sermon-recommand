@@ -15,6 +15,12 @@ export const lightTheme = {
     md: 24,
     lg: 32,
   },
+  text: {
+    title: 24,
+    subtitle: 18,
+    body: 16,
+    caption: 14,
+  },
   gap: (v: number) => v * 8,
 } as const
 

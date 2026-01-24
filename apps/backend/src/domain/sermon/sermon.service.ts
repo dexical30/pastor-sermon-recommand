@@ -1,11 +1,16 @@
 import { PrismaService } from "@/shared/prisma/prisma.service";
 import { validatePlainToInstance } from "@/shared/utils/validate-plain-to-instance";
 import { Injectable, NotFoundException } from "@nestjs/common";
+import { ChatService } from "../chat";
 import { SermonResponseDto } from "./dto/sermon-response.dto";
+import { SummaryItemDto } from "./dto/summary-response.dto";
 
 @Injectable()
 export class SermonService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly chatService: ChatService
+  ) {}
 
   async findById(id: number) {
     const sermon = await this.prisma.sermon.findUnique({ where: { id } });
@@ -57,6 +62,43 @@ export class SermonService {
         previousPage: null,
         hasNextPage: false,
         hasPreviousPage: false,
+      },
+    };
+  }
+
+  async getTimeline(sermonId: number) {
+    const timeline = await this.prisma.sermonTimeline.findMany({
+      where: { sermonId },
+    });
+    return {
+      items: timeline.map((timeline) => ({
+        startAt: timeline.startAt,
+        endAt: timeline.endAt,
+        text: timeline.text,
+      })),
+      meta: {
+        total: timeline.length,
+        page: 1,
+      },
+    };
+  }
+
+  async ask(sermonId: number, question: string) {
+    return await this.chatService.ask({
+      sermonId,
+      question,
+    });
+  }
+
+  async getSummary(sermonId: number) {
+    const summaries = await this.prisma.sermonSummary.findMany({
+      where: { sermonId },
+    });
+    return {
+      items: summaries.map((summary) => SummaryItemDto.fromPrisma(summary)),
+      meta: {
+        total: summaries.length,
+        page: 1,
       },
     };
   }

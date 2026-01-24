@@ -16,7 +16,7 @@ const Bubble = ({ text, role }: BubbleProps) => {
     <Box style={styles.container}>
       <Box style={styles.roleLabel}>
         <Text style={styles.roleLabelText}>
-          {role === "sender" ? "보낸 사람" : "받는 사람"}
+          {role === "sender" ? "ME" : "Pastor AI"}
         </Text>
       </Box>
       <Box style={styles.bubble}>
