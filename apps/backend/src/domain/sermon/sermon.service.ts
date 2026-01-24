@@ -34,6 +34,30 @@ export class SermonService {
       },
       SermonResponseDto
     );
-    return this.prisma.sermon.findUnique({ where: { id } });
+  }
+
+  async listByPastorId(
+    pastorId: number,
+    { skip, take }: { skip: number; take: number }
+  ) {
+    const sermons = await this.prisma.sermon.findMany({
+      where: { pastorId },
+      skip,
+      take,
+    });
+    return {
+      items: sermons.map((sermon) => SermonResponseDto.fromPrisma(sermon)),
+      meta: {
+        total: sermons.length,
+        page: 1,
+        limit: take,
+        totalPages: Math.ceil(sermons.length / take),
+        currentPage: 1,
+        nextPage: null,
+        previousPage: null,
+        hasNextPage: false,
+        hasPreviousPage: false,
+      },
+    };
   }
 }
