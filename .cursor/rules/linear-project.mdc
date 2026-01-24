@@ -1,0 +1,26 @@
+---
+description: linear mcp를 사용할떄 꼭 참조해야합니다
+alwaysApply: false
+---
+
+팀 정보
+- Zenithmaker
+- 팀 ID: 7f3ef9e3-9457-42b1-9d5a-c370dde10dbe
+
+프로젝트 정보
+- Project name: **[church] POC 앱 서비스 구축**
+- Project ID: `e1568c00-874d-42ab-980a-ce0b8fc9c02d`
+
+프로젝트 특징
+- 설교 영상 분석 및 AI 기반 검색 기능
+- React Native(Expo) 모바일 앱
+- NestJS 백엔드 서버
+- Python AI 서버 (임베딩 및 검색)
+- PostgreSQL + pgvector를 활용한 벡터 검색
+
+
+
+## 이슈를 생성하는법
+
+1. 위의 project id로 이슈를 생성합니다
+2. assign 은 park seongwon으로 할당합니다
