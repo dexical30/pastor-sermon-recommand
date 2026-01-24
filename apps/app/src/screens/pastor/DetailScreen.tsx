@@ -7,10 +7,10 @@ import { SermonResponseDto } from "@/src/api";
 import { queryPastorDetailOptions } from "@/src/features/pastor/pastor-detail";
 import { DetailScreenProps } from "@/src/screens/pastor/navigation-types";
 import { Image } from "expo-image";
-import { LinearGradient } from "expo-linear-gradient";
 import { ScrollView, View } from "react-native";
 
 import Button from "@/src/components/ui/Button";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { StyleSheet } from "react-native-unistyles";
 import SermonList from "./components/SermonList";
 
@@ -38,18 +38,8 @@ export default function DetailScreen({ route, navigation }: DetailScreenProps) {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        {/* 헤더 배너 이미지 */}
-        <View style={styles.headerContainer}>
-          <Image 
-            source={pastorData?.thumbnail ? { uri: pastorData.thumbnail } : require("@/assets/mock/sample-banner.png")} 
-            style={styles.headerImage}
-            contentFit="cover"
-          />
-          <LinearGradient
-            colors={['rgba(0,0,0,0.3)', 'rgba(0,0,0,0.7)']}
-            style={styles.headerGradient}
-          />
-        </View>
+
+        <SafeAreaView edges={["top"]} />
 
         {/* 목사님 프로필 섹션 */}
         <Box style={styles.profileSection}>
@@ -129,7 +119,6 @@ const styles = StyleSheet.create((theme) => ({
     height: '60%',
   },
   profileSection: {
-    marginTop: -60,
     paddingHorizontal: theme.gap(3),
     zIndex: 1,
   },

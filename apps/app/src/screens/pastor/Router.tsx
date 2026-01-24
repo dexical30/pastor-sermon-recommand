@@ -1,5 +1,5 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { TalkPastorHeader, TalkSermonHeader } from "./components/Header";
+import Header from "./components/Header";
 import DetailScreen from "./DetailScreen";
 import HomeScreen from "./HomeScreen";
 import { PastorStackParamList } from "./navigation-types";
@@ -14,26 +14,29 @@ export default function PastorRouter() {
     <Stack.Navigator>
       <Stack.Screen name="home" component={HomeScreen} />
       <Stack.Screen name="detail" component={DetailScreen} options={{
-        header: () => null,
         headerShown: false,
       }} />
       <Stack.Screen 
         name="talk" 
         component={TalkScreen}
         options={{
-          header: TalkPastorHeader,
+          header: Header,
           headerShown: true,
         }}
       />
-      <Stack.Screen name="sermonDetail" component={SermonDetail} options={{
-        header: () => null,
-        headerShown: false,
-      }} />
+      <Stack.Screen 
+        name="sermonDetail" 
+        component={SermonDetail} 
+        options={{
+          header: Header,
+          headerShown: true,
+        }}
+      />
       <Stack.Screen 
         name="talkSermon" 
         component={TalkSermonScreen}
         options={{
-          header: TalkSermonHeader,
+          header: Header,
           headerShown: true,
         }}
       />

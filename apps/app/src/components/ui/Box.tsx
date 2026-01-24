@@ -1,4 +1,4 @@
-import { View, ViewProps } from "react-native";
+import { FlexStyle, View, ViewProps } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
 export interface BoxProps extends ViewProps {
@@ -6,6 +6,8 @@ export interface BoxProps extends ViewProps {
   direction?: "column" | "row";
   center?: boolean;
   full?: boolean;
+  align?: FlexStyle['alignItems'];
+  justify?: FlexStyle['justifyContent'];
   gap?: number;
 }
 
@@ -15,6 +17,8 @@ const Box = ({
   direction,
   center,
   full,
+  align,
+  justify,
   gap,
   style,
   ...props
@@ -28,6 +32,8 @@ const Box = ({
         full && boxStyles.full,
         flex && { flex },
         gap && { gap },
+        align && { alignItems: align },
+        justify && { justifyContent: justify },
         style,
       ]}
       {...props}

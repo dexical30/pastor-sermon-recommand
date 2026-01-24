@@ -1,8 +1,8 @@
-import { StyleSheet } from "react-native-unistyles";
+import { SourceDto } from "@/src/api";
 import { Pressable, View } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 import Box from "../ui/Box";
 import Text from "../ui/Text";
-import { SourceDto } from "@/src/api";
 
 export type MessageRole = "sender" | "receiver";
 
@@ -19,14 +19,16 @@ const Bubble = ({ text, role, sources, onSourcePress }: BubbleProps) => {
   return (
     <Box style={styles.container}>
       <Box style={styles.messageRow}>
-        {role === "receiver" && (
+        {/* {role === "receiver" && (
           <View style={styles.avatar}>
             <Text style={styles.avatarText}>🤖</Text>
           </View>
-        )}
+        )} */}
         <Box style={styles.messageContent}>
           {role === "receiver" && (
-            <Text style={styles.roleLabel}>Pastor AI</Text>
+            <Box direction="row" align="center" gap={2} >
+              <Text style={styles.roleLabel}>Pastor AI</Text>
+            </Box>
           )}
           {role === "sender" && (
             <Text style={styles.roleLabel}>나</Text>
@@ -120,7 +122,7 @@ const styles = StyleSheet.create((theme) => ({
     flexShrink: 0,
   },
   avatarText: {
-    fontSize: 18,
+    fontSize: 13,
   },
   messageContent: {
     flex: 1,
