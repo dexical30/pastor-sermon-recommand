@@ -26,6 +26,17 @@ async function bootstrap() {
   app.useGlobalPipes(new ValidationPipe({ transform: true }));
 
   setupSwagger(app);
-  await app.listen(process.env.SERVER_PORT ?? 3000);
+  const port = process.env.SERVER_PORT ?? 3000;
+  await app.listen(port);
+
+  // 개발 환경일 때 서버 주소와 Swagger 주소 출력
+  const isDevelopment = process.env.NODE_ENV !== "production";
+  if (isDevelopment) {
+    const baseUrl = `http://localhost:${port}`;
+    console.log("\n🚀 서버가 시작되었습니다!");
+    console.log(`📡 API 주소: ${baseUrl}/api/v1`);
+    console.log(`📚 Swagger 문서: ${baseUrl}/docs`);
+    console.log("");
+  }
 }
 bootstrap();

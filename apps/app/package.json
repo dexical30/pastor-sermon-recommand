@@ -15,7 +15,8 @@
     "codegen": "./android/gradlew generateCodegenArtifacts",
     "test:e2e": "maestro test ./e2e/flow.yaml",
     "storybook-generate": "sb-rn-get-stories",
-    "apigen": "tsx scripts/apigen.ts"
+    "apigen": "tsx scripts/apigen.ts",
+    "deploy": "/opt/developer/app-ci/scripts/deploy.sh"
   },
   "dependencies": {
     "@babel/core": "^7.28.5",

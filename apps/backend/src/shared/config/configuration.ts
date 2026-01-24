@@ -25,11 +25,11 @@ export default async () => {
       port: parseInt(process.env.DATABASE_REDIS_PORT ?? "6379", 10),
     },
     ai: {
-      gemini: {
-        apiKey: process.env.SERVER_GEMINI_API_KEY,
-      },
+      // gemini: {
+      //   apiKey: process.env.SERVER_GEMINI_API_KEY,
+      // },
       openai: {
-        apiKey: process.env.SERVER_OPENAI_API_KEY,
+        apiKey: process.env.OPEN_API_KEY,
       },
     },
   });

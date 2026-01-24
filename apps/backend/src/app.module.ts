@@ -17,6 +17,6 @@ import { PrismaModule } from "./shared/prisma/prisma.module";
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
-    consumer.apply(LoggerMiddleware).forRoutes("*");
+    consumer.apply(LoggerMiddleware).forRoutes("*path");
   }
 }

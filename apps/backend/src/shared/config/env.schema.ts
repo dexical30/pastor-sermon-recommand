@@ -1,5 +1,5 @@
-import { z } from "zod";
 import ms, { StringValue } from "ms";
+import { z } from "zod";
 
 const msValue = z.custom<StringValue>((val) => ms(val as StringValue));
 
@@ -35,9 +35,9 @@ export const storageSchema = z.object({
 export type StorageSchema = z.infer<typeof storageSchema>;
 
 export const aiSchema = z.object({
-  gemini: z.object({
-    apiKey: z.string(),
-  }),
+  // gemini: z.object({
+  //   apiKey: z.string(),
+  // }),
   openai: z
     .object({
       apiKey: z.string(),
