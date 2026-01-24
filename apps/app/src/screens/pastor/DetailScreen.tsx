@@ -7,8 +7,10 @@ import { queryPastorDetailOptions } from "@/src/features/pastor/pastor-detail";
 import { DetailScreenProps } from "@/src/screens/pastor/navigation-types";
 import { Image } from "expo-image";
 import { ScrollView } from "react-native";
-import SermonList from "./components/SermonList";
 
+import Button from "@/src/components/ui/Button";
+import { StyleSheet } from "react-native-unistyles";
+import SermonList from "./components/SermonList";
 
 export default function DetailScreen({ route, navigation }: DetailScreenProps) {
   const { pastorId } = route.params;
@@ -21,6 +23,10 @@ export default function DetailScreen({ route, navigation }: DetailScreenProps) {
     navigation.navigate("sermonDetail", { sermonId: sermon.id });
   }
 
+  const handleTalkPress = () => {
+    navigation.navigate("talk", { pastorId });
+  }
+
   return (
     <BaseLayout>
       <ScrollView>
@@ -30,7 +36,20 @@ export default function DetailScreen({ route, navigation }: DetailScreenProps) {
         <Text>{pastor?.data?.thumbnail}</Text>
         <SermonList pastorId={pastorId} scrollEnabled={false} onItemPress={handleSermonPress} />
       </ScrollView>
+      <Button style={styles.floatingButton} onPress={handleTalkPress}>
+        <Button.Text>말씀 나눔하기</Button.Text>
+      </Button>
     </BaseLayout>
   );
 
 }
+
+
+const styles = StyleSheet.create((theme) => ({
+  floatingButton: {
+    position: 'absolute',
+    bottom: 40,
+    left: '50%',
+    transform: [{ translateX: '-50%' }],
+  },
+}));

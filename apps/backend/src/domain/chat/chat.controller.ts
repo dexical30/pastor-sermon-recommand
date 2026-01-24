@@ -11,6 +11,7 @@ import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { Public } from "../auth/strategy/jwt.guard";
 import { ChatService } from "./chat.service";
 import {
+  AskPastorQueryDto,
   AskQueryDto,
   AskResultDto,
   ChunkDto,
@@ -38,6 +39,14 @@ export class ChatController {
   @ApiOperation({ summary: "설교 내용 기반 AI 답변 생성 (RAG)" })
   ask(@Body() askQuery: AskQueryDto): Promise<AskResultDto> {
     return this.chatService.ask(askQuery);
+  }
+
+  @Post("ask-pastor")
+  @Public()
+  @ApiOkResponse({ type: AskResultDto })
+  @ApiOperation({ summary: "목사님 전체 설교 내용 기반 AI 답변 생성 (RAG)" })
+  askPastor(@Body() askQuery: AskPastorQueryDto): Promise<AskResultDto> {
+    return this.chatService.askPastor(askQuery);
   }
 
   @Get("chunks")

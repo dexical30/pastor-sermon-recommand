@@ -1,15 +1,19 @@
 import { StyleSheet } from "react-native-unistyles";
+import { Pressable } from "react-native";
 import Box from "../ui/Box";
 import Text from "../ui/Text";
+import { SourceDto } from "@/src/api";
 
 export type MessageRole = "sender" | "receiver";
 
 export interface BubbleProps {
   text: string;
   role: MessageRole;
+  sources?: SourceDto[];
+  onSourcePress?: (source: SourceDto) => void;
 }
 
-const Bubble = ({ text, role }: BubbleProps) => {
+const Bubble = ({ text, role, sources, onSourcePress }: BubbleProps) => {
   styles.useVariants({ role });
 
   return (
@@ -21,6 +25,22 @@ const Bubble = ({ text, role }: BubbleProps) => {
       </Box>
       <Box style={styles.bubble}>
         <Text style={styles.text}>{text}</Text>
+        {sources && sources.length > 0 && role === "receiver" && (
+          <Box style={styles.sourcesContainer}>
+            <Text style={styles.sourcesLabel}>출처:</Text>
+            {sources.map((source, index) => (
+              <Pressable
+                key={source.id}
+                onPress={() => onSourcePress?.(source)}
+                style={styles.sourceItem}
+              >
+                <Text style={styles.sourceText}>
+                  {index + 1}. {source.sermonTitle || `설교 ${source.sermonId || ""}`}
+                </Text>
+              </Pressable>
+            ))}
+          </Box>
+        )}
       </Box>
     </Box>
   );
@@ -94,6 +114,31 @@ const styles = StyleSheet.create((theme) => ({
         },
       },
     },
+  },
+  sourcesContainer: {
+    marginTop: theme.gap(1.5),
+    paddingTop: theme.gap(1.5),
+    borderTopWidth: 1,
+    borderTopColor: theme.colors.dimmed,
+  },
+  sourcesLabel: {
+    fontSize: 12,
+    fontWeight: "600",
+    marginBottom: theme.gap(0.5),
+    color: theme.colors.text,
+    opacity: 0.7,
+  },
+  sourceItem: {
+    paddingVertical: theme.gap(0.5),
+    paddingHorizontal: theme.gap(1),
+    marginVertical: theme.gap(0.25),
+    borderRadius: 8,
+    backgroundColor: theme.colors.dimmed,
+  },
+  sourceText: {
+    fontSize: 13,
+    color: "#007AFF",
+    textDecorationLine: "underline",
   },
 }));
 

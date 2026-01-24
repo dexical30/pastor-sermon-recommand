@@ -3,6 +3,7 @@ import { ConfigService } from "@nestjs/config";
 import OpenAI from "openai";
 import { PrismaService } from "../../shared/prisma/prisma.service";
 import {
+  AskPastorQueryDto,
   AskQueryDto,
   AskResultDto,
   ChunkDto,
@@ -175,7 +176,112 @@ export class ChatService {
   }
 
   /**
-   * 질문에 대해 관련 청크를 검색하고 AI로 답변을 생성합니다 (RAG)
+   * 목사님의 전체 설교를 기준으로 질문에 대해 관련 청크를 검색하고 AI로 답변을 생성합니다 (RAG)
+   */
+  async askPastor(askQuery: AskPastorQueryDto): Promise<AskResultDto> {
+    const { pastorId, question, limit = 5 } = askQuery;
+
+    // 1. 쿼리 텍스트를 임베딩으로 변환
+    const embedding = await this.generateEmbedding(question);
+    const embeddingStr = `[${embedding.join(",")}]`;
+
+    // 2. 목사님의 모든 설교 청크에서 유사도 검색 (pgvector)
+    const vectorResults = await this.prisma.$queryRaw<VectorSearchResult[]>`
+      SELECT
+        scv.id,
+        scv."chunkId",
+        scv.embedding <=> ${embeddingStr}::vector AS distance
+      FROM sermon_chunk_vector scv
+      INNER JOIN sermon_chunk sc ON sc.id = scv."chunkId"
+      INNER JOIN sermon s ON s.id = sc."sermonId"
+      WHERE s."pastorId" = ${pastorId}
+      ORDER BY distance
+      LIMIT ${limit}
+    `;
+
+    // 청크 ID 목록 추출
+    const chunkIds = vectorResults.map((r) => r.chunkId);
+
+    if (chunkIds.length === 0) {
+      return {
+        answer: "관련된 설교 내용을 찾을 수 없습니다.",
+        sources: [],
+        question,
+      };
+    }
+
+    // 3. 청크 상세 정보 조회
+    const chunks = await this.prisma.sermonChunk.findMany({
+      where: { id: { in: chunkIds } },
+      include: { sermon: { select: { id: true, title: true } } },
+    });
+
+    // 거리 정보와 결합
+    const distanceMap = new Map(
+      vectorResults.map((r) => [r.chunkId, r.distance])
+    );
+    const sortedChunks = chunks
+      .map((chunk) => ({
+        ...chunk,
+        distance: distanceMap.get(chunk.id) || 0,
+      }))
+      .sort((a, b) => a.distance - b.distance);
+
+    // 4. 컨텍스트 구성
+    const context = sortedChunks
+      .map(
+        (chunk, i) =>
+          `[출처 ${i + 1}: ${chunk.sermon?.title || "설교"} (${this.formatTime(chunk.startAt)} ~ ${this.formatTime(chunk.endAt)})]\n${chunk.text}`
+      )
+      .join("\n\n");
+
+    // 5. OpenAI로 답변 생성
+    const completion = await this.openai.chat.completions.create({
+      model: "gpt-4o-mini",
+      messages: [
+        {
+          role: "system",
+          content: `당신은 설교 내용을 바탕으로 질문에 답변하는 도우미입니다.
+주어진 설교 내용만을 참고하여 답변하세요.
+답변할 때 출처 번호를 인용해주세요 (예: [출처 1]).
+설교 내용에 없는 정보는 추측하지 마세요.`,
+        },
+        {
+          role: "user",
+          content: `다음 설교 내용을 참고하여 질문에 답변해주세요.
+
+## 설교 내용
+${context}
+
+
+## 질문
+${question}`,
+        },
+      ],
+      temperature: 0.7,
+      max_tokens: 1000,
+    });
+
+    const answer =
+      completion.choices[0]?.message?.content || "답변을 생성할 수 없습니다.";
+
+    return {
+      answer,
+      sources: sortedChunks.map((chunk) => ({
+        id: chunk.id,
+        sermonId: chunk.sermonId,
+        sermonTitle: chunk.sermon?.title,
+        start: chunk.startAt,
+        end: chunk.endAt,
+        text: chunk.text,
+        distance: chunk.distance,
+      })),
+      question,
+    };
+  }
+
+  /**
+   * 특정 설교를 기준으로 질문에 대해 관련 청크를 검색하고 AI로 답변을 생성합니다 (RAG)
    */
   async ask(askQuery: AskQueryDto): Promise<AskResultDto> {
     const { sermonId, question, limit = 5 } = askQuery;
@@ -224,7 +330,7 @@ export class ChatService {
           content: `다음 설교 내용을 참고하여 질문에 답변해주세요.
 
 ## 설교 요약
-${sermonSummary?.summary}
+${sermonSummary?.summary || ""}
 
 ## 설교 내용
 ${context}

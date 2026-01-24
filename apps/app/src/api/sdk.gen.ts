@@ -2,7 +2,7 @@
 
 import type { Client, Options as Options2, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AuthControllerLoginData, AuthControllerLoginResponses, AuthControllerMeData, AuthControllerMeResponses, ChatControllerAskData, ChatControllerAskResponses, ChatControllerGetChunkByIdData, ChatControllerGetChunkByIdResponses, ChatControllerGetChunksData, ChatControllerGetChunksResponses, ChatControllerGetSummariesData, ChatControllerGetSummariesResponses, ChatControllerSearchData, ChatControllerSearchResponses, PastorControllerFindOneData, PastorControllerFindOneResponses, SermonControllerAskData, SermonControllerAskResponses, SermonControllerFindOneData, SermonControllerFindOneResponses, SermonControllerGetSummaryData, SermonControllerGetSummaryResponses, SermonControllerGetTimelineData, SermonControllerGetTimelineResponses, SermonControllerListByPastorIdData, SermonControllerListByPastorIdResponses, UserControllerCreateData, UserControllerCreateResponses, UserControllerFindAllData, UserControllerFindAllResponses, UserControllerFindOneData, UserControllerFindOneResponses, UserControllerRemoveData, UserControllerRemoveResponses, UserControllerUpdateData, UserControllerUpdateResponses } from './types.gen';
+import type { AuthControllerLoginData, AuthControllerLoginResponses, AuthControllerMeData, AuthControllerMeResponses, ChatControllerAskData, ChatControllerAskPastorData, ChatControllerAskPastorResponses, ChatControllerAskResponses, ChatControllerGetChunkByIdData, ChatControllerGetChunkByIdResponses, ChatControllerGetChunksData, ChatControllerGetChunksResponses, ChatControllerGetSummariesData, ChatControllerGetSummariesResponses, ChatControllerSearchData, ChatControllerSearchResponses, PastorControllerFindOneData, PastorControllerFindOneResponses, SermonControllerAskData, SermonControllerAskResponses, SermonControllerFindOneData, SermonControllerFindOneResponses, SermonControllerGetSummaryData, SermonControllerGetSummaryResponses, SermonControllerGetTimelineData, SermonControllerGetTimelineResponses, SermonControllerListByPastorIdData, SermonControllerListByPastorIdResponses, UserControllerCreateData, UserControllerCreateResponses, UserControllerFindAllData, UserControllerFindAllResponses, UserControllerFindOneData, UserControllerFindOneResponses, UserControllerRemoveData, UserControllerRemoveResponses, UserControllerUpdateData, UserControllerUpdateResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean> = Options2<TData, ThrowOnError> & {
     /**
@@ -89,6 +89,18 @@ export const chatControllerSearch = <ThrowOnError extends boolean = false>(optio
  */
 export const chatControllerAsk = <ThrowOnError extends boolean = false>(options: Options<ChatControllerAskData, ThrowOnError>) => (options.client ?? client).post<ChatControllerAskResponses, unknown, ThrowOnError>({
     url: '/api/v1/chat/ask',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * 목사님 전체 설교 내용 기반 AI 답변 생성 (RAG)
+ */
+export const chatControllerAskPastor = <ThrowOnError extends boolean = false>(options: Options<ChatControllerAskPastorData, ThrowOnError>) => (options.client ?? client).post<ChatControllerAskPastorResponses, unknown, ThrowOnError>({
+    url: '/api/v1/chat/ask-pastor',
     ...options,
     headers: {
         'Content-Type': 'application/json',

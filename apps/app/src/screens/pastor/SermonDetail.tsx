@@ -13,7 +13,7 @@ export default function SermonDetail({ route, navigation }: SermonDetailProps) {
   const { sermonId } = route.params;
 
   const handleTalkPress = () => {
-    navigation.navigate("talk", { sermonId });
+    navigation.navigate("talkSermon", { sermonId });
   }
 
   return (

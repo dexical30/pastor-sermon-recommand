@@ -233,6 +233,21 @@ export type AskResultDto = {
     question: string;
 };
 
+export type AskPastorQueryDto = {
+    /**
+     * 목사 ID
+     */
+    pastorId: number;
+    /**
+     * 질문
+     */
+    question: string;
+    /**
+     * 참고할 최대 청크 수
+     */
+    limit?: number;
+};
+
 export type SummaryDto = {
     /**
      * 요약 ID
@@ -501,6 +516,19 @@ export type ChatControllerAskResponses = {
 };
 
 export type ChatControllerAskResponse = ChatControllerAskResponses[keyof ChatControllerAskResponses];
+
+export type ChatControllerAskPastorData = {
+    body: AskPastorQueryDto;
+    path?: never;
+    query?: never;
+    url: '/api/v1/chat/ask-pastor';
+};
+
+export type ChatControllerAskPastorResponses = {
+    200: AskResultDto;
+};
+
+export type ChatControllerAskPastorResponse = ChatControllerAskPastorResponses[keyof ChatControllerAskPastorResponses];
 
 export type ChatControllerGetChunksData = {
     body?: never;

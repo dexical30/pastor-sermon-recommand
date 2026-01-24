@@ -9,6 +9,36 @@ import {
   Min,
 } from "class-validator";
 
+export class AskPastorQueryDto {
+  @ApiProperty({
+    description: "목사 ID",
+    example: 1,
+  })
+  @IsInt()
+  @IsNotEmpty()
+  pastorId: number;
+
+  @ApiProperty({
+    description: "질문",
+    example: "영국 성공회와 청교도의 관계는 어땠나요?",
+  })
+  @IsString()
+  question: string;
+
+  @ApiPropertyOptional({
+    description: "참고할 최대 청크 수",
+    default: 5,
+    minimum: 1,
+    maximum: 10,
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(10)
+  @Type(() => Number)
+  limit?: number = 5;
+}
+
 export class AskQueryDto {
   @ApiProperty({
     description: "설교 ID",

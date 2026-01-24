@@ -6,9 +6,12 @@ export type PastorStackParamList = {
     pastorId: number;
   };
   talk: {
-    sermonId: number;
+    pastorId: number;
   };
   sermonDetail: {
+    sermonId: number;
+  };
+  talkSermon: {
     sermonId: number;
   };
 };
@@ -17,3 +20,4 @@ export type HomeScreenProps = NativeStackScreenProps<PastorStackParamList, 'home
 export type DetailScreenProps = NativeStackScreenProps<PastorStackParamList, 'detail'>;
 export type TalkScreenProps = NativeStackScreenProps<PastorStackParamList, 'talk'>;
 export type SermonDetailScreenProps = NativeStackScreenProps<PastorStackParamList, 'sermonDetail'>;
+export type TalkSermonScreenProps = NativeStackScreenProps<PastorStackParamList, 'talkSermon'>;
