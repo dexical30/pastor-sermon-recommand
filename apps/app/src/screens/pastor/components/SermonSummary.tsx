@@ -6,7 +6,7 @@ import Box from "@/src/components/ui/Box";
 import Text from "@/src/components/ui/Text";
 import { querySermonSummaryOptions } from "@/src/features/sermon/qeury";
 import { useQuery } from "@tanstack/react-query";
-import { FlatList, FlatListProps, View } from "react-native";
+import { FlatListProps } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
 interface SermonSummaryProps extends Omit<FlatListProps<SummaryDto>, "data" | "renderItem" | "keyExtractor"> {
@@ -21,14 +21,14 @@ const SermonSummary = ({ sermonId, ...props }: SermonSummaryProps) => {
   });
 
   
+  const summary = summaries?.data?.items?.at(-1);
+
+  if (!summary) return null;
 
   return (
-    <FlatList
-      {...props}
-      data={summaries?.data?.items || []}
-      renderItem={({ item, index }) => <SummaryItem item={item} index={index} />}
-      keyExtractor={(item) => item.id.toString()}
-      contentContainerStyle={listStyles.listContent}
+    <SummaryItem 
+      item={summary}
+      index={0}
     />
   )
 }
@@ -36,9 +36,6 @@ const SermonSummary = ({ sermonId, ...props }: SermonSummaryProps) => {
 const SummaryItem = ({ item, index }: { item: SummaryDto; index: number }) => {
   return (
     <Box style={itemStyles.container}>
-      <View style={itemStyles.iconContainer}>
-        <Text style={itemStyles.iconText}>📝</Text>
-      </View>
       <Box style={itemStyles.content}>
         <Text style={itemStyles.summaryText}>{item.summary}</Text>
       </Box>
@@ -46,12 +43,6 @@ const SummaryItem = ({ item, index }: { item: SummaryDto; index: number }) => {
   )
 }
 
-const formatDuration = (ms: number) => {
-  const seconds = Math.floor(ms / 1000);
-  const minutes = Math.floor(seconds / 60);
-  const hours = Math.floor(minutes / 60);
-  return `${hours}:${minutes}:${seconds}`;
-}
 
 export default SermonSummary;
 

@@ -70,12 +70,9 @@ export default function SermonDetail({ route, navigation }: SermonDetailProps) {
 
       {/* 유튜브 플레이어 */}
       {videoId && (
-        <View style={styles.videoContainer}>
-          <SermonPlayer
-            videoId={videoId}
-            style={[styles.videoPlayer, { height: videoHeight }]}
-          />
-        </View>
+        <SermonPlayer
+          videoId={videoId}
+        />
       )}
       <ScrollView 
         contentContainerStyle={styles.scrollContent}
@@ -159,6 +156,7 @@ const styles = StyleSheet.create((theme) => ({
   videoContainer: {
     width: '100%',
     backgroundColor: '#000',
+    height: 200,
   },
   videoPlayer: {
     width: '100%',
