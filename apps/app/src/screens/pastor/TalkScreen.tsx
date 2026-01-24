@@ -1,16 +1,16 @@
+import { SourceDto } from "@/src/api";
 import { Bubble, MessageBox, MessageRole } from "@/src/components/chat";
 import BaseLayout from "@/src/components/layout/BaseLayout";
+import Box from "@/src/components/ui/Box";
+import Button from "@/src/components/ui/Button";
+import Text from "@/src/components/ui/Text";
 import { askPastor } from "@/src/features/pastor/ask-sermon";
-import { SourceDto } from "@/src/api";
 import { useMutation } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
-import { FlatList, Modal, Pressable, ScrollView } from "react-native";
+import { FlatList, Modal, Pressable, ScrollView, View } from "react-native";
 import { KeyboardAvoidingView } from "react-native-keyboard-controller";
-import { TalkScreenProps } from "./navigation-types";
-import Box from "@/src/components/ui/Box";
-import Text from "@/src/components/ui/Text";
-import Button from "@/src/components/ui/Button";
 import { StyleSheet } from "react-native-unistyles";
+import { TalkScreenProps } from "./navigation-types";
 
 interface Message {
   id: string;
@@ -21,13 +21,18 @@ interface Message {
 
 export default function TalkScreen({ navigation, route }: TalkScreenProps) {
   const { pastorId } = route.params;
+
   const { mutate: askSermonMutation, isPending } = useMutation({
     mutationFn: (question: string) => askPastor(pastorId, question),
   })
 
   const [inputText, setInputText] = useState("");
   const [messages, setMessages] = useState<Message[]>([
-    { id: "1", text: "안녕하세요! 무엇을 도와드릴까요?", role: "receiver" },
+    { 
+      id: "1", 
+      text: "안녕하세요! 목사님의 설교에 대해 궁금한 점이 있으시면 언제든지 물어보세요.", 
+      role: "receiver" 
+    },
   ]);
   const [selectedSource, setSelectedSource] = useState<SourceDto | null>(null);
 
@@ -93,7 +98,7 @@ export default function TalkScreen({ navigation, route }: TalkScreenProps) {
   return (
     <BaseLayout>
       <KeyboardAvoidingView
-        style={{ flex: 1 }}
+        style={styles.keyboardView}
         behavior="padding"
         keyboardVerticalOffset={100}
       >
@@ -101,13 +106,15 @@ export default function TalkScreen({ navigation, route }: TalkScreenProps) {
           data={messages}
           renderItem={renderMessage}
           keyExtractor={keyExtractor}
-          style={{ flex: 1 }}
+          style={styles.messageList}
+          contentContainerStyle={styles.messageListContent}
           showsVerticalScrollIndicator={false}
         />
         <MessageBox
           value={inputText}
           onChangeText={setInputText}
           onSend={handleSend}
+          disabled={isPending}
         />
       </KeyboardAvoidingView>
 
@@ -122,33 +129,51 @@ export default function TalkScreen({ navigation, route }: TalkScreenProps) {
           onPress={() => setSelectedSource(null)}
         >
           <Pressable style={styles.modalContent} onPress={(e) => e.stopPropagation()}>
-            <ScrollView style={styles.modalScrollView}>
+            <View style={styles.modalHeader}>
+              <View style={styles.modalHandle} />
               <Text style={styles.modalTitle}>
                 {selectedSource?.sermonTitle || "출처"}
               </Text>
               {selectedSource?.sermonId && (
                 <Text style={styles.modalSubtitle}>
-                  설교 ID: {selectedSource.sermonId}
+                  설교 #{selectedSource.sermonId}
                 </Text>
               )}
+            </View>
+            <ScrollView 
+              style={styles.modalScrollView}
+              contentContainerStyle={styles.modalScrollContent}
+              showsVerticalScrollIndicator={true}
+              nestedScrollEnabled={true}
+            >
               <Box style={styles.modalTextContainer}>
-                <Text style={styles.modalText}>{selectedSource?.text}</Text>
+                <Text style={styles.modalText} selectable>
+                  {selectedSource?.text}
+                </Text>
               </Box>
               {selectedSource?.sermonId && (
                 <Button 
+                  variant="primary"
+                  size="medium"
+                  fullWidth
                   style={styles.navigateButton}
                   onPress={handleNavigateToSermon}
                 >
                   <Button.Text>설교 상세 보기</Button.Text>
                 </Button>
               )}
+            </ScrollView>
+            <View style={styles.modalFooter}>
               <Button 
+                variant="outline"
+                size="medium"
+                fullWidth
                 style={styles.closeButton}
                 onPress={() => setSelectedSource(null)}
               >
                 <Button.Text>닫기</Button.Text>
               </Button>
-            </ScrollView>
+            </View>
           </Pressable>
         </Pressable>
       </Modal>
@@ -157,47 +182,96 @@ export default function TalkScreen({ navigation, route }: TalkScreenProps) {
 }
 
 const styles = StyleSheet.create((theme) => ({
+  keyboardView: {
+    flex: 1,
+  },
+  messageList: {
+    flex: 1,
+    backgroundColor: theme.colors.background,
+  },
+  messageListContent: {
+    paddingVertical: theme.gap(2),
+    paddingBottom: theme.gap(4),
+  },
   modalOverlay: {
     flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    backgroundColor: "rgba(0, 0, 0, 0.6)",
     justifyContent: "flex-end",
   },
   modalContent: {
     backgroundColor: theme.colors.background,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    maxHeight: "80%",
-    padding: theme.gap(2),
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    maxHeight: "90%",
+    flex: 1,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: -4,
+    },
+    shadowOpacity: 0.3,
+    shadowRadius: 12,
+    elevation: 16,
   },
-  modalScrollView: {
-    maxHeight: "100%",
+  modalHeader: {
+    paddingHorizontal: theme.gap(3),
+    paddingTop: theme.gap(2),
+    paddingBottom: theme.gap(2),
+    borderBottomWidth: 1,
+    borderBottomColor: theme.colors.dimmed,
+    alignItems: 'center',
+  },
+  modalHandle: {
+    width: 40,
+    height: 4,
+    backgroundColor: theme.colors.dimmed,
+    borderRadius: 2,
+    marginBottom: theme.gap(2),
   },
   modalTitle: {
-    fontSize: 20,
-    fontWeight: "bold",
-    marginBottom: theme.gap(1),
+    fontSize: theme.text.title,
+    fontWeight: "700",
+    marginBottom: theme.gap(0.5),
     color: theme.colors.text,
+    textAlign: 'center',
   },
   modalSubtitle: {
-    fontSize: 14,
+    fontSize: theme.text.caption,
     color: theme.colors.text,
-    opacity: 0.7,
-    marginBottom: theme.gap(2),
+    opacity: 0.6,
+    textAlign: 'center',
+  },
+  modalScrollView: {
+    flex: 1,
+    maxHeight: '100%',
+  },
+  modalScrollContent: {
+    padding: theme.gap(3),
+    paddingBottom: theme.gap(4),
+    flexGrow: 1,
   },
   modalTextContainer: {
     backgroundColor: theme.colors.dimmed,
-    borderRadius: 12,
-    padding: theme.gap(2),
-    marginBottom: theme.gap(2),
+    borderRadius: 16,
+    padding: theme.gap(3),
+    marginBottom: theme.gap(3),
+    minHeight: 100,
   },
   modalText: {
-    fontSize: 16,
+    fontSize: theme.text.body,
     lineHeight: 24,
     color: theme.colors.text,
+    flexShrink: 1,
+  },
+  modalFooter: {
+    paddingHorizontal: theme.gap(3),
+    paddingBottom: theme.gap(3),
+    borderTopWidth: 1,
+    borderTopColor: theme.colors.dimmed,
+    paddingTop: theme.gap(2),
   },
   navigateButton: {
-    marginBottom: theme.gap(1),
-    backgroundColor: theme.colors.success,
+    marginBottom: theme.gap(1.5),
   },
   closeButton: {
     backgroundColor: theme.colors.dimmed,

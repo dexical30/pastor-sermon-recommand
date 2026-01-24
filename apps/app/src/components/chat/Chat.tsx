@@ -44,26 +44,36 @@ const MessageBox = ({
 
 const styles = StyleSheet.create((theme) => ({
   container: {
-    paddingHorizontal: theme.gap(2),
-    paddingVertical: theme.gap(1),
+    paddingHorizontal: theme.gap(3),
+    paddingVertical: theme.gap(2),
     borderTopWidth: 1,
     borderTopColor: theme.colors.dimmed,
     backgroundColor: theme.colors.background,
     alignItems: "center",
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: -2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 8,
   },
   input: {
     flex: 1,
     paddingTop: theme.gap(1.5),
     paddingBottom: theme.gap(1.5),
-    minHeight: 40,
-    maxHeight: 100,
-    paddingHorizontal: theme.gap(1.5),
-    paddingVertical: theme.gap(1),
+    minHeight: 44,
+    maxHeight: 120,
+    paddingHorizontal: theme.gap(2),
+    paddingVertical: theme.gap(1.5),
     backgroundColor: theme.colors.dimmed,
     lineHeight: 20,
-    borderRadius: 20,
+    borderRadius: 22,
     fontSize: 16,
     color: theme.colors.text,
+    borderWidth: 1,
+    borderColor: 'transparent',
   },
 }));
 

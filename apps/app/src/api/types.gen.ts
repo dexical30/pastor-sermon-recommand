@@ -295,6 +295,10 @@ export type SermonResponseDto = {
      * 설교 설명
      */
     description: string;
+    /**
+     * 설교 유튜브 URL
+     */
+    youtubeUrl: string;
 };
 
 export type OffsetPaginationMeta = {

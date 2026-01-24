@@ -1,7 +1,13 @@
 import { Pastor } from "@/domain/pastor/entites/pastor.entity";
 import { ApiProperty } from "@nestjs/swagger";
 import { Type } from "class-transformer";
-import { IsInt, IsNotEmpty, IsObject, IsString } from "class-validator";
+import {
+  IsInt,
+  IsNotEmpty,
+  IsObject,
+  IsOptional,
+  IsString,
+} from "class-validator";
 
 export class Sermon {
   @ApiProperty({ description: "설교 ID" })
@@ -18,6 +24,11 @@ export class Sermon {
   @IsString()
   @IsNotEmpty()
   description: string;
+
+  @ApiProperty({ description: "설교 유튜브 URL" })
+  @IsString()
+  @IsOptional()
+  youtubeUrl?: string;
 
   @ApiProperty({ description: "목사님" })
   @IsObject()

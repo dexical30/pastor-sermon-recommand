@@ -13,7 +13,12 @@ export class SermonService {
   ) {}
 
   async findById(id: number) {
-    const sermon = await this.prisma.sermon.findUnique({ where: { id } });
+    const sermon = await this.prisma.sermon.findUnique({ 
+      where: { id },
+      include: {
+        media: true,
+      },
+    });
     if (!sermon) {
       throw new NotFoundException("Sermon not found");
     }
@@ -30,6 +35,7 @@ export class SermonService {
         id: sermon.id,
         title: sermon.title,
         description: sermon.description,
+        youtubeUrl: sermon.media?.mediaUrl ?? undefined,
         pastor: {
           id: pastor.id,
           name: pastor.name,
@@ -49,9 +55,17 @@ export class SermonService {
       where: { pastorId },
       skip,
       take,
+      include: {
+        media: true,
+      },
     });
     return {
-      items: sermons.map((sermon) => SermonResponseDto.fromPrisma(sermon)),
+      items: sermons.map((sermon) =>
+        SermonResponseDto.fromPrisma({
+          ...sermon,
+          youtubeUrl: sermon.media?.mediaUrl ?? undefined,
+        })
+      ),
       meta: {
         total: sermons.length,
         page: 1,

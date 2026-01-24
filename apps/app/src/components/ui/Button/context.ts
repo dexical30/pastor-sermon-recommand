@@ -5,6 +5,7 @@ export type Slot = 'icon' | 'text';
 export interface State {
   slots: Set<Slot>;
   disabled: boolean;
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "danger";
 }
 
 export interface Action {
@@ -15,6 +16,7 @@ export interface Action {
 export const Context = createContext<State & Action>({
   slots: new Set(),
   disabled: false,
+  variant: 'primary',
   register: (slot: Slot) => { throw new Error('register not implemented') },
   unregister: (slot: Slot) => { throw new Error('unregister not implemented') },
 })
