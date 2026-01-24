@@ -16,7 +16,7 @@ const htmlTemplate = (videoId: string, { width, height }: { width: number, heigh
   <body style="margin:0;background:black;">
     <iframe 
       width="${width}" height="${height}" 
-      src="https://www.youtube-nocookie.com/embed/${videoId}?playsinline=1&autoplay=1&mute=1&controls=1" 
+      src="https://www.youtube-nocookie.com/embed/${videoId}?playsinline=1&autoplay=1&mute=0&controls=1" 
       title="YouTube video player" frameborder="0" 
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
       referrerpolicy="strict-origin-when-cross-origin"
