@@ -1,20 +1,20 @@
-import 'dotenv/config';
+import "dotenv/config";
 
 const ENV = {
   STORYBOOK_ENABLED: process.env.EXPO_PUBLIC_STORYBOOK_ENABLED === "true",
   EAS_PROJECT_ID: process.env.EAS_PROJECT_ID,
   EAS_UPDATES_URL: process.env.EAS_UPDATES_URL,
-  SCHEME: 'churchpastor',
+  SCHEME: "churchpastor",
   IDENTIFIER: process.env.APP_IDENTIFIER,
-  SLUG: 'churchpastor',
-  NAME: 'churchpastor',
+  SLUG: "churchpastor",
+  NAME: "churchpastor",
   ANDROID_KEYSTORE_PASSWORD: process.env.ANDROID_KEYSTORE_PASSWORD,
   ANDROID_KEY_ALIAS: process.env.ANDROID_KEY_ALIAS,
   ANDROID_KEY_PASSWORD: process.env.ANDROID_KEY_PASSWORD,
-  APP_VERSION: '1.0.0',
-  APP_BUILD_NUMBER: '9',
-  EAS_RUNTIME_VERSION: '1.0.0',
-}
+  APP_VERSION: "1.0.0",
+  APP_BUILD_NUMBER: "9",
+  EAS_RUNTIME_VERSION: "1.0.0",
+};
 
 module.exports = {
   expo: {
@@ -30,9 +30,9 @@ module.exports = {
     newArchEnabled: true,
     extra: {
       storybookEnabled: ENV.STORYBOOK_ENABLED,
-      "eas": {
-        "projectId": ENV.EAS_PROJECT_ID
-      }
+      eas: {
+        projectId: ENV.EAS_PROJECT_ID,
+      },
     },
     ios: {
       supportsTablet: true,
@@ -72,7 +72,7 @@ module.exports = {
       [
         "@dexical/expo-store-signing",
         {
-          storeFile: `/opt/developer/app-ci/credentials/androidkey/${ENV.IDENTIFIER}.jks`,
+          storeFile: `/opt/app-ci/credentials/androidkey/${ENV.IDENTIFIER}.jks`,
           storePassword: ENV.ANDROID_KEYSTORE_PASSWORD,
           keyAlias: ENV.ANDROID_KEY_ALIAS,
           keyPassword: ENV.ANDROID_KEY_PASSWORD,
@@ -82,8 +82,8 @@ module.exports = {
     experiments: {
       reactCompiler: true,
     },
-    "updates": {
-      "url": ENV.EAS_UPDATES_URL,
+    updates: {
+      url: ENV.EAS_UPDATES_URL,
     },
   },
 };
