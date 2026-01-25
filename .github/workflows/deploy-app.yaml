@@ -11,6 +11,7 @@ on:
 jobs:
   app-ci:
     runs-on: self-hosted
+    environment: production
     env:
       APP_DIR: ${{ github.workspace }}/apps/app
 
