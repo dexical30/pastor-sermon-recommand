@@ -9,11 +9,13 @@ on:
         default: "hello self-hosted runner"
 
 jobs:
-  smoke-test:
+  app-ci:
     runs-on: self-hosted
+    env:
+      APP_DIR: ${{ github.workspace }}/apps/app
 
     concurrency:
-      group: selfhosted-smoke-test
+      group: selfhosted-app-ci
       cancel-in-progress: false
 
     steps:
@@ -33,33 +35,26 @@ jobs:
           echo "Actor: $GITHUB_ACTOR"
           echo "Event: $GITHUB_EVENT_NAME"
 
-      - name: ✉️ Input 파라미터 확인
-        run: |
-          echo "Message: ${{ inputs.message }}"
-
-      - name: 📁 파일 시스템 쓰기 테스트
-        run: |
-          echo "write test" > runner_test.txt
-          cat runner_test.txt
-          ls -la
-
-      - name: ⏱️ CPU / Memory 간단 체크
-        run: |
-          echo "CPU:"
-          uname -a
-          echo "Memory:"
-          free -h || vm_stat || true
-
-      - name: 🧹 정리
-        run: |
-          rm -f runner_test.txt
-          echo "cleanup done"
-      
       - name: Android 키스토어 생성
-        run: /opt/ci/scripts/ensure_android_keystore.sh
+        run: /opt/app-ci/scripts/ensure_android_keystore.sh
         env:
           FASTLANE_JKS: android-release.jks
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           ALLOW_KEYSTORE_AUTO_CREATE: true
+
+      - name: fastlane 배포시작
+        run: /opt/app-ci/scripts/deploy.sh
+        env:
+          NODE_ENV: production
+          EAS_PROJECT_ID: ${{ secrets.EAS_PROJECT_ID }}
+          EAS_UPDATES_URL: ${{ secrets.EAS_UPDATES_URL }}
+          SCHEME: ${{ secrets.APP_SCHEME }}
+          IDENTIFIER: ${{ secrets.APP_IDENTIFIER }}
+          SLUG: ${{ secrets.APP_SLUG }}
+          NAME: ${{ secrets.APP_NAME }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_RELEASE_STATUS: ${{ secrets.ANDROID_RELEASE_STATUS }}
