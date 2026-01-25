@@ -28,6 +28,9 @@ jobs:
         with:
           node-version: 20
 
+      - name: Enable Corepack (Yarn Berry)
+        run: corepack enable
+
       - name: 🟢 Runner 기본 정보 출력
         run: |
           echo "Runner name: $RUNNER_NAME"
@@ -45,8 +48,7 @@ jobs:
           echo "Event: $GITHUB_EVENT_NAME"
 
       - name: Install dependencies
-        working-directory: apps/app
-        run: yarn install --frozen-lockfile
+        run: yarn install --immutable
 
       - name: Android 키스토어 생성
         run: /opt/app-ci/scripts/generate-android-key.sh
