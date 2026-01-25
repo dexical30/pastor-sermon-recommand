@@ -46,6 +46,7 @@ jobs:
 
       - name: Android 키스토어 생성
         run: /opt/app-ci/scripts/generate-android-key.sh
+        working-directory: apps/app
         env:
           FASTLANE_JKS: android-release.jks
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -55,6 +56,7 @@ jobs:
           APP_IDENTIFIER: ${{ secrets.APP_IDENTIFIER }}
 
       - name: fastlane 배포시작
+        working-directory: apps/app
         run: /opt/app-ci/scripts/deploy.sh
         env:
           NODE_ENV: production
