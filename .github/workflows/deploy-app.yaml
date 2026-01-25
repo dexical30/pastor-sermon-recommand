@@ -76,3 +76,4 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           ANDROID_RELEASE_STATUS: ${{ secrets.ANDROID_RELEASE_STATUS }}
+          APP_NAME: ${{ secrets.APP_NAME }}
