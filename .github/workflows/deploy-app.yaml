@@ -44,6 +44,10 @@ jobs:
           echo "Actor: $GITHUB_ACTOR"
           echo "Event: $GITHUB_EVENT_NAME"
 
+      - name: Install dependencies
+        working-directory: apps/app
+        run: yarn install --frozen-lockfile
+
       - name: Android 키스토어 생성
         run: /opt/app-ci/scripts/generate-android-key.sh
         working-directory: apps/app
