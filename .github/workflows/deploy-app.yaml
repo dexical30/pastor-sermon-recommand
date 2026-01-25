@@ -36,7 +36,7 @@ jobs:
           echo "Event: $GITHUB_EVENT_NAME"
 
       - name: Android 키스토어 생성
-        run: /opt/app-ci/scripts/ensure_android_keystore.sh
+        run: /opt/app-ci/scripts/generate-android-key.sh
         env:
           FASTLANE_JKS: android-release.jks
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
