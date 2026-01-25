@@ -68,12 +68,11 @@ jobs:
           NODE_ENV: production
           EAS_PROJECT_ID: ${{ secrets.EAS_PROJECT_ID }}
           EAS_UPDATES_URL: ${{ secrets.EAS_UPDATES_URL }}
-          SCHEME: ${{ secrets.APP_SCHEME }}
+          APP_SCHEME: ${{ secrets.APP_SCHEME }}
           APP_IDENTIFIER: ${{ secrets.APP_IDENTIFIER }}
-          SLUG: ${{ secrets.APP_SLUG }}
-          NAME: ${{ secrets.APP_NAME }}
+          APP_SLUG: ${{ secrets.APP_SLUG }}
+          APP_NAME: ${{ secrets.APP_NAME }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           ANDROID_RELEASE_STATUS: ${{ secrets.ANDROID_RELEASE_STATUS }}
-          APP_NAME: ${{ secrets.APP_NAME }}
