@@ -43,6 +43,7 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           ALLOW_KEYSTORE_AUTO_CREATE: true
+          APP_IDENTIFIER: ${{ secrets.APP_IDENTIFIER }}
 
       - name: fastlane 배포시작
         run: /opt/app-ci/scripts/deploy.sh
