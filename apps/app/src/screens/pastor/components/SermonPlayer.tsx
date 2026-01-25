@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Dimensions, View } from "react-native";
-import { WebView, WebViewProps } from "react-native-webview";
+import WebView, { WebViewProps } from "react-native-webview";
 
 const htmlTemplate = (videoId: string, { width, height }: { width: number, height: number }) => `
 <!DOCTYPE html>
