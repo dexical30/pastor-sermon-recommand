@@ -20,17 +20,17 @@ OpenAPI로부터 생성된 API 클라이언트 패키지입니다.
 
 ```typescript
 // 기본 export 사용
-import { 
+import {
   authControllerLogin,
   sermonControllerListByPastorId,
-  type SermonResponseDto 
-} from '@packages/api';
+  type SermonResponseDto,
+} from "@packages/api";
 
 // 클라이언트 생성
-import { createClient } from '@packages/api/client';
+import { createClient } from "@packages/api/client";
 
 const client = createClient({
-  baseUrl: 'https://churchpastor-dev-api.zenithmaker.com',
+  baseUrl: "https://churchpastor-dev-api.zenithmaker.com",
 });
 ```
 

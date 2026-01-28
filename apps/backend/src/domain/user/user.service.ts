@@ -6,11 +6,17 @@ import {
 import { CreateUserDto } from "./dto/create-user.dto";
 import { UpdateUserDto } from "./dto/update-user.dto";
 
+import {
+  OffsetPaginationMeta,
+  OffsetPaginationResult,
+} from "@/shared/pagination/offset-pagination.dto";
 import { PrismaService } from "@/shared/prisma/prisma.service";
 import { validatePlainToInstance } from "@/shared/utils/validate-plain-to-instance";
 import { ConfigService } from "@nestjs/config";
 import { UserRole } from "@prisma/client";
+import { plainToInstance } from "class-transformer";
 import { BaseUserDto } from "./dto/base-user.dto";
+import { QueryUserListDto } from "./dto/query-user-list.dto";
 import { hashPassword } from "./util/password-hash";
 
 @Injectable()
@@ -30,8 +36,42 @@ export class UserService {
     return await validatePlainToInstance(createdUser, BaseUserDto);
   }
 
-  async findAll() {
-    return [];
+  async findAll(query: QueryUserListDto) {
+    const users = await this.prisma.user.findMany({
+      skip: (query.page - 1) * query.limit,
+      take: query.limit,
+      select: {
+        id: true,
+        nickname: true,
+        role: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+    });
+
+    const total = await this.prisma.user.count();
+    const meta = plainToInstance(OffsetPaginationMeta, {
+      total,
+      page: query.page,
+      limit: query.limit,
+      totalPages: Math.ceil(total / query.limit),
+      currentPage: query.page,
+      nextPage:
+        query.page < Math.ceil(total / query.limit) ? query.page + 1 : null,
+      previousPage: query.page > 1 ? query.page - 1 : null,
+      hasNextPage: query.page < Math.ceil(total / query.limit),
+      hasPreviousPage: query.page > 1 ? true : false,
+    });
+
+    return plainToInstance(OffsetPaginationResult, {
+      items: await Promise.all(
+        users.map((user) => validatePlainToInstance(user, BaseUserDto))
+      ),
+      meta,
+    });
   }
 
   async findOne(id: number) {

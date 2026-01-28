@@ -9,7 +9,4 @@ export class JwtUserDto {
 export class JwtResponseDto {
   @ApiProperty({ description: "The access token of the user" })
   accessToken: string;
-
-  @ApiProperty({ description: "The refresh token of the user" })
-  refreshToken: string;
 }

@@ -9,7 +9,7 @@ export const validatePlainToInstance = async <
   dto: R
 ) => {
   const validated = plainToInstance(dto, instance, {
-    enableImplicitConversion: true,
+    enableImplicitConversion: false,
   }) as InstanceType<R>;
   await validateOrReject(validated);
   return validated;

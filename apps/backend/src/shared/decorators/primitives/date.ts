@@ -1,9 +1,8 @@
-import { ApiProperty } from "@nestjs/swagger";
-import { ApiPropertyOptions } from "./types";
 import { applyDecorators } from "@nestjs/common";
-import { IsDate, IsNumber } from "class-validator";
+import { ApiProperty } from "@nestjs/swagger";
 import { Transform } from "class-transformer";
 import { DateTime as LuxonDateTime } from "luxon";
+import { ApiPropertyOptions } from "./types";
 
 interface DateOptions {}
 
@@ -28,7 +27,9 @@ export const DateTime = ({
   decorators.push(
     Transform(
       ({ value }) => {
-        console.log("value", value, typeof value, value instanceof Date);
+        if (value === null || value === undefined) {
+          return null;
+        }
         if (typeof value === "number") {
           return LuxonDateTime.fromMillis(value);
         }
@@ -38,11 +39,9 @@ export const DateTime = ({
         if (value instanceof Date) {
           return LuxonDateTime.fromJSDate(value);
         }
-
         if (value instanceof LuxonDateTime) {
           return value;
         }
-
         return null;
       },
       { toClassOnly: true }

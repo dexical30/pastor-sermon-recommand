@@ -1,6 +1,6 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { Transform } from "class-transformer";
-import { IsBoolean, IsNumber, Min, Max } from "class-validator";
+import { IsBoolean, IsNumber, Max, Min } from "class-validator";
 
 export class OffsetPaginationMeta {
   @IsNumber()
@@ -61,20 +61,35 @@ export class OffsetPaginationMeta {
 }
 
 export class OffsetPaginationRequest {
+  @Transform(({ value }) =>
+    value === undefined || value === "" ? 10 : Number(value)
+  )
   @IsNumber()
   @Min(1)
   @Max(100)
-  @Transform(({ value }) => value || 10)
   @ApiProperty({
     description: "The limit per page",
     example: 10,
-    required: true,
+    required: false,
+    default: 10,
   })
   limit: number;
 
+  @Transform(({ value }) =>
+    value === undefined || value === "" ? 1 : Number(value)
+  )
   @IsNumber()
   @Min(1)
-  @Transform(({ value }) => value || 1)
-  @ApiProperty({ description: "The page", example: 1, required: true })
+  @ApiProperty({
+    description: "The page",
+    example: 1,
+    required: false,
+    default: 1,
+  })
   page: number;
+}
+
+export class OffsetPaginationResult<T> {
+  meta: OffsetPaginationMeta;
+  items: T[];
 }

@@ -1,5 +1,5 @@
 import { ApiAuth } from "@/shared/swagger/auth-api";
-import { Body, Controller, Get, Post, UseGuards } from "@nestjs/common";
+import { Body, Controller, Get, Post, Res, UseGuards } from "@nestjs/common";
 import { ApiBody, ApiOkResponse } from "@nestjs/swagger";
 import { BaseUserDto } from "../user/dto/base-user.dto";
 import { UserService } from "../user/user.service";
@@ -24,8 +24,22 @@ export class AuthController {
   @ApiOkResponse({ type: JwtResponseDto })
   @ApiBody({ type: LoginDto })
   @Public()
-  async login(@CurrentUser() user: BaseUserDto) {
-    return this.authService.login(user);
+  async login(
+    @CurrentUser() user: BaseUserDto,
+    @Res({ passthrough: true }) res
+  ) {
+    const tokens = await this.authService.login(user);
+
+    res.cookie("refreshToken", tokens.refreshToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+    });
+
+    return {
+      accessToken: tokens.accessToken,
+    };
   }
 
   @Get("me")

@@ -8,6 +8,7 @@ import {
   Param,
   Patch,
   Post,
+  Query,
 } from "@nestjs/common";
 import {
   ApiCreatedResponse,
@@ -17,6 +18,7 @@ import {
 import { Public } from "../auth/strategy/jwt.guard";
 import { BaseUserDto } from "./dto/base-user.dto";
 import { CreateLocalUserDto, CreateUserDto } from "./dto/create-user.dto";
+import { QueryUserListDto } from "./dto/query-user-list.dto";
 import { UpdateUserDto } from "./dto/update-user.dto";
 import { UserService } from "./user.service";
 
@@ -33,8 +35,8 @@ export class UserController {
 
   @Get()
   @ApiOkResponse({ type: [BaseUserDto] })
-  findAll() {
-    return this.userService.findAll();
+  findAll(@Query() query: QueryUserListDto) {
+    return this.userService.findAll(query);
   }
 
   @Post("create-admin")
