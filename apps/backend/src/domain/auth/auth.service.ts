@@ -1,11 +1,12 @@
 import { Injectable } from "@nestjs/common";
 
 import { comparePassword } from "@/domain/user/util/password-hash";
-import { JwtService } from "@nestjs/jwt";
-import { UserService } from "../user/user.service";
-import { BaseUserDto } from "../user/dto/base-user.dto";
-import { ConfigService } from "@nestjs/config";
 import { AuthSchema, EnvSchema } from "@/shared/config/env.schema";
+import { ConfigService } from "@nestjs/config";
+import { JwtService } from "@nestjs/jwt";
+import { BaseUserDto } from "../user/dto/base-user.dto";
+import { UserService } from "../user/user.service";
+import { RegisterDto } from "./dto/register.dto";
 
 @Injectable()
 export class AuthService {
@@ -41,5 +42,12 @@ export class AuthService {
         expiresIn: this.authConfig.jwt.refreshTokenExpiresIn,
       }),
     };
+  }
+
+  async register(registerDto: RegisterDto) {
+    return await this.userService.createLocalAuth(
+      registerDto.username,
+      registerDto.password
+    );
   }
 }

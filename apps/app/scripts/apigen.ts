@@ -2,7 +2,7 @@
 
 import { createClient } from "@hey-api/openapi-ts";
 
-const API_URL = "http://localhost:3000/docs-json";
+const API_URL = "https://churchpastor-dev-api.zenithmaker.com/docs-json";
 
 async function main() {
   console.log("🚀 Fetching OpenAPI spec from:", API_URL);
@@ -15,7 +15,7 @@ async function main() {
         "@hey-api/typescript",
         "@hey-api/sdk",
         {
-          baseUrl: "https://churchpastor-api.zenithmaker.com",
+          baseUrl: "https://churchpastor-dev-api.zenithmaker.com",
           name: "@hey-api/client-fetch",
         },
       ],

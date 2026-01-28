@@ -1,17 +1,11 @@
 import { PickType } from "@nestjs/swagger";
-import { User } from "../entities/user.entity";
 import { Prisma } from "@prisma/client";
+import { User } from "../entities/user.entity";
 
-export class CreateUserDto extends PickType(User, [
-  "username",
-  "nickname",
-  "password",
-]) {
+export class CreateUserDto extends PickType(User, ["nickname"]) {
   toPrisma(): Prisma.UserCreateInput {
     return {
-      username: this.username,
       nickname: this.nickname,
-      password: this.password,
     };
   }
 }

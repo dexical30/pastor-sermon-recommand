@@ -1,12 +1,17 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from "@nestjs/common";
 import { CreateUserDto } from "./dto/create-user.dto";
 import { UpdateUserDto } from "./dto/update-user.dto";
 
 import { PrismaService } from "@/shared/prisma/prisma.service";
-import { BaseUserDto } from "./dto/base-user.dto";
 import { validatePlainToInstance } from "@/shared/utils/validate-plain-to-instance";
-import { hashPassword } from "./util/password-hash";
 import { ConfigService } from "@nestjs/config";
+import { plainToInstance } from "class-transformer";
+import { BaseUserDto } from "./dto/base-user.dto";
+import { hashPassword } from "./util/password-hash";
 
 @Injectable()
 export class UserService {
@@ -19,9 +24,6 @@ export class UserService {
     const createdUser = await this.prisma.user.create({
       data: {
         ...createUserDto.toPrisma(),
-        password: hashPassword(createUserDto.password, {
-          round: this.configService.get("auth.rounds"),
-        }),
       },
     });
 
@@ -45,8 +47,12 @@ export class UserService {
   }
 
   async findOneByUsername(username: string) {
-    const user = await this.prisma.user.findUnique({
-      where: { username },
+    const user = await this.prisma.user.findFirst({
+      where: {
+        localAuth: {
+          username,
+        },
+      },
     });
 
     if (!user) {
@@ -71,5 +77,46 @@ export class UserService {
     });
 
     return true;
+  }
+
+  async isExistUsername(username: string): Promise<boolean> {
+    const localAuth = await this.prisma.localAuth.findFirst({
+      where: {
+        username,
+        user: {
+          deletedAt: null,
+        },
+      },
+    });
+
+    return localAuth !== null;
+  }
+
+  async createLocalAuth(username: string, password: string) {
+    if (await this.isExistUsername(username)) {
+      throw new BadRequestException("Username already exists");
+    }
+
+    const user = await this.create(
+      plainToInstance(CreateUserDto, {
+        nickname: username,
+      })
+    );
+
+    await this.prisma.localAuth.create({
+      data: {
+        username,
+        password: hashPassword(password, {
+          round: this.configService.get("auth.rounds"),
+        }),
+        user: {
+          connect: {
+            id: user.id,
+          },
+        },
+      },
+    });
+
+    return await validatePlainToInstance(user, BaseUserDto);
   }
 }
