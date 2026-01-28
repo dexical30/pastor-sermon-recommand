@@ -1,6 +1,6 @@
+import { ApiAuth } from "@/shared/swagger/auth-api";
 import { Controller, Get, Param, Query } from "@nestjs/common";
 import { ApiOkResponse } from "@nestjs/swagger";
-import { Public } from "../auth/strategy/jwt.guard";
 import { AskResultDto } from "./dto/ask.dto";
 import { SermonListResponseDto } from "./dto/sermon-list-response.dto";
 import { SermonResponseDto } from "./dto/sermon-response.dto";
@@ -9,7 +9,7 @@ import { SermonSummaryResponseDto } from "./dto/summary-response.dto";
 import { SermonService } from "./sermon.service";
 
 @Controller("sermon")
-@Public()
+@ApiAuth()
 export class SermonController {
   constructor(private readonly sermonService: SermonService) {}
 

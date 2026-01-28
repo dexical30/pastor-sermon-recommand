@@ -1,22 +1,24 @@
+import { ApiAuth } from "@/shared/swagger/auth-api";
 import {
-  Controller,
-  Get,
-  Post,
+  BadRequestException,
   Body,
-  Patch,
-  Param,
+  Controller,
   Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
 } from "@nestjs/common";
-import { UserService } from "./user.service";
-import { CreateUserDto } from "./dto/create-user.dto";
-import { UpdateUserDto } from "./dto/update-user.dto";
 import {
   ApiCreatedResponse,
   ApiNoContentResponse,
   ApiOkResponse,
 } from "@nestjs/swagger";
+import { Public } from "../auth/strategy/jwt.guard";
 import { BaseUserDto } from "./dto/base-user.dto";
-import { ApiAuth } from "@/shared/swagger/auth-api";
+import { CreateLocalUserDto, CreateUserDto } from "./dto/create-user.dto";
+import { UpdateUserDto } from "./dto/update-user.dto";
+import { UserService } from "./user.service";
 
 @Controller("user")
 @ApiAuth()
@@ -26,13 +28,23 @@ export class UserController {
   @Post()
   @ApiCreatedResponse({ type: BaseUserDto })
   create(@Body() createUserDto: CreateUserDto) {
-    return this.userService.create(createUserDto);
+    throw new BadRequestException("Not implemented");
   }
 
   @Get()
   @ApiOkResponse({ type: [BaseUserDto] })
   findAll() {
     return this.userService.findAll();
+  }
+
+  @Post("create-admin")
+  @ApiOkResponse({ type: BaseUserDto })
+  @Public()
+  createAdmin(@Body() createLocalUserDto: CreateLocalUserDto) {
+    return this.userService.createAdmin(
+      createLocalUserDto.username,
+      createLocalUserDto.password
+    );
   }
 
   @Get(":id")

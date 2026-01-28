@@ -2,6 +2,8 @@ import { Injectable } from "@nestjs/common";
 
 import { comparePassword } from "@/domain/user/util/password-hash";
 import { AuthSchema, EnvSchema } from "@/shared/config/env.schema";
+import { PrismaService } from "@/shared/prisma/prisma.service";
+import { validatePlainToInstance } from "@/shared/utils/validate-plain-to-instance";
 import { ConfigService } from "@nestjs/config";
 import { JwtService } from "@nestjs/jwt";
 import { BaseUserDto } from "../user/dto/base-user.dto";
@@ -15,25 +17,37 @@ export class AuthService {
   constructor(
     private readonly userService: UserService,
     private readonly jwtService: JwtService,
-    private readonly configService: ConfigService<EnvSchema>
+    private readonly configService: ConfigService<EnvSchema>,
+    private readonly prisma: PrismaService
   ) {
     this.authConfig = this.configService.get("auth") as AuthSchema;
   }
 
   async validateUserWithPassword(username: string, password: string) {
-    const user = await this.userService.findOneByUsername(username);
+    const localAuth = await this.prisma.localAuth.findUnique({
+      where: {
+        username,
+      },
+      include: {
+        user: true,
+      },
+    });
 
-    const isPasswordValid = comparePassword(password, user.password);
+    if (!localAuth) {
+      return null;
+    }
+
+    const isPasswordValid = comparePassword(password, localAuth.password);
 
     if (!isPasswordValid) {
       return null;
     }
 
-    return user;
+    return await validatePlainToInstance(localAuth.user, BaseUserDto);
   }
 
   async login(user: BaseUserDto) {
-    const payload = { username: user.username, sub: user.id };
+    const payload = { nickname: user.nickname, sub: user.id };
     return {
       accessToken: this.jwtService.sign(payload, {
         expiresIn: this.authConfig.jwt.accessTokenExpiresIn,

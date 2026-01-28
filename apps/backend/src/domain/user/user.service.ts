@@ -9,7 +9,7 @@ import { UpdateUserDto } from "./dto/update-user.dto";
 import { PrismaService } from "@/shared/prisma/prisma.service";
 import { validatePlainToInstance } from "@/shared/utils/validate-plain-to-instance";
 import { ConfigService } from "@nestjs/config";
-import { plainToInstance } from "class-transformer";
+import { UserRole } from "@prisma/client";
 import { BaseUserDto } from "./dto/base-user.dto";
 import { hashPassword } from "./util/password-hash";
 
@@ -97,24 +97,33 @@ export class UserService {
       throw new BadRequestException("Username already exists");
     }
 
-    const user = await this.create(
-      plainToInstance(CreateUserDto, {
-        nickname: username,
-      })
-    );
-
-    await this.prisma.localAuth.create({
+    const createdUser = await this.prisma.user.create({
       data: {
-        username,
-        password: hashPassword(password, {
-          round: this.configService.get("auth.rounds"),
-        }),
-        user: {
-          connect: {
-            id: user.id,
+        nickname: username,
+        localAuth: {
+          create: {
+            username,
+            password: hashPassword(password, {
+              round: this.configService.get("auth.rounds"),
+            }),
           },
         },
       },
+    });
+
+    return await validatePlainToInstance(createdUser, BaseUserDto);
+  }
+
+  async createAdmin(username: string, password: string) {
+    if (await this.isExistUsername(username)) {
+      throw new BadRequestException("Username already exists");
+    }
+
+    const user = await this.createLocalAuth(username, password);
+
+    await this.prisma.user.update({
+      where: { id: user.id },
+      data: { role: UserRole.ADMIN },
     });
 
     return await validatePlainToInstance(user, BaseUserDto);

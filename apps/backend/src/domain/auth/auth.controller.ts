@@ -37,7 +37,7 @@ export class AuthController {
 
   @Post("register")
   @ApiOkResponse({ type: BaseUserDto })
-  @ApiAuth()
+  @Public()
   async register(@Body() registerDto: RegisterDto) {
     return await this.authService.register(registerDto);
   }
