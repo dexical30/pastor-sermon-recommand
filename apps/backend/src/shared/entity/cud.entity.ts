@@ -1,13 +1,12 @@
 import { DateTime } from "@/shared/decorators/primitives";
-import { DateTime as LuxonDateTime } from "luxon";
 
 export class CudEntity {
   @DateTime({ description: "The creation date of the entity", required: true })
-  createdAt: LuxonDateTime;
+  createdAt: Date;
 
   @DateTime({ description: "The update date of the entity", required: true })
-  updatedAt: LuxonDateTime;
+  updatedAt: Date;
 
   @DateTime({ description: "The deletion date of the entity", required: true })
-  deletedAt: LuxonDateTime | null;
+  deletedAt: Date | null;
 }

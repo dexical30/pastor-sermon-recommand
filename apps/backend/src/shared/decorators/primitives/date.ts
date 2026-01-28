@@ -1,7 +1,7 @@
 import { applyDecorators } from "@nestjs/common";
 import { ApiProperty } from "@nestjs/swagger";
 import { Transform } from "class-transformer";
-import { DateTime as LuxonDateTime } from "luxon";
+import { isValid, parseISO } from "date-fns";
 import { ApiPropertyOptions } from "./types";
 
 interface DateOptions {}
@@ -31,16 +31,15 @@ export const DateTime = ({
           return null;
         }
         if (typeof value === "number") {
-          return LuxonDateTime.fromMillis(value);
+          const date = new Date(value);
+          return isValid(date) ? date : null;
         }
         if (typeof value === "string") {
-          return LuxonDateTime.fromISO(value);
+          const date = parseISO(value);
+          return isValid(date) ? date : null;
         }
         if (value instanceof Date) {
-          return LuxonDateTime.fromJSDate(value);
-        }
-        if (value instanceof LuxonDateTime) {
-          return value;
+          return isValid(value) ? value : null;
         }
         return null;
       },
@@ -54,11 +53,15 @@ export const DateTime = ({
   decorators.push(
     Transform(
       ({ value }) => {
-        if (value instanceof LuxonDateTime) {
-          return value.toMillis();
-        }
         if (value instanceof Date) {
           return value.getTime();
+        }
+        if (typeof value === "number") {
+          return value;
+        }
+        if (typeof value === "string") {
+          const date = parseISO(value);
+          return isValid(date) ? date.getTime() : null;
         }
         return null;
       },
