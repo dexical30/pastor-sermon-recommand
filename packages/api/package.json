@@ -1,0 +1,26 @@
+{
+  "name": "@packages/api",
+  "version": "1.0.0",
+  "main": "./generated/index.ts",
+  "types": "./generated/index.ts",
+  "exports": {
+    ".": {
+      "types": "./generated/index.ts",
+      "import": "./generated/index.ts",
+      "require": "./generated/index.ts"
+    },
+    "./client": {
+      "types": "./generated/client/index.ts",
+      "import": "./generated/client/index.ts",
+      "require": "./generated/client/index.ts"
+    }
+  },
+  "packageManager": "yarn@4.12.0",
+  "scripts": {
+    "apigen": "tsx apigen.ts"
+  },
+  "devDependencies": {
+    "@hey-api/openapi-ts": "^0.90.4",
+    "tsx": "^4.21.0"
+  }
+}
