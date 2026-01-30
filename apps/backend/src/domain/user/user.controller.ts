@@ -16,7 +16,7 @@ import {
   ApiOkResponse,
 } from "@nestjs/swagger";
 import { Public } from "../auth/strategy/jwt.guard";
-import { BaseUserDto } from "./dto/base-user.dto";
+import { BaseUserDto, UserListResponseDto } from "./dto/base-user.dto";
 import { CreateLocalUserDto, CreateUserDto } from "./dto/create-user.dto";
 import { QueryUserListDto } from "./dto/query-user-list.dto";
 import { UpdateUserDto } from "./dto/update-user.dto";
@@ -34,7 +34,7 @@ export class UserController {
   }
 
   @Get()
-  @ApiOkResponse({ type: [BaseUserDto] })
+  @ApiOkResponse({ type: UserListResponseDto })
   findAll(@Query() query: QueryUserListDto) {
     return this.userService.findAll(query);
   }

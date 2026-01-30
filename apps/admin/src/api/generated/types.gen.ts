@@ -34,6 +34,54 @@ export type BaseUserDto = {
     role: string;
 };
 
+export type OffsetPaginationMeta = {
+    /**
+     * The total number of items
+     */
+    total: number;
+    /**
+     * The current page
+     */
+    page: number;
+    /**
+     * The limit per page
+     */
+    limit: number;
+    /**
+     * The total number of pages
+     */
+    totalPages: number;
+    /**
+     * The current page
+     */
+    currentPage: number;
+    /**
+     * The next page
+     */
+    nextPage: {
+        [key: string]: unknown;
+    };
+    /**
+     * The previous page
+     */
+    previousPage: {
+        [key: string]: unknown;
+    };
+    /**
+     * Whether there is a next page
+     */
+    hasNextPage: boolean;
+    /**
+     * Whether there is a previous page
+     */
+    hasPreviousPage: boolean;
+};
+
+export type UserListResponseDto = {
+    meta: OffsetPaginationMeta;
+    items: Array<BaseUserDto>;
+};
+
 export type CreateLocalUserDto = {
     /**
      * The username of the user
@@ -307,49 +355,6 @@ export type SermonResponseDto = {
     youtubeUrl: string;
 };
 
-export type OffsetPaginationMeta = {
-    /**
-     * The total number of items
-     */
-    total: number;
-    /**
-     * The current page
-     */
-    page: number;
-    /**
-     * The limit per page
-     */
-    limit: number;
-    /**
-     * The total number of pages
-     */
-    totalPages: number;
-    /**
-     * The current page
-     */
-    currentPage: number;
-    /**
-     * The next page
-     */
-    nextPage: {
-        [key: string]: unknown;
-    };
-    /**
-     * The previous page
-     */
-    previousPage: {
-        [key: string]: unknown;
-    };
-    /**
-     * Whether there is a next page
-     */
-    hasNextPage: boolean;
-    /**
-     * Whether there is a previous page
-     */
-    hasPreviousPage: boolean;
-};
-
 export type SermonListResponseDto = {
     items: Array<SermonResponseDto>;
     meta: OffsetPaginationMeta;
@@ -418,7 +423,7 @@ export type UserControllerFindAllData = {
 };
 
 export type UserControllerFindAllResponses = {
-    200: Array<BaseUserDto>;
+    200: UserListResponseDto;
 };
 
 export type UserControllerFindAllResponse = UserControllerFindAllResponses[keyof UserControllerFindAllResponses];

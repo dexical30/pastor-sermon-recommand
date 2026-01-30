@@ -18,17 +18,16 @@ async function bootstrap() {
     }
   };
 
-  process.on("SIGINT", () => shutdown("SIGINT"));
-  process.on("SIGTERM", () => shutdown("SIGTERM"));
-
   app.setGlobalPrefix("api/v1");
   app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));
   app.useGlobalPipes(new ValidationPipe({ transform: true }));
 
-  app.enableCors({
-    origin: "*",
-    credentials: true,
-  });
+  if (process.env.NODE_ENV !== "production") {
+    app.enableCors({
+      origin: "*",
+      credentials: true,
+    });
+  }
 
   setupSwagger(app);
   const port = process.env.SERVER_PORT ?? 3000;

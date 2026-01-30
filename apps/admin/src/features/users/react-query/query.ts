@@ -1,6 +1,11 @@
 import { useAuthStore } from "@/shared/store/auth-store";
-import { authControllerMe } from "@api/sdk.gen";
+import {
+  authControllerMe,
+  userControllerFindAll,
+  userControllerFindOne,
+} from "@api/sdk.gen";
 import { queryOptions } from "@tanstack/react-query";
+import { usersListKey } from "./keys";
 
 export const meQueryOptions = queryOptions({
   queryKey: ["me"],
@@ -18,3 +23,56 @@ export const meQueryOptions = queryOptions({
     return data;
   },
 });
+
+export type UsersListQueryParams = {
+  page?: number;
+  limit?: number;
+};
+
+export const usersListQueryOptions = queryOptions({
+  queryKey: usersListKey,
+  queryFn: async () => {
+    const { data, error } = await userControllerFindAll();
+    if (error) {
+      throw error;
+    }
+    return (
+      data ?? {
+        items: [],
+        meta: {
+          total: 0,
+          page: 1,
+          limit: 10,
+        },
+      }
+    );
+  },
+});
+
+export const usersListQueryOptionsWithParams = (
+  params?: UsersListQueryParams
+) =>
+  queryOptions({
+    queryKey: [...usersListKey, params],
+    queryFn: async () => {
+      const { data, error } = await userControllerFindAll({
+        query: { page: params?.page, limit: params?.limit },
+      });
+      if (error) {
+        throw error;
+      }
+      return data ?? [];
+    },
+  });
+
+export const userDetailQueryOptions = (id: string) =>
+  queryOptions({
+    queryKey: [...usersListKey, "detail", id],
+    queryFn: async () => {
+      const { data, error } = await userControllerFindOne({ path: { id } });
+      if (error) {
+        throw error;
+      }
+      return data;
+    },
+  });

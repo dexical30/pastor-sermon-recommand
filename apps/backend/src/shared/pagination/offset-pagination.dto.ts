@@ -73,7 +73,7 @@ export class OffsetPaginationRequest {
     required: false,
     default: 10,
   })
-  limit: number;
+  limit: number = 10;
 
   @Transform(({ value }) =>
     value === undefined || value === "" ? 1 : Number(value)
@@ -86,7 +86,7 @@ export class OffsetPaginationRequest {
     required: false,
     default: 1,
   })
-  page: number;
+  page: number = 1;
 }
 
 export class OffsetPaginationResult<T> {
