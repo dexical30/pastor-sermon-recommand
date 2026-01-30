@@ -1,7 +1,5 @@
-import { Link } from "@tanstack/react-router";
-import { LogOut, User } from "lucide-react";
-import { SidebarTrigger } from "@/components/ui/sidebar";
-import { Separator } from "@/components/ui/separator";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -10,12 +8,17 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { useAuthStore } from "@/shared/auth-store";
+import { Separator } from "@/components/ui/separator";
+import { SidebarTrigger } from "@/components/ui/sidebar";
+import { meQueryOptions } from "@/features/users/react-query/query";
+import { useAuthStore } from "@/shared/store/auth-store";
+import { useQuery } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
+import { LogOut, User } from "lucide-react";
 
 export function AppHeader() {
-  const { user, logout } = useAuthStore();
+  const { actions } = useAuthStore();
+  const { data: user } = useQuery(meQueryOptions);
 
   return (
     <header className="flex h-14 shrink-0 items-center gap-2 border-b px-4">
@@ -27,7 +30,9 @@ export function AppHeader() {
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" className="relative h-8 w-8 rounded-full">
             <Avatar className="h-8 w-8">
-              <AvatarFallback>{user?.nickname?.charAt(0) ?? "U"}</AvatarFallback>
+              <AvatarFallback>
+                {user?.nickname?.charAt(0) ?? "U"}
+              </AvatarFallback>
             </Avatar>
           </Button>
         </DropdownMenuTrigger>
@@ -46,7 +51,7 @@ export function AppHeader() {
             </Link>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={logout} className="cursor-pointer">
+          <DropdownMenuItem onClick={actions.logout} className="cursor-pointer">
             <LogOut className="mr-2 h-4 w-4" />
             로그아웃
           </DropdownMenuItem>

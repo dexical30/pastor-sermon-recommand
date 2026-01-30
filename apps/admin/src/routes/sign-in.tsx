@@ -1,42 +1,43 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
-import { Church } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { useAuthStore } from "@/shared/auth-store";
+import { loginIDPWMutationOptions } from "@/features/auth/react-query/mutation";
+import { useMutation } from "@tanstack/react-query";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { Church } from "lucide-react";
 
 function SignInPage() {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-  const { login } = useAuthStore();
+  const {
+    mutate: login,
+    error,
+    isPending,
+  } = useMutation(loginIDPWMutationOptions);
   const navigate = useNavigate();
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setError("");
+    const formData = new FormData(e.target as HTMLFormElement);
+    const username = formData.get("username") as string;
+    const password = formData.get("password") as string;
 
-    if (!username || !password) {
-      setError("아이디와 비밀번호를 입력해주세요.");
-      return;
-    }
-
-    setLoading(true);
-    try {
-      const success = await login(username, password);
-      if (success) {
-        navigate({ to: "/" });
+    login(
+      { username, password },
+      {
+        onSuccess: () => {
+          navigate({ to: "/" });
+        },
+        onError: (error) => {
+          console.error(error);
+        },
       }
-    } catch {
-      setError("로그인에 실패했습니다.");
-    } finally {
-      setLoading(false);
-    }
+    );
   };
-
   return (
     <div className="flex min-h-screen items-center justify-center bg-background">
       <Card className="w-full max-w-sm">
@@ -51,26 +52,17 @@ function SignInPage() {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="username">아이디</Label>
-              <Input
-                id="username"
-                placeholder="admin"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-              />
+              <Input name="username" placeholder="admin" />
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">비밀번호</Label>
-              <Input
-                id="password"
-                type="password"
-                placeholder="비밀번호"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
+              <Input name="password" type="password" placeholder="비밀번호" />
             </div>
-            {error && <p className="text-sm text-destructive">{error}</p>}
-            <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? "로그인 중..." : "로그인"}
+            {error && (
+              <p className="text-sm text-destructive">{error.message}</p>
+            )}
+            <Button type="submit" className="w-full" disabled={isPending}>
+              {isPending ? "로그인 중..." : "로그인"}
             </Button>
           </form>
         </CardContent>

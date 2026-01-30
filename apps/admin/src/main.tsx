@@ -1,11 +1,11 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import "@/app.css";
+import { ThemeProvider } from "@/providers/theme-provider";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { RouterProvider, createRouter } from "@tanstack/react-router";
-import { ThemeProvider } from "@/shared/theme-provider";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
 import { routeTree } from "./routeTree.gen";
-import "@/app.css";
 
 const queryClient = new QueryClient();
 
@@ -25,5 +25,5 @@ createRoot(document.getElementById("root")!).render(
       </ThemeProvider>
       <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
-  </StrictMode>,
+  </StrictMode>
 );

@@ -25,6 +25,11 @@ async function bootstrap() {
   app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));
   app.useGlobalPipes(new ValidationPipe({ transform: true }));
 
+  app.enableCors({
+    origin: "*",
+    credentials: true,
+  });
+
   setupSwagger(app);
   const port = process.env.SERVER_PORT ?? 3000;
   await app.listen(port);

@@ -6,17 +6,9 @@ export type ClientOptions = {
 
 export type CreateUserDto = {
     /**
-     * The username of the user
-     */
-    username: string;
-    /**
      * The nickname of the user
      */
     nickname: string;
-    /**
-     * The password of the user
-     */
-    password: string;
 };
 
 export type BaseUserDto = {
@@ -33,13 +25,20 @@ export type BaseUserDto = {
      */
     id: number;
     /**
-     * The username of the user
-     */
-    username: string;
-    /**
      * The nickname of the user
      */
     nickname: string;
+    /**
+     * The role of the user
+     */
+    role: string;
+};
+
+export type CreateLocalUserDto = {
+    /**
+     * The username of the user
+     */
+    username: string;
     /**
      * The password of the user
      */
@@ -69,10 +68,17 @@ export type JwtResponseDto = {
      * The access token of the user
      */
     accessToken: string;
+};
+
+export type RegisterDto = {
     /**
-     * The refresh token of the user
+     * The username of the user
      */
-    refreshToken: string;
+    username: string;
+    /**
+     * The password of the user
+     */
+    password: string;
 };
 
 export type SearchQueryDto = {
@@ -398,7 +404,16 @@ export type PastorResponseDto = {
 export type UserControllerFindAllData = {
     body?: never;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * The limit per page
+         */
+        limit?: number;
+        /**
+         * The page
+         */
+        page?: number;
+    };
     url: '/api/v1/user';
 };
 
@@ -420,6 +435,19 @@ export type UserControllerCreateResponses = {
 };
 
 export type UserControllerCreateResponse = UserControllerCreateResponses[keyof UserControllerCreateResponses];
+
+export type UserControllerCreateAdminData = {
+    body: CreateLocalUserDto;
+    path?: never;
+    query?: never;
+    url: '/api/v1/user/create-admin';
+};
+
+export type UserControllerCreateAdminResponses = {
+    200: BaseUserDto;
+};
+
+export type UserControllerCreateAdminResponse = UserControllerCreateAdminResponses[keyof UserControllerCreateAdminResponses];
 
 export type UserControllerRemoveData = {
     body?: never;
@@ -494,6 +522,19 @@ export type AuthControllerMeResponses = {
 };
 
 export type AuthControllerMeResponse = AuthControllerMeResponses[keyof AuthControllerMeResponses];
+
+export type AuthControllerRegisterData = {
+    body: RegisterDto;
+    path?: never;
+    query?: never;
+    url: '/api/v1/auth/register';
+};
+
+export type AuthControllerRegisterResponses = {
+    200: BaseUserDto;
+};
+
+export type AuthControllerRegisterResponse = AuthControllerRegisterResponses[keyof AuthControllerRegisterResponses];
 
 export type ChatControllerSearchData = {
     body: SearchQueryDto;

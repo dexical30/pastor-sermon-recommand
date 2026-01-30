@@ -2,7 +2,7 @@
 
 import type { Client, Options as Options2, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AuthControllerLoginData, AuthControllerLoginResponses, AuthControllerMeData, AuthControllerMeResponses, ChatControllerAskData, ChatControllerAskPastorData, ChatControllerAskPastorResponses, ChatControllerAskResponses, ChatControllerGetChunkByIdData, ChatControllerGetChunkByIdResponses, ChatControllerGetChunksData, ChatControllerGetChunksResponses, ChatControllerGetSummariesData, ChatControllerGetSummariesResponses, ChatControllerSearchData, ChatControllerSearchResponses, PastorControllerFindOneData, PastorControllerFindOneResponses, SermonControllerAskData, SermonControllerAskResponses, SermonControllerFindOneData, SermonControllerFindOneResponses, SermonControllerGetSummaryData, SermonControllerGetSummaryResponses, SermonControllerGetTimelineData, SermonControllerGetTimelineResponses, SermonControllerListByPastorIdData, SermonControllerListByPastorIdResponses, UserControllerCreateData, UserControllerCreateResponses, UserControllerFindAllData, UserControllerFindAllResponses, UserControllerFindOneData, UserControllerFindOneResponses, UserControllerRemoveData, UserControllerRemoveResponses, UserControllerUpdateData, UserControllerUpdateResponses } from './types.gen';
+import type { AuthControllerLoginData, AuthControllerLoginResponses, AuthControllerMeData, AuthControllerMeResponses, AuthControllerRegisterData, AuthControllerRegisterResponses, ChatControllerAskData, ChatControllerAskPastorData, ChatControllerAskPastorResponses, ChatControllerAskResponses, ChatControllerGetChunkByIdData, ChatControllerGetChunkByIdResponses, ChatControllerGetChunksData, ChatControllerGetChunksResponses, ChatControllerGetSummariesData, ChatControllerGetSummariesResponses, ChatControllerSearchData, ChatControllerSearchResponses, PastorControllerFindOneData, PastorControllerFindOneResponses, SermonControllerAskData, SermonControllerAskResponses, SermonControllerFindOneData, SermonControllerFindOneResponses, SermonControllerGetSummaryData, SermonControllerGetSummaryResponses, SermonControllerGetTimelineData, SermonControllerGetTimelineResponses, SermonControllerListByPastorIdData, SermonControllerListByPastorIdResponses, UserControllerCreateAdminData, UserControllerCreateAdminResponses, UserControllerCreateData, UserControllerCreateResponses, UserControllerFindAllData, UserControllerFindAllResponses, UserControllerFindOneData, UserControllerFindOneResponses, UserControllerRemoveData, UserControllerRemoveResponses, UserControllerUpdateData, UserControllerUpdateResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean> = Options2<TData, ThrowOnError> & {
     /**
@@ -27,6 +27,16 @@ export const userControllerFindAll = <ThrowOnError extends boolean = false>(opti
 export const userControllerCreate = <ThrowOnError extends boolean = false>(options: Options<UserControllerCreateData, ThrowOnError>) => (options.client ?? client).post<UserControllerCreateResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
     url: '/api/v1/user',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const userControllerCreateAdmin = <ThrowOnError extends boolean = false>(options: Options<UserControllerCreateAdminData, ThrowOnError>) => (options.client ?? client).post<UserControllerCreateAdminResponses, unknown, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/api/v1/user/create-admin',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -70,6 +80,16 @@ export const authControllerMe = <ThrowOnError extends boolean = false>(options?:
     security: [{ scheme: 'bearer', type: 'http' }],
     url: '/api/v1/auth/me',
     ...options
+});
+
+export const authControllerRegister = <ThrowOnError extends boolean = false>(options: Options<AuthControllerRegisterData, ThrowOnError>) => (options.client ?? client).post<AuthControllerRegisterResponses, unknown, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/api/v1/auth/register',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
 });
 
 /**
@@ -117,14 +137,38 @@ export const chatControllerGetChunkById = <ThrowOnError extends boolean = false>
  */
 export const chatControllerGetSummaries = <ThrowOnError extends boolean = false>(options: Options<ChatControllerGetSummariesData, ThrowOnError>) => (options.client ?? client).get<ChatControllerGetSummariesResponses, unknown, ThrowOnError>({ url: '/api/v1/chat/summaries/{sermonId}', ...options });
 
-export const sermonControllerListByPastorId = <ThrowOnError extends boolean = false>(options: Options<SermonControllerListByPastorIdData, ThrowOnError>) => (options.client ?? client).get<SermonControllerListByPastorIdResponses, unknown, ThrowOnError>({ url: '/api/v1/sermon/pastor/{pastorId}', ...options });
+export const sermonControllerListByPastorId = <ThrowOnError extends boolean = false>(options: Options<SermonControllerListByPastorIdData, ThrowOnError>) => (options.client ?? client).get<SermonControllerListByPastorIdResponses, unknown, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/api/v1/sermon/pastor/{pastorId}',
+    ...options
+});
 
-export const sermonControllerGetTimeline = <ThrowOnError extends boolean = false>(options: Options<SermonControllerGetTimelineData, ThrowOnError>) => (options.client ?? client).get<SermonControllerGetTimelineResponses, unknown, ThrowOnError>({ url: '/api/v1/sermon/{id}/timeline', ...options });
+export const sermonControllerGetTimeline = <ThrowOnError extends boolean = false>(options: Options<SermonControllerGetTimelineData, ThrowOnError>) => (options.client ?? client).get<SermonControllerGetTimelineResponses, unknown, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/api/v1/sermon/{id}/timeline',
+    ...options
+});
 
-export const sermonControllerGetSummary = <ThrowOnError extends boolean = false>(options: Options<SermonControllerGetSummaryData, ThrowOnError>) => (options.client ?? client).get<SermonControllerGetSummaryResponses, unknown, ThrowOnError>({ url: '/api/v1/sermon/{id}/summary', ...options });
+export const sermonControllerGetSummary = <ThrowOnError extends boolean = false>(options: Options<SermonControllerGetSummaryData, ThrowOnError>) => (options.client ?? client).get<SermonControllerGetSummaryResponses, unknown, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/api/v1/sermon/{id}/summary',
+    ...options
+});
 
-export const sermonControllerAsk = <ThrowOnError extends boolean = false>(options: Options<SermonControllerAskData, ThrowOnError>) => (options.client ?? client).get<SermonControllerAskResponses, unknown, ThrowOnError>({ url: '/api/v1/sermon/{id}/ask', ...options });
+export const sermonControllerAsk = <ThrowOnError extends boolean = false>(options: Options<SermonControllerAskData, ThrowOnError>) => (options.client ?? client).get<SermonControllerAskResponses, unknown, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/api/v1/sermon/{id}/ask',
+    ...options
+});
 
-export const sermonControllerFindOne = <ThrowOnError extends boolean = false>(options: Options<SermonControllerFindOneData, ThrowOnError>) => (options.client ?? client).get<SermonControllerFindOneResponses, unknown, ThrowOnError>({ url: '/api/v1/sermon/{id}', ...options });
+export const sermonControllerFindOne = <ThrowOnError extends boolean = false>(options: Options<SermonControllerFindOneData, ThrowOnError>) => (options.client ?? client).get<SermonControllerFindOneResponses, unknown, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/api/v1/sermon/{id}',
+    ...options
+});
 
-export const pastorControllerFindOne = <ThrowOnError extends boolean = false>(options: Options<PastorControllerFindOneData, ThrowOnError>) => (options.client ?? client).get<PastorControllerFindOneResponses, unknown, ThrowOnError>({ url: '/api/v1/pastor/{id}', ...options });
+export const pastorControllerFindOne = <ThrowOnError extends boolean = false>(options: Options<PastorControllerFindOneData, ThrowOnError>) => (options.client ?? client).get<PastorControllerFindOneResponses, unknown, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/api/v1/pastor/{id}',
+    ...options
+});

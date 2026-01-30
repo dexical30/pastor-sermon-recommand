@@ -1,11 +1,16 @@
-import { createRootRoute, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
+import { AppHeader } from "@/components/app-header";
+import { AppSidebar } from "@/components/app-sidebar";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { Toaster } from "@/components/ui/sonner";
+import { useAuthStore } from "@/shared/store/auth-store";
+import {
+  createRootRoute,
+  Outlet,
+  useNavigate,
+  useRouterState,
+} from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import { useEffect } from "react";
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/app-sidebar";
-import { AppHeader } from "@/components/app-header";
-import { Toaster } from "@/components/ui/sonner";
-import { useAuthStore } from "@/shared/auth-store";
 
 function RootComponent() {
   const { isAuthenticated } = useAuthStore();

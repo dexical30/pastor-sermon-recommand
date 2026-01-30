@@ -1,15 +1,26 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { useAuthStore } from "@/shared/auth-store";
+import { meQueryOptions } from "@/features/users/react-query/query";
+import { useAuthStore } from "@/shared/store/auth-store";
+import { useQuery } from "@tanstack/react-query";
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import { toast } from "sonner";
 
 function ProfilePage() {
-  const { user, updateNickname, logout } = useAuthStore();
+  const { actions } = useAuthStore();
+
+  const { data: user } = useQuery(meQueryOptions);
+
   const [nickname, setNickname] = useState(user?.nickname ?? "");
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -17,7 +28,6 @@ function ProfilePage() {
 
   const handleNicknameUpdate = (e: React.FormEvent) => {
     e.preventDefault();
-    updateNickname(nickname);
     toast.success("닉네임이 변경되었습니다.");
   };
 
@@ -118,7 +128,7 @@ function ProfilePage() {
 
       <Separator />
 
-      <Button variant="destructive" onClick={logout}>
+      <Button variant="destructive" onClick={actions.logout}>
         로그아웃
       </Button>
     </div>

@@ -10,13 +10,14 @@ async function main() {
   try {
     await createClient({
       input: API_URL,
-      output: "src/api",
+      output: "src/api/generated",
       plugins: [
         "@hey-api/typescript",
         "@hey-api/sdk",
         {
           baseUrl: "https://churchpastor-dev-api.zenithmaker.com",
           name: "@hey-api/client-fetch",
+          runtimeConfigPath: "../client.ts",
         },
       ],
     });
