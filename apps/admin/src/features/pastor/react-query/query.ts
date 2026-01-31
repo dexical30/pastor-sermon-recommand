@@ -1,4 +1,3 @@
-import { sermonControllerListByPastorId } from "@api/sdk.gen";
 import type { OffsetPaginationMeta, PastorResponseDto } from "@api/types.gen";
 import { client } from "@api/client.gen";
 import { queryOptions } from "@tanstack/react-query";
@@ -21,11 +20,9 @@ const emptyMeta: OffsetPaginationMeta = {
   currentPage: 1,
   nextPage: {},
   previousPage: {},
-  hasNextPage: false,
-  hasPreviousPage: false,
 };
 
-export const fetchPastors = async (): Promise<PastorListResponseDto> => {
+export const fetchPastors = async () => {
   const { data, error } = await client.get<PastorListResponseDto>({
     url: "/api/v1/pastor",
     security: [{ scheme: "bearer", type: "http" }],
@@ -35,7 +32,7 @@ export const fetchPastors = async (): Promise<PastorListResponseDto> => {
     throw error;
   }
 
-  return (data ?? { items: [], meta: emptyMeta }) as PastorListResponseDto;
+  return data ?? { items: [], meta: emptyMeta };
 };
 
 export const pastorListQueryOptions = queryOptions({
@@ -47,33 +44,12 @@ export const pastorListWithCountsQueryOptions = queryOptions({
   queryKey: pastorListWithCountsKey,
   queryFn: async () => {
     const list = await fetchPastors();
-    const sermonCounts = await Promise.all(
-      list.items.map(async (pastor: PastorResponseDto) => {
-        const { data, error } = await sermonControllerListByPastorId({
-          path: { pastorId: String(pastor.id) },
-        });
-        if (error) {
-          throw error;
-        }
-        return {
-          pastorId: pastor.id,
-          count: data?.meta?.total ?? data?.items?.length ?? 0,
-        };
-      })
-    );
-
-    const countsMap = new Map(
-      sermonCounts.map((item: { pastorId: number; count: number }) => [
-        item.pastorId,
-        item.count,
-      ])
-    );
 
     return {
       ...list,
-      items: list.items.map((pastor: PastorResponseDto) => ({
+      items: list.items.map((pastor) => ({
         ...pastor,
-        sermonCount: countsMap.get(pastor.id) ?? 0,
+        sermonCount: pastor.sermonCount ?? 0,
       })),
     };
   },

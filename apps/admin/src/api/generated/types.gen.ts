@@ -4,34 +4,22 @@ export type ClientOptions = {
     baseUrl: string;
 };
 
-export type CreateUserDto = {
+export type LoginRequestDto = {
     /**
-     * The nickname of the user
+     * The username of the user
      */
-    nickname: string;
+    username: string;
+    /**
+     * The password of the user
+     */
+    password: string;
 };
 
-export type BaseUserDto = {
+export type LoginResponseDto = {
     /**
-     * The creation date of the entity
+     * The access token for authentication
      */
-    createdAt: number;
-    /**
-     * The update date of the entity
-     */
-    updatedAt: number;
-    /**
-     * The ID of the user
-     */
-    id: number;
-    /**
-     * The nickname of the user
-     */
-    nickname: string;
-    /**
-     * The role of the user
-     */
-    role: string;
+    accessToken: string;
 };
 
 export type OffsetPaginationMeta = {
@@ -77,282 +65,259 @@ export type OffsetPaginationMeta = {
     hasPreviousPage: boolean;
 };
 
+export type UserResponseDto = {
+    /**
+     * User ID
+     */
+    id: number;
+    /**
+     * User nickname
+     */
+    nickname: string;
+    /**
+     * User role
+     */
+    role: 'USER' | 'ADMIN';
+    /**
+     * Created timestamp
+     */
+    createdAt: string;
+    /**
+     * Updated timestamp
+     */
+    updatedAt: string;
+};
+
 export type UserListResponseDto = {
     meta: OffsetPaginationMeta;
-    items: Array<BaseUserDto>;
+    items: Array<UserResponseDto>;
 };
 
-export type CreateLocalUserDto = {
+export type UpdateUserRequestDto = {
     /**
-     * The username of the user
-     */
-    username: string;
-    /**
-     * The password of the user
-     */
-    password: string;
-};
-
-export type UpdateUserDto = {
-    /**
-     * The nickname of the user
+     * User nickname
      */
     nickname?: string;
 };
 
-export type LoginDto = {
+export type AdminCreateUserRequestDto = {
     /**
-     * The username of the user
+     * Username for login
      */
     username: string;
     /**
-     * The password of the user
+     * Password
      */
     password: string;
+    /**
+     * User nickname
+     */
+    nickname?: string;
+    /**
+     * User role
+     */
+    role?: 'USER' | 'ADMIN';
 };
 
-export type JwtResponseDto = {
+export type AdminUserResponseDto = {
     /**
-     * The access token of the user
+     * User ID
      */
-    accessToken: string;
+    id: number;
+    /**
+     * User nickname
+     */
+    nickname: string;
+    /**
+     * Username for login
+     */
+    username?: string;
+    /**
+     * User role
+     */
+    role: 'USER' | 'ADMIN';
+    /**
+     * Created timestamp
+     */
+    createdAt: string;
+    /**
+     * Updated timestamp
+     */
+    updatedAt: string;
 };
 
-export type RegisterDto = {
+export type AdminUpdateUserRequestDto = {
     /**
-     * The username of the user
+     * User nickname
      */
-    username: string;
+    nickname?: string;
     /**
-     * The password of the user
+     * User role
      */
-    password: string;
+    role?: 'USER' | 'ADMIN';
 };
 
 export type SearchQueryDto = {
     /**
-     * 설교 ID
+     * Sermon ID to search within
      */
-    sermonId?: number;
+    sermonId: number;
     /**
-     * 검색할 질문 프롬프트
+     * Search query text
      */
     query: string;
     /**
-     * 반환할 최대 결과 수
+     * Maximum number of results
      */
     limit?: number;
 };
 
 export type ChunkDto = {
-    /**
-     * 청크 ID
-     */
     id: number;
-    /**
-     * 시작 시간 (ms)
-     */
     start: number;
-    /**
-     * 종료 시간 (ms)
-     */
     end: number;
-    /**
-     * 텍스트 내용
-     */
     text: string;
-    /**
-     * 평균 로그 확률 (인식 신뢰도)
-     */
     avgLogprob?: {
         [key: string]: unknown;
     };
-    /**
-     * 무음 비율
-     */
     noSpeechRatio?: {
         [key: string]: unknown;
     };
-    /**
-     * 요약
-     */
     summary?: {
         [key: string]: unknown;
     };
-    /**
-     * 주제
-     */
     topic?: {
         [key: string]: unknown;
     };
-    /**
-     * 키워드
-     */
     keywords?: {
         [key: string]: unknown;
     };
-    /**
-     * 중요도
-     */
     importance?: {
         [key: string]: unknown;
     };
-    /**
-     * 검색 유사도 거리 (낮을수록 유사)
-     */
     distance: number;
-    /**
-     * 설교 ID
-     */
-    sermonId?: number;
-    /**
-     * 설교 제목
-     */
+    sermonId: number;
     sermonTitle?: string;
 };
 
 export type SearchResultDto = {
-    /**
-     * 검색 결과 청크 목록
-     */
     chunks: Array<ChunkDto>;
-    /**
-     * 검색 쿼리
-     */
     query: string;
-    /**
-     * 총 결과 수
-     */
     total: number;
 };
 
 export type AskQueryDto = {
     /**
-     * 설교 ID
+     * Sermon ID to ask about
      */
     sermonId: number;
     /**
-     * 질문
+     * Question to ask
      */
     question: string;
     /**
-     * 참고할 최대 청크 수
+     * Maximum number of context chunks
      */
     limit?: number;
 };
 
 export type SourceDto = {
-    /**
-     * 청크 ID
-     */
     id: number;
-    /**
-     * 설교 ID
-     */
-    sermonId?: number;
-    /**
-     * 설교 제목
-     */
+    sermonId: number;
     sermonTitle?: string;
-    /**
-     * 시작 시간 (ms)
-     */
     start: number;
-    /**
-     * 종료 시간 (ms)
-     */
     end: number;
-    /**
-     * 텍스트 내용
-     */
     text: string;
-    /**
-     * 유사도 거리
-     */
     distance: number;
 };
 
 export type AskResultDto = {
     /**
-     * AI 생성 답변
+     * AI-generated answer
      */
     answer: string;
     /**
-     * 인용된 출처 목록
+     * Source chunks used for answer
      */
     sources: Array<SourceDto>;
     /**
-     * 원래 질문
+     * Original question
      */
     question: string;
 };
 
 export type AskPastorQueryDto = {
     /**
-     * 목사 ID
+     * Pastor ID to ask about all sermons
      */
     pastorId: number;
     /**
-     * 질문
+     * Question to ask
      */
     question: string;
     /**
-     * 참고할 최대 청크 수
+     * Maximum number of context chunks
      */
     limit?: number;
 };
 
 export type SummaryDto = {
-    /**
-     * 요약 ID
-     */
     id: number;
-    /**
-     * 설교 ID
-     */
     sermonId: number;
-    /**
-     * 요약 내용
-     */
     summary: string;
-    /**
-     * 시작 시간 (ms)
-     */
-    startAt: number;
-    /**
-     * 종료 시간 (ms)
-     */
-    endAt: number;
-    /**
-     * 요약 타입
-     */
+    startAt?: {
+        [key: string]: unknown;
+    };
+    endAt?: {
+        [key: string]: unknown;
+    };
     summaryType: string;
 };
 
 export type SummaryResultDto = {
-    /**
-     * 요약 목록
-     */
     summaries: Array<SummaryDto>;
+};
+
+export type PastorInfoDto = {
+    /**
+     * Pastor ID
+     */
+    id: number;
+    /**
+     * Pastor name
+     */
+    name: string;
+    /**
+     * Pastor thumbnail URL
+     */
+    thumbnail?: string;
+    /**
+     * Pastor description
+     */
+    description?: string;
 };
 
 export type SermonResponseDto = {
     /**
-     * 설교 ID
+     * Sermon ID
      */
     id: number;
     /**
-     * 설교 제목
+     * Sermon title
      */
     title: string;
     /**
-     * 설교 설명
+     * Sermon description
      */
-    description: string;
+    description?: string;
     /**
-     * 설교 유튜브 URL
+     * YouTube URL
      */
-    youtubeUrl: string;
+    youtubeUrl?: string;
+    /**
+     * Pastor information
+     */
+    pastor?: PastorInfoDto;
 };
 
 export type SermonListResponseDto = {
@@ -360,51 +325,131 @@ export type SermonListResponseDto = {
     meta: OffsetPaginationMeta;
 };
 
-export type SermonTimelineItem = {
+export type TimelineItemDto = {
     /**
-     * 시작 시간 (ms)
+     * Start time in seconds
      */
     startAt: number;
     /**
-     * 종료 시간 (ms)
+     * End time in seconds
      */
     endAt: number;
     /**
-     * 텍스트
+     * Transcript text
      */
     text: string;
 };
 
+export type TimelineMetaDto = {
+    /**
+     * Total items
+     */
+    total: number;
+    /**
+     * Current page
+     */
+    page: number;
+};
+
 export type SermonTimelineResponseDto = {
-    items: Array<SermonTimelineItem>;
-    meta: OffsetPaginationMeta;
+    items: Array<TimelineItemDto>;
+    meta: TimelineMetaDto;
+};
+
+export type SummaryItemDto = {
+    /**
+     * Summary ID
+     */
+    id: number;
+    /**
+     * Summary type
+     */
+    type: 'CHUNK' | 'SERMON';
+    /**
+     * Summary content
+     */
+    summary: string;
+};
+
+export type SummaryMetaDto = {
+    /**
+     * Total items
+     */
+    total: number;
+    /**
+     * Current page
+     */
+    page: number;
 };
 
 export type SermonSummaryResponseDto = {
-    /**
-     * 요약 목록
-     */
-    items: Array<SummaryDto>;
+    items: Array<SummaryItemDto>;
+    meta: SummaryMetaDto;
 };
 
 export type PastorResponseDto = {
     /**
-     * 목사님 ID
+     * Pastor ID
      */
     id: number;
     /**
-     * 목사님 이름
+     * Pastor name
      */
     name: string;
     /**
-     * 목사님 썸네일
+     * Pastor thumbnail URL
      */
-    thumbnail: string;
+    thumbnail?: string;
     /**
-     * 목사님 설명
+     * Pastor description
      */
-    description: string;
+    description?: string;
 };
+
+export type PastorListResponseDto = {
+    items: Array<PastorResponseDto>;
+    meta: OffsetPaginationMeta;
+};
+
+export type AuthControllerLoginData = {
+    body: LoginRequestDto;
+    path?: never;
+    query?: never;
+    url: '/api/v1/auth/login';
+};
+
+export type AuthControllerLoginResponses = {
+    200: LoginResponseDto;
+};
+
+export type AuthControllerLoginResponse = AuthControllerLoginResponses[keyof AuthControllerLoginResponses];
+
+export type AuthControllerMeData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/auth/me';
+};
+
+export type AuthControllerMeResponses = {
+    /**
+     * Current user information
+     */
+    200: unknown;
+};
+
+export type AuthControllerRefreshData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/auth/refresh';
+};
+
+export type AuthControllerRefreshResponses = {
+    200: LoginResponseDto;
+};
+
+export type AuthControllerRefreshResponse = AuthControllerRefreshResponses[keyof AuthControllerRefreshResponses];
 
 export type UserControllerFindAllData = {
     body?: never;
@@ -428,131 +473,114 @@ export type UserControllerFindAllResponses = {
 
 export type UserControllerFindAllResponse = UserControllerFindAllResponses[keyof UserControllerFindAllResponses];
 
-export type UserControllerCreateData = {
-    body: CreateUserDto;
+export type UserControllerUpdateMeData = {
+    body: UpdateUserRequestDto;
     path?: never;
     query?: never;
-    url: '/api/v1/user';
+    url: '/api/v1/user/update';
 };
 
-export type UserControllerCreateResponses = {
-    201: BaseUserDto;
+export type UserControllerUpdateMeErrors = {
+    /**
+     * User not found
+     */
+    404: unknown;
 };
 
-export type UserControllerCreateResponse = UserControllerCreateResponses[keyof UserControllerCreateResponses];
-
-export type UserControllerCreateAdminData = {
-    body: CreateLocalUserDto;
-    path?: never;
-    query?: never;
-    url: '/api/v1/user/create-admin';
+export type UserControllerUpdateMeResponses = {
+    200: UserResponseDto;
 };
 
-export type UserControllerCreateAdminResponses = {
-    200: BaseUserDto;
-};
+export type UserControllerUpdateMeResponse = UserControllerUpdateMeResponses[keyof UserControllerUpdateMeResponses];
 
-export type UserControllerCreateAdminResponse = UserControllerCreateAdminResponses[keyof UserControllerCreateAdminResponses];
-
-export type UserControllerRemoveData = {
+export type UserControllerFindOneData = {
     body?: never;
     path: {
-        id: string;
+        id: number;
     };
     query?: never;
     url: '/api/v1/user/{id}';
 };
 
-export type UserControllerRemoveResponses = {
+export type UserControllerFindOneErrors = {
+    /**
+     * User not found
+     */
+    404: unknown;
+};
+
+export type UserControllerFindOneResponses = {
+    200: UserResponseDto;
+};
+
+export type UserControllerFindOneResponse = UserControllerFindOneResponses[keyof UserControllerFindOneResponses];
+
+export type AdminUserControllerCreateData = {
+    body: AdminCreateUserRequestDto;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/user';
+};
+
+export type AdminUserControllerCreateErrors = {
+    /**
+     * Username already exists
+     */
+    409: unknown;
+};
+
+export type AdminUserControllerCreateResponses = {
+    201: AdminUserResponseDto;
+};
+
+export type AdminUserControllerCreateResponse = AdminUserControllerCreateResponses[keyof AdminUserControllerCreateResponses];
+
+export type AdminUserControllerRemoveData = {
+    body?: never;
+    path: {
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/user/{id}';
+};
+
+export type AdminUserControllerRemoveErrors = {
+    /**
+     * User not found
+     */
+    404: unknown;
+};
+
+export type AdminUserControllerRemoveResponses = {
     /**
      * User deleted successfully
      */
     204: void;
 };
 
-export type UserControllerRemoveResponse = UserControllerRemoveResponses[keyof UserControllerRemoveResponses];
+export type AdminUserControllerRemoveResponse = AdminUserControllerRemoveResponses[keyof AdminUserControllerRemoveResponses];
 
-export type UserControllerFindOneData = {
-    body?: never;
+export type AdminUserControllerUpdateData = {
+    body: AdminUpdateUserRequestDto;
     path: {
-        id: string;
+        id: number;
     };
     query?: never;
-    url: '/api/v1/user/{id}';
+    url: '/api/v1/admin/user/{id}';
 };
 
-export type UserControllerFindOneResponses = {
-    200: BaseUserDto;
+export type AdminUserControllerUpdateErrors = {
+    /**
+     * User not found
+     */
+    404: unknown;
 };
 
-export type UserControllerFindOneResponse = UserControllerFindOneResponses[keyof UserControllerFindOneResponses];
-
-export type UserControllerUpdateData = {
-    body: UpdateUserDto;
-    path: {
-        id: string;
-    };
-    query?: never;
-    url: '/api/v1/user/{id}';
+export type AdminUserControllerUpdateResponses = {
+    200: AdminUserResponseDto;
 };
 
-export type UserControllerUpdateResponses = {
-    200: BaseUserDto;
-};
-
-export type UserControllerUpdateResponse = UserControllerUpdateResponses[keyof UserControllerUpdateResponses];
-
-export type AuthControllerLoginData = {
-    body: LoginDto;
-    path?: never;
-    query?: never;
-    url: '/api/v1/auth/login';
-};
-
-export type AuthControllerLoginResponses = {
-    200: JwtResponseDto;
-};
-
-export type AuthControllerLoginResponse = AuthControllerLoginResponses[keyof AuthControllerLoginResponses];
-
-export type AuthControllerMeData = {
-    body?: never;
-    path?: never;
-    query?: never;
-    url: '/api/v1/auth/me';
-};
-
-export type AuthControllerMeResponses = {
-    200: BaseUserDto;
-};
-
-export type AuthControllerMeResponse = AuthControllerMeResponses[keyof AuthControllerMeResponses];
-
-export type AuthControllerRegisterData = {
-    body: RegisterDto;
-    path?: never;
-    query?: never;
-    url: '/api/v1/auth/register';
-};
-
-export type AuthControllerRegisterResponses = {
-    200: BaseUserDto;
-};
-
-export type AuthControllerRegisterResponse = AuthControllerRegisterResponses[keyof AuthControllerRegisterResponses];
-
-export type AuthControllerRefreshData = {
-    body?: never;
-    path?: never;
-    query?: never;
-    url: '/api/v1/auth/refresh';
-};
-
-export type AuthControllerRefreshResponses = {
-    200: JwtResponseDto;
-};
-
-export type AuthControllerRefreshResponse = AuthControllerRefreshResponses[keyof AuthControllerRefreshResponses];
+export type AdminUserControllerUpdateResponse = AdminUserControllerUpdateResponses[keyof AdminUserControllerUpdateResponses];
 
 export type ChatControllerSearchData = {
     body: SearchQueryDto;
@@ -610,7 +638,7 @@ export type ChatControllerGetChunksResponses = {
 export type ChatControllerGetChunkByIdData = {
     body?: never;
     path: {
-        id: string;
+        id: number;
     };
     query?: never;
     url: '/api/v1/chat/chunks/{id}';
@@ -625,7 +653,7 @@ export type ChatControllerGetChunkByIdResponse = ChatControllerGetChunkByIdRespo
 export type ChatControllerGetSummariesData = {
     body?: never;
     path: {
-        sermonId: string;
+        sermonId: number;
     };
     query?: never;
     url: '/api/v1/chat/summaries/{sermonId}';
@@ -640,7 +668,7 @@ export type ChatControllerGetSummariesResponse = ChatControllerGetSummariesRespo
 export type SermonControllerListByPastorIdData = {
     body?: never;
     path: {
-        pastorId: string;
+        pastorId: number;
     };
     query?: never;
     url: '/api/v1/sermon/pastor/{pastorId}';
@@ -655,7 +683,7 @@ export type SermonControllerListByPastorIdResponse = SermonControllerListByPasto
 export type SermonControllerGetTimelineData = {
     body?: never;
     path: {
-        id: string;
+        id: number;
     };
     query?: never;
     url: '/api/v1/sermon/{id}/timeline';
@@ -670,7 +698,7 @@ export type SermonControllerGetTimelineResponse = SermonControllerGetTimelineRes
 export type SermonControllerGetSummaryData = {
     body?: never;
     path: {
-        id: string;
+        id: number;
     };
     query?: never;
     url: '/api/v1/sermon/{id}/summary';
@@ -685,7 +713,7 @@ export type SermonControllerGetSummaryResponse = SermonControllerGetSummaryRespo
 export type SermonControllerAskData = {
     body?: never;
     path: {
-        id: string;
+        id: number;
     };
     query: {
         question: string;
@@ -702,10 +730,17 @@ export type SermonControllerAskResponse = SermonControllerAskResponses[keyof Ser
 export type SermonControllerFindOneData = {
     body?: never;
     path: {
-        id: string;
+        id: number;
     };
     query?: never;
     url: '/api/v1/sermon/{id}';
+};
+
+export type SermonControllerFindOneErrors = {
+    /**
+     * Sermon not found
+     */
+    404: unknown;
 };
 
 export type SermonControllerFindOneResponses = {
@@ -714,13 +749,33 @@ export type SermonControllerFindOneResponses = {
 
 export type SermonControllerFindOneResponse = SermonControllerFindOneResponses[keyof SermonControllerFindOneResponses];
 
+export type PastorControllerFindAllData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/pastor';
+};
+
+export type PastorControllerFindAllResponses = {
+    200: PastorListResponseDto;
+};
+
+export type PastorControllerFindAllResponse = PastorControllerFindAllResponses[keyof PastorControllerFindAllResponses];
+
 export type PastorControllerFindOneData = {
     body?: never;
     path: {
-        id: string;
+        id: number;
     };
     query?: never;
     url: '/api/v1/pastor/{id}';
+};
+
+export type PastorControllerFindOneErrors = {
+    /**
+     * Pastor not found
+     */
+    404: unknown;
 };
 
 export type PastorControllerFindOneResponses = {

@@ -13,6 +13,9 @@ export class PastorResponseDto {
 
   @ApiPropertyOptional({ description: "Pastor description" })
   description?: string;
+
+  @ApiProperty({ description: "Sermon count", example: 3 })
+  sermonCount: number;
 }
 
 export class PastorListResponseDto {

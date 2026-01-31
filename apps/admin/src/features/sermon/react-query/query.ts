@@ -54,8 +54,6 @@ const emptyMeta: OffsetPaginationMeta = {
   currentPage: 1,
   nextPage: {},
   previousPage: {},
-  hasNextPage: false,
-  hasPreviousPage: false,
 };
 
 const combineSermonLists = (lists: SermonListResponseDto[]) => {
@@ -92,7 +90,7 @@ export const sermonsListQueryOptions = (pastorId?: number) =>
       }
 
       const lists = await Promise.all(
-        pastors.items.map(async (pastor: PastorResponseDto) => {
+        pastors.items.map(async (pastor) => {
           const { data, error } = await sermonControllerListByPastorId({
             path: { pastorId: String(pastor.id) },
           });

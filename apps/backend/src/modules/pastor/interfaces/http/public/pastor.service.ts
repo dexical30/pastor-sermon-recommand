@@ -20,6 +20,7 @@ export class PastorService {
       name: pastor.name,
       thumbnail: pastor.thunbnail,
       description: pastor.description,
+      sermonCount: 0,
     });
   }
 
@@ -45,6 +46,7 @@ export class PastorService {
           name: pastor.name,
           thumbnail: pastor.thunbnail,
           description: pastor.description,
+          sermonCount: pastor._count?.sermons ?? 0,
         })
       ),
       meta: {
