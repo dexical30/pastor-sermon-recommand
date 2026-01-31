@@ -4,7 +4,13 @@ import { Search as SearchIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
   Select,
@@ -13,29 +19,90 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { mockSearchResults, mockPastors, type SearchResult } from "@/shared/mock-data";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import type { ChunkDto } from "@api/types.gen";
+import { sermonControllerFindOne } from "@api/sdk.gen";
+import { searchSermonMutationOptions } from "@/features/search/react-query/mutation";
+import { pastorListQueryOptions } from "@/features/pastor/react-query/query";
+import type { SermonWithPastor } from "@/features/sermon/react-query/query";
+import { toast } from "sonner";
+
+interface SearchResultItem extends ChunkDto {
+  pastorName?: string;
+  similarity: number;
+}
 
 function SearchPage() {
   const [query, setQuery] = useState("");
   const [topK, setTopK] = useState("5");
   const [pastorFilter, setPastorFilter] = useState("all");
-  const [results, setResults] = useState<SearchResult[]>([]);
+  const [results, setResults] = useState<SearchResultItem[]>([]);
   const [searched, setSearched] = useState(false);
 
-  const handleSearch = (e: React.FormEvent) => {
+  const { data: pastors } = useQuery(pastorListQueryOptions);
+  const { mutateAsync: searchSermons, isPending } = useMutation(
+    searchSermonMutationOptions
+  );
+
+  const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!query.trim()) return;
 
-    // Mock search: filter and limit results
-    let filtered = mockSearchResults;
-    if (pastorFilter !== "all") {
-      const pastor = mockPastors.find((p) => p.id === Number(pastorFilter));
-      if (pastor) {
-        filtered = filtered.filter((r) => r.pastorName === pastor.name);
-      }
+    try {
+      const response = await searchSermons({
+        query,
+        limit: Number(topK),
+      });
+
+      const chunks = response?.chunks ?? [];
+      const sermonIds = Array.from(
+        new Set(
+          chunks
+            .map((chunk) => chunk.sermonId)
+            .filter((id): id is number => typeof id === "number")
+        )
+      );
+
+      const sermons = await Promise.allSettled(
+        sermonIds.map(async (sermonId) => {
+          const { data } = await sermonControllerFindOne({
+            path: { id: String(sermonId) },
+          });
+          return [sermonId, data as SermonWithPastor | undefined] as const;
+        })
+      );
+
+      const sermonMap = new Map(
+        sermons
+          .filter((result) => result.status === "fulfilled")
+          .map((result) => result.value)
+      );
+      const selectedPastorId =
+        pastorFilter === "all" ? undefined : Number(pastorFilter);
+
+      const filtered = chunks.filter((chunk) => {
+        if (!selectedPastorId) return true;
+        const sermon = sermonMap.get(chunk.sermonId ?? -1);
+        return sermon?.pastor?.id === selectedPastorId;
+      });
+
+      const mappedResults = filtered.map((chunk) => {
+        const sermon = sermonMap.get(chunk.sermonId ?? -1);
+        const distance = chunk.distance ?? 1;
+        const similarity = 1 / (1 + Math.max(0, distance));
+        return {
+          ...chunk,
+          pastorName: sermon?.pastor?.name ?? "-",
+          similarity,
+          sermonTitle: chunk.sermonTitle ?? sermon?.title,
+        } as SearchResultItem;
+      });
+
+      setResults(mappedResults);
+      setSearched(true);
+    } catch {
+      toast.error("검색에 실패했습니다.");
     }
-    setResults(filtered.slice(0, Number(topK)));
-    setSearched(true);
   };
 
   return (
@@ -84,7 +151,7 @@ function SearchPage() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">전체</SelectItem>
-                    {mockPastors.map((p) => (
+                    {pastors?.items?.map((p) => (
                       <SelectItem key={p.id} value={String(p.id)}>
                         {p.name}
                       </SelectItem>
@@ -93,9 +160,9 @@ function SearchPage() {
                 </Select>
               </div>
             </div>
-            <Button type="submit">
+            <Button type="submit" disabled={isPending}>
               <SearchIcon className="mr-2 h-4 w-4" />
-              검색
+              {isPending ? "검색 중..." : "검색"}
             </Button>
           </form>
         </CardContent>
@@ -113,9 +180,9 @@ function SearchPage() {
               <Card key={result.id}>
                 <CardContent className="pt-6">
                   <div className="mb-2 flex items-center gap-2">
-                    <Badge variant="secondary">{result.pastorName}</Badge>
+                    <Badge variant="secondary">{result.pastorName ?? "-"}</Badge>
                     <span className="text-sm text-muted-foreground">
-                      {result.sermonTitle}
+                      {result.sermonTitle ?? "설교"}
                     </span>
                     <Badge variant="outline" className="ml-auto">
                       유사도: {(result.similarity * 100).toFixed(1)}%

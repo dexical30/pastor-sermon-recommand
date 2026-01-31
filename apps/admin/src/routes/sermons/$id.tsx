@@ -1,10 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Check, Pencil, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Table,
@@ -17,72 +23,128 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { toast } from "sonner";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import {
-  mockSermons,
-  mockTimeline,
-  mockChunks,
-  mockSummaries,
-  type SermonTimeline,
-} from "@/shared/mock-data";
+  sermonChunksQueryOptions,
+  sermonDetailQueryOptions,
+  sermonSummaryQueryOptions,
+  sermonTimelineQueryOptions,
+  type ChunkListItem,
+} from "@/features/sermon/react-query/query";
+import { sermonAskMutationOptions } from "@/features/sermon/react-query/mutation";
 
 interface ChatMessage {
   role: "user" | "assistant";
   content: string;
 }
 
-function formatTime(seconds: number): string {
-  const m = Math.floor(seconds / 60);
-  const s = Math.floor(seconds % 60);
-  return `${m}:${s.toString().padStart(2, "0")}`;
-}
+const formatMs = (milliseconds: number): string => {
+  const totalSeconds = Math.floor(milliseconds / 1000);
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = Math.floor(totalSeconds % 60);
+  return `${minutes}:${seconds.toString().padStart(2, "0")}`;
+};
+
+const formatUnknown = (value: unknown): string => {
+  if (value === null || value === undefined) return "";
+  if (typeof value === "string") return value;
+  if (typeof value === "number") return String(value);
+  return JSON.stringify(value);
+};
+
+const formatKeywords = (value: unknown): string[] => {
+  if (!value) return [];
+  if (Array.isArray(value)) return value.map((item) => String(item));
+  return [formatUnknown(value)];
+};
 
 function SermonDetailPage() {
   const { id } = Route.useParams();
-  const sermon = mockSermons.find((s) => s.id === Number(id));
+  const { data: sermon, isLoading, error } = useQuery(
+    sermonDetailQueryOptions(id)
+  );
+  const { data: timelineData } = useQuery(sermonTimelineQueryOptions(id));
+  const { data: summaryData } = useQuery(sermonSummaryQueryOptions(id));
+  const { data: chunkData } = useQuery(sermonChunksQueryOptions(id));
+  const { mutateAsync: askSermon, isPending: isAsking } = useMutation(
+    sermonAskMutationOptions
+  );
+
   const [chatInput, setChatInput] = useState("");
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
-  const [timeline, setTimeline] = useState<SermonTimeline[]>(mockTimeline);
+  const [timeline, setTimeline] = useState(timelineData?.items ?? []);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editingText, setEditingText] = useState("");
 
-  if (!sermon) {
+  useEffect(() => {
+    if (timelineData?.items) {
+      setTimeline(timelineData.items);
+    }
+  }, [timelineData?.items]);
+
+  const chunks = useMemo(() => chunkData?.chunks ?? [], [chunkData?.chunks]);
+
+  if (isLoading) {
+    return (
+      <div className="flex flex-col items-center justify-center gap-4 py-20">
+        <p className="text-muted-foreground">설교 정보를 불러오는 중...</p>
+      </div>
+    );
+  }
+
+  if (error || !sermon) {
     return (
       <div className="flex flex-col items-center justify-center gap-4 py-20">
         <p className="text-muted-foreground">설교를 찾을 수 없습니다.</p>
         <Button variant="outline" asChild>
-          <Link to="/sermons" search={{ pastorId: undefined }}>목록으로 돌아가기</Link>
+          <Link to="/sermons" search={{ pastorId: undefined }}>
+            목록으로 돌아가기
+          </Link>
         </Button>
       </div>
     );
   }
 
-  const handleChat = (e: React.FormEvent) => {
+  const handleChat = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!chatInput.trim()) return;
 
-    const userMessage: ChatMessage = { role: "user", content: chatInput };
-    const assistantMessage: ChatMessage = {
-      role: "assistant",
-      content: `"${chatInput}"에 대한 답변입니다.\n\n이 설교에서 관련 내용을 찾았습니다: "${mockChunks[0]?.text ?? ""}"`,
-    };
-
-    setChatMessages((prev) => [...prev, userMessage, assistantMessage]);
+    const question = chatInput.trim();
+    const userMessage: ChatMessage = { role: "user", content: question };
+    setChatMessages((prev) => [...prev, userMessage]);
     setChatInput("");
+
+    try {
+      const result = await askSermon({ id, question });
+      const sourcesText = result?.sources?.length
+        ? `\n\n출처:\n${result.sources
+            .map((source) =>
+              `- ${source.sermonTitle ?? "설교"} (${formatMs(source.start)}~${formatMs(
+                source.end
+              )})`
+            )
+            .join("\n")}`
+        : "";
+
+      const assistantMessage: ChatMessage = {
+        role: "assistant",
+        content: `${result?.answer ?? "답변을 불러오지 못했습니다."}${sourcesText}`,
+      };
+      setChatMessages((prev) => [...prev, assistantMessage]);
+    } catch {
+      toast.error("답변을 불러오지 못했습니다.");
+    }
   };
 
-  const statusBadge = (status: string) => {
-    switch (status) {
-      case "completed":
-        return <Badge variant="default">완료</Badge>;
-      case "processing":
-        return <Badge variant="secondary">처리중</Badge>;
-      case "pending":
-        return <Badge variant="outline">대기</Badge>;
-      case "failed":
-        return <Badge variant="destructive">실패</Badge>;
-      default:
-        return <Badge variant="outline">{status}</Badge>;
-    }
+  const renderChunkSummary = (chunk: ChunkListItem) =>
+    formatUnknown(chunk.summary) || "요약이 없습니다.";
+
+  const renderChunkTopic = (chunk: ChunkListItem) =>
+    formatUnknown(chunk.topic) || "주제 없음";
+
+  const renderChunkKeywords = (chunk: ChunkListItem) => {
+    const keywords = formatKeywords(chunk.keywords);
+    return keywords.length > 0 ? keywords : ["-"];
   };
 
   return (
@@ -96,7 +158,7 @@ function SermonDetailPage() {
         <div>
           <h1 className="text-3xl font-bold tracking-tight">{sermon.title}</h1>
           <p className="text-muted-foreground">
-            {sermon.pastorName} &middot; {sermon.createdAt}
+            {sermon.pastor?.name ?? "목사님"}
           </p>
         </div>
       </div>
@@ -109,19 +171,21 @@ function SermonDetailPage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <p className="text-sm text-muted-foreground">목사님</p>
-              <p className="font-medium">{sermon.pastorName}</p>
+              <p className="font-medium">{sermon.pastor?.name ?? "-"}</p>
             </div>
             <div>
               <p className="text-sm text-muted-foreground">YouTube</p>
-              <p className="truncate text-sm text-primary">{sermon.youtubeUrl}</p>
+              <p className="truncate text-sm text-primary">
+                {sermon.youtubeUrl ?? "-"}
+              </p>
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">상태</p>
-              <div className="mt-1">{statusBadge(sermon.status)}</div>
+              <p className="text-sm text-muted-foreground">설명</p>
+              <p className="font-medium">{sermon.description ?? "-"}</p>
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">등록일</p>
-              <p className="font-medium">{sermon.createdAt}</p>
+              <p className="text-sm text-muted-foreground">청크</p>
+              <p className="font-medium">{chunks.length}개</p>
             </div>
           </div>
         </CardContent>
@@ -154,15 +218,15 @@ function SermonDetailPage() {
                   </TableHeader>
                   <TableBody>
                     {timeline.map((t) => (
-                      <TableRow key={t.id}>
+                      <TableRow key={t.startAt}>
                         <TableCell className="font-mono text-sm">
-                          {formatTime(t.startAt)}
+                          {formatMs(t.startAt)}
                         </TableCell>
                         <TableCell className="font-mono text-sm">
-                          {formatTime(t.endAt)}
+                          {formatMs(t.endAt)}
                         </TableCell>
                         <TableCell>
-                          {editingId === t.id ? (
+                          {editingId === t.startAt ? (
                             <Input
                               value={editingText}
                               onChange={(e) => setEditingText(e.target.value)}
@@ -170,8 +234,10 @@ function SermonDetailPage() {
                                 if (e.key === "Enter") {
                                   setTimeline((prev) =>
                                     prev.map((item) =>
-                                      item.id === t.id ? { ...item, text: editingText } : item,
-                                    ),
+                                      item.startAt === t.startAt
+                                        ? { ...item, text: editingText }
+                                        : item
+                                    )
                                   );
                                   setEditingId(null);
                                   toast.success("타임라인 텍스트가 수정되었습니다.");
@@ -187,7 +253,7 @@ function SermonDetailPage() {
                           )}
                         </TableCell>
                         <TableCell>
-                          {editingId === t.id ? (
+                          {editingId === t.startAt ? (
                             <div className="flex gap-1">
                               <Button
                                 variant="ghost"
@@ -195,8 +261,10 @@ function SermonDetailPage() {
                                 onClick={() => {
                                   setTimeline((prev) =>
                                     prev.map((item) =>
-                                      item.id === t.id ? { ...item, text: editingText } : item,
-                                    ),
+                                      item.startAt === t.startAt
+                                        ? { ...item, text: editingText }
+                                        : item
+                                    )
                                   );
                                   setEditingId(null);
                                   toast.success("타임라인 텍스트가 수정되었습니다.");
@@ -217,7 +285,7 @@ function SermonDetailPage() {
                               variant="ghost"
                               size="icon"
                               onClick={() => {
-                                setEditingId(t.id);
+                                setEditingId(t.startAt);
                                 setEditingText(t.text);
                               }}
                             >
@@ -227,6 +295,16 @@ function SermonDetailPage() {
                         </TableCell>
                       </TableRow>
                     ))}
+                    {timeline.length === 0 && (
+                      <TableRow>
+                        <TableCell
+                          colSpan={4}
+                          className="text-center text-muted-foreground"
+                        >
+                          타임라인 데이터가 없습니다.
+                        </TableCell>
+                      </TableRow>
+                    )}
                   </TableBody>
                 </Table>
               </div>
@@ -236,19 +314,23 @@ function SermonDetailPage() {
 
         <TabsContent value="chunks" className="mt-4">
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {mockChunks.map((chunk) => (
+            {chunks.map((chunk) => (
               <Card key={chunk.id}>
                 <CardHeader>
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-base">{chunk.topic}</CardTitle>
-                    <Badge variant="outline">중요도: {chunk.importance}</Badge>
+                    <CardTitle className="text-base">
+                      {renderChunkTopic(chunk)}
+                    </CardTitle>
+                    <Badge variant="outline">
+                      중요도: {formatUnknown(chunk.importance) || "-"}
+                    </Badge>
                   </div>
-                  <CardDescription>{chunk.summary}</CardDescription>
+                  <CardDescription>{renderChunkSummary(chunk)}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <p className="mb-3 text-sm">{chunk.text}</p>
                   <div className="flex flex-wrap gap-1">
-                    {chunk.keywords.map((kw) => (
+                    {renderChunkKeywords(chunk).map((kw) => (
                       <Badge key={kw} variant="secondary" className="text-xs">
                         {kw}
                       </Badge>
@@ -257,23 +339,37 @@ function SermonDetailPage() {
                 </CardContent>
               </Card>
             ))}
+            {chunks.length === 0 && (
+              <Card>
+                <CardContent className="pt-6 text-center text-muted-foreground">
+                  청크 데이터가 없습니다.
+                </CardContent>
+              </Card>
+            )}
           </div>
         </TabsContent>
 
         <TabsContent value="summary" className="mt-4">
           <div className="space-y-4">
-            {mockSummaries.map((summary) => (
+            {(summaryData?.items ?? []).map((summary) => (
               <Card key={summary.id}>
                 <CardHeader>
                   <CardTitle className="text-base">
-                    {summary.type === "overall" ? "전체 요약" : "섹션 요약"}
+                    {summary.summaryType}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm leading-relaxed">{summary.content}</p>
+                  <p className="text-sm leading-relaxed">{summary.summary}</p>
                 </CardContent>
               </Card>
             ))}
+            {(summaryData?.items?.length ?? 0) === 0 && (
+              <Card>
+                <CardContent className="pt-6 text-center text-muted-foreground">
+                  요약 데이터가 없습니다.
+                </CardContent>
+              </Card>
+            )}
           </div>
         </TabsContent>
 
@@ -317,8 +413,9 @@ function SermonDetailPage() {
                   value={chatInput}
                   onChange={(e) => setChatInput(e.target.value)}
                   className="flex-1"
+                  disabled={isAsking}
                 />
-                <Button type="submit" size="icon">
+                <Button type="submit" size="icon" disabled={isAsking}>
                   <Send className="h-4 w-4" />
                 </Button>
               </form>
