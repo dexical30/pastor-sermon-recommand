@@ -1,17 +1,7 @@
 import { createFileRoute, Link, useSearch } from "@tanstack/react-router";
-import { useState } from "react";
-import { Search, Trash2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useCallback, useMemo, useState } from "react";
+import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import {
   Select,
   SelectContent,
@@ -27,41 +17,60 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { mockSermons, mockPastors, type Sermon } from "@/shared/mock-data";
-import { toast } from "sonner";
-
-function statusBadge(status: string) {
-  switch (status) {
-    case "completed":
-      return <Badge variant="default">완료</Badge>;
-    case "processing":
-      return <Badge variant="secondary">처리중</Badge>;
-    case "pending":
-      return <Badge variant="outline">대기</Badge>;
-    case "failed":
-      return <Badge variant="destructive">실패</Badge>;
-    default:
-      return <Badge variant="outline">{status}</Badge>;
-  }
-}
+import { useQuery } from "@tanstack/react-query";
+import { pastorListQueryOptions } from "@/features/pastor/react-query/query";
+import {
+  sermonsListQueryOptions,
+  type SermonWithPastor,
+} from "@/features/sermon/react-query/query";
 
 function SermonsPage() {
   const searchParams = useSearch({ from: "/sermons/" });
   const initialPastorId = (searchParams as { pastorId?: number }).pastorId;
-  const [sermons, setSermons] = useState<Sermon[]>(mockSermons);
   const [search, setSearch] = useState("");
   const [pastorFilter, setPastorFilter] = useState<string>(
-    initialPastorId ? String(initialPastorId) : "all",
+    initialPastorId ? String(initialPastorId) : "all"
   );
-  const [deleteTarget, setDeleteTarget] = useState<Sermon | null>(null);
 
-  const filteredSermons = sermons.filter((s) => {
-    const matchesSearch =
-      s.title.toLowerCase().includes(search.toLowerCase()) ||
-      s.pastorName.toLowerCase().includes(search.toLowerCase());
-    const matchesPastor = pastorFilter === "all" || s.pastorId === Number(pastorFilter);
-    return matchesSearch && matchesPastor;
-  });
+  const pastorId = pastorFilter === "all" ? undefined : Number(pastorFilter);
+  const { data: pastors } = useQuery(pastorListQueryOptions);
+  const {
+    data: sermonsList,
+    isLoading,
+    error,
+  } = useQuery(sermonsListQueryOptions(pastorId));
+
+  const pastorNameMap = useMemo(() => {
+    const map = new Map<number, string>();
+    pastors?.items?.forEach((pastor) => {
+      map.set(pastor.id, pastor.name);
+    });
+    return map;
+  }, [pastors?.items]);
+
+  const resolvePastorName = useCallback(
+    (sermon: SermonWithPastor) => {
+      if (sermon.pastor?.name) return sermon.pastor.name;
+      if (sermon.pastor?.id) return pastorNameMap.get(sermon.pastor.id) ?? "-";
+      if (pastorId) return pastorNameMap.get(pastorId) ?? "-";
+      return "-";
+    },
+    [pastorId, pastorNameMap]
+  );
+
+  const filteredSermons = useMemo(() => {
+    const list = sermonsList?.items ?? [];
+    if (!search.trim()) return list;
+    const lowered = search.toLowerCase();
+    return list.filter((sermon) => {
+      const pastorName = resolvePastorName(sermon).toLowerCase();
+      return (
+        sermon.title.toLowerCase().includes(lowered) ||
+        (sermon.description ?? "").toLowerCase().includes(lowered) ||
+        pastorName.includes(lowered)
+      );
+    });
+  }, [resolvePastorName, sermonsList?.items, search]);
 
   return (
     <div className="space-y-6">
@@ -86,7 +95,7 @@ function SermonsPage() {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">전체 목사님</SelectItem>
-            {mockPastors.map((p) => (
+            {pastors?.items?.map((p) => (
               <SelectItem key={p.id} value={String(p.id)}>
                 {p.name}
               </SelectItem>
@@ -102,45 +111,50 @@ function SermonsPage() {
               <TableHead className="w-16">ID</TableHead>
               <TableHead>제목</TableHead>
               <TableHead>목사님</TableHead>
+              <TableHead>설명</TableHead>
               <TableHead>YouTube URL</TableHead>
-              <TableHead className="w-24">상태</TableHead>
-              <TableHead className="w-28">등록일</TableHead>
-              <TableHead className="w-20">작업</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {filteredSermons.map((sermon) => (
-              <TableRow key={sermon.id}>
-                <TableCell>{sermon.id}</TableCell>
-                <TableCell>
-                  <Link
-                    to="/sermons/$id"
-                    params={{ id: String(sermon.id) }}
-                    className="font-medium text-primary hover:underline"
-                  >
-                    {sermon.title}
-                  </Link>
-                </TableCell>
-                <TableCell>{sermon.pastorName}</TableCell>
-                <TableCell className="max-w-48 truncate text-xs text-muted-foreground">
-                  {sermon.youtubeUrl}
-                </TableCell>
-                <TableCell>{statusBadge(sermon.status)}</TableCell>
-                <TableCell>{sermon.createdAt}</TableCell>
-                <TableCell>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => setDeleteTarget(sermon)}
-                  >
-                    <Trash2 className="h-4 w-4 text-destructive" />
-                  </Button>
+            {isLoading && (
+              <TableRow>
+                <TableCell colSpan={5} className="text-center text-muted-foreground">
+                  설교를 불러오는 중...
                 </TableCell>
               </TableRow>
-            ))}
-            {filteredSermons.length === 0 && (
+            )}
+            {error && !isLoading && (
               <TableRow>
-                <TableCell colSpan={7} className="text-center text-muted-foreground">
+                <TableCell colSpan={5} className="text-center text-destructive">
+                  설교 정보를 불러오지 못했습니다.
+                </TableCell>
+              </TableRow>
+            )}
+            {!isLoading && !error &&
+              filteredSermons.map((sermon) => (
+                <TableRow key={sermon.id}>
+                  <TableCell>{sermon.id}</TableCell>
+                  <TableCell>
+                    <Link
+                      to="/sermons/$id"
+                      params={{ id: String(sermon.id) }}
+                      className="font-medium text-primary hover:underline"
+                    >
+                      {sermon.title}
+                    </Link>
+                  </TableCell>
+                  <TableCell>{resolvePastorName(sermon)}</TableCell>
+                  <TableCell className="max-w-56 truncate text-xs text-muted-foreground">
+                    {sermon.description ?? "-"}
+                  </TableCell>
+                  <TableCell className="max-w-48 truncate text-xs text-muted-foreground">
+                    {sermon.youtubeUrl ?? "-"}
+                  </TableCell>
+                </TableRow>
+              ))}
+            {!isLoading && !error && filteredSermons.length === 0 && (
+              <TableRow>
+                <TableCell colSpan={5} className="text-center text-muted-foreground">
                   설교가 없습니다.
                 </TableCell>
               </TableRow>
@@ -148,34 +162,6 @@ function SermonsPage() {
           </TableBody>
         </Table>
       </div>
-
-      <Dialog open={!!deleteTarget} onOpenChange={(open) => !open && setDeleteTarget(null)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>설교 삭제</DialogTitle>
-            <DialogDescription>
-              "{deleteTarget?.title}" 설교를 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setDeleteTarget(null)}>
-              취소
-            </Button>
-            <Button
-              variant="destructive"
-              onClick={() => {
-                if (deleteTarget) {
-                  setSermons((prev) => prev.filter((s) => s.id !== deleteTarget.id));
-                  toast.success(`"${deleteTarget.title}" 설교가 삭제되었습니다.`);
-                  setDeleteTarget(null);
-                }
-              }}
-            >
-              삭제
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }
