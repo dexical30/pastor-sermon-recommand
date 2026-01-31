@@ -163,41 +163,44 @@ function SermonDetailPage() {
         </div>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>설교 정보</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div>
-              <p className="text-sm text-muted-foreground">목사님</p>
-              <p className="font-medium">{sermon.pastor?.name ?? "-"}</p>
-            </div>
-            <div>
-              <p className="text-sm text-muted-foreground">YouTube</p>
-              <p className="truncate text-sm text-primary">
-                {sermon.youtubeUrl ?? "-"}
-              </p>
-            </div>
-            <div>
-              <p className="text-sm text-muted-foreground">설명</p>
-              <p className="font-medium">{sermon.description ?? "-"}</p>
-            </div>
-            <div>
-              <p className="text-sm text-muted-foreground">청크</p>
-              <p className="font-medium">{chunks.length}개</p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      <Tabs defaultValue="timeline">
+      <Tabs defaultValue="info">
         <TabsList>
+          <TabsTrigger value="info">설교정보</TabsTrigger>
           <TabsTrigger value="timeline">타임라인</TabsTrigger>
           <TabsTrigger value="chunks">청크</TabsTrigger>
           <TabsTrigger value="summary">요약</TabsTrigger>
           <TabsTrigger value="chat">채팅</TabsTrigger>
         </TabsList>
+
+        <TabsContent value="info" className="mt-4">
+          <Card>
+            <CardHeader>
+              <CardTitle>설교 정보</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div>
+                  <p className="text-sm text-muted-foreground">목사님</p>
+                  <p className="font-medium">{sermon.pastor?.name ?? "-"}</p>
+                </div>
+                <div>
+                  <p className="text-sm text-muted-foreground">YouTube</p>
+                  <p className="truncate text-sm text-primary">
+                    {sermon.youtubeUrl ?? "-"}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-sm text-muted-foreground">설명</p>
+                  <p className="font-medium">{sermon.description ?? "-"}</p>
+                </div>
+                <div>
+                  <p className="text-sm text-muted-foreground">청크</p>
+                  <p className="font-medium">{chunks.length}개</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
 
         <TabsContent value="timeline" className="mt-4">
           <Card>
