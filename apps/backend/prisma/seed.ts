@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { PrismaService } from "../src/shared/prisma/prisma.service";
+import { PrismaService } from "../src/infra/prisma/prisma.service";
 
 const prisma = new PrismaService();
 

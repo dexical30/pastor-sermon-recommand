@@ -2,7 +2,7 @@ import { ClassSerializerInterceptor, ValidationPipe } from "@nestjs/common";
 import { NestFactory, Reflector } from "@nestjs/core";
 import cookieParser from "cookie-parser";
 import { AppModule } from "./app.module";
-import { setupSwagger } from "./shared/swagger/setup";
+import { setupSwagger } from "./infra/swagger/setup";
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);

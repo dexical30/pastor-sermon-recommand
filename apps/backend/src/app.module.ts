@@ -1,10 +1,11 @@
 import { MiddlewareConsumer, Module, NestModule } from "@nestjs/common";
-import { APP_GUARD } from "@nestjs/core";
-import { JwtAuthGuard } from "./domain/auth/strategy/jwt.guard";
-import { DomainModule } from "./domain/domain.module";
-import { ConfigModule } from "./shared/config/config.module";
-import { LoggerMiddleware } from "./shared/middleware/logger.middleware";
-import { PrismaModule } from "./shared/prisma/prisma.module";
+import { APP_FILTER, APP_GUARD } from "@nestjs/core";
+import { JwtAuthGuard } from "./common/auth/guard";
+import { ConfigModule } from "./common/config/config.module";
+import { DomainExceptionFilter } from "./common/exception";
+import { LoggerMiddleware } from "./common/middleware/logger.middleware";
+import { PrismaModule } from "./infra/prisma/prisma.module";
+import { DomainModule } from "./modules/domain.module";
 
 @Module({
   imports: [DomainModule, PrismaModule, ConfigModule],
@@ -12,6 +13,10 @@ import { PrismaModule } from "./shared/prisma/prisma.module";
     {
       provide: APP_GUARD,
       useClass: JwtAuthGuard,
+    },
+    {
+      provide: APP_FILTER,
+      useClass: DomainExceptionFilter,
     },
   ],
 })

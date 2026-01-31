@@ -1,0 +1,20 @@
+export const DI_TOKENS = {
+  // Auth
+  TOKEN_PROVIDER: "TOKEN_PROVIDER",
+  PASSWORD_HASHER: "PASSWORD_HASHER",
+
+  // User
+  USER_READ_PORT: "USER_READ_PORT",
+  USER_REPOSITORY: "USER_REPOSITORY",
+
+  // Sermon
+  SERMON_REPOSITORY: "SERMON_REPOSITORY",
+
+  // Pastor
+  PASTOR_REPOSITORY: "PASTOR_REPOSITORY",
+
+  // Chat
+  EMBEDDING_SERVICE: "EMBEDDING_SERVICE",
+} as const;
+
+export type DiTokens = (typeof DI_TOKENS)[keyof typeof DI_TOKENS];
