@@ -1,4 +1,4 @@
-import { useAuthStore } from "@/shared/store/auth-store";
+import { useAuthStore } from "@/store/auth-store";
 import type { CreateClientConfig } from "./generated/client.gen";
 import type { Auth } from "./generated/core/auth.gen";
 

@@ -1,4 +1,4 @@
-import { SummaryDto } from "@/domain/chat/dto/summary.dto";
+import { SummaryDto } from "@/modules/chat/dto/summary.dto";
 import { ApiProperty } from "@nestjs/swagger";
 import { SermonSummary, SummaryType } from "@prisma/client";
 import { IsEnum, IsNotEmpty } from "class-validator";

@@ -1,4 +1,4 @@
-import { useAuthStore } from "@/shared/store/auth-store";
+import { useAuthStore } from "@/store/auth-store";
 import { authControllerLogin } from "@api/sdk.gen";
 
 export const loginIdPW = async (username: string, password: string) => {
@@ -13,7 +13,7 @@ export const loginIdPW = async (username: string, password: string) => {
     throw error;
   }
 
-  useAuthStore.getState().actions.login(data?.accessToken);
+  useAuthStore.getState().actions.setAccessToken(data.accessToken);
 
   return data;
 };

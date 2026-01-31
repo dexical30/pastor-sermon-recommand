@@ -2,7 +2,7 @@
 
 import type { Client, Options as Options2, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AuthControllerLoginData, AuthControllerLoginResponses, AuthControllerMeData, AuthControllerMeResponses, AuthControllerRegisterData, AuthControllerRegisterResponses, ChatControllerAskData, ChatControllerAskPastorData, ChatControllerAskPastorResponses, ChatControllerAskResponses, ChatControllerGetChunkByIdData, ChatControllerGetChunkByIdResponses, ChatControllerGetChunksData, ChatControllerGetChunksResponses, ChatControllerGetSummariesData, ChatControllerGetSummariesResponses, ChatControllerSearchData, ChatControllerSearchResponses, PastorControllerFindOneData, PastorControllerFindOneResponses, SermonControllerAskData, SermonControllerAskResponses, SermonControllerFindOneData, SermonControllerFindOneResponses, SermonControllerGetSummaryData, SermonControllerGetSummaryResponses, SermonControllerGetTimelineData, SermonControllerGetTimelineResponses, SermonControllerListByPastorIdData, SermonControllerListByPastorIdResponses, UserControllerCreateAdminData, UserControllerCreateAdminResponses, UserControllerCreateData, UserControllerCreateResponses, UserControllerFindAllData, UserControllerFindAllResponses, UserControllerFindOneData, UserControllerFindOneResponses, UserControllerRemoveData, UserControllerRemoveResponses, UserControllerUpdateData, UserControllerUpdateResponses } from './types.gen';
+import type { AuthControllerLoginData, AuthControllerLoginResponses, AuthControllerMeData, AuthControllerMeResponses, AuthControllerRefreshData, AuthControllerRefreshResponses, AuthControllerRegisterData, AuthControllerRegisterResponses, ChatControllerAskData, ChatControllerAskPastorData, ChatControllerAskPastorResponses, ChatControllerAskResponses, ChatControllerGetChunkByIdData, ChatControllerGetChunkByIdResponses, ChatControllerGetChunksData, ChatControllerGetChunksResponses, ChatControllerGetSummariesData, ChatControllerGetSummariesResponses, ChatControllerSearchData, ChatControllerSearchResponses, PastorControllerFindOneData, PastorControllerFindOneResponses, SermonControllerAskData, SermonControllerAskResponses, SermonControllerFindOneData, SermonControllerFindOneResponses, SermonControllerGetSummaryData, SermonControllerGetSummaryResponses, SermonControllerGetTimelineData, SermonControllerGetTimelineResponses, SermonControllerListByPastorIdData, SermonControllerListByPastorIdResponses, UserControllerCreateAdminData, UserControllerCreateAdminResponses, UserControllerCreateData, UserControllerCreateResponses, UserControllerFindAllData, UserControllerFindAllResponses, UserControllerFindOneData, UserControllerFindOneResponses, UserControllerRemoveData, UserControllerRemoveResponses, UserControllerUpdateData, UserControllerUpdateResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean> = Options2<TData, ThrowOnError> & {
     /**
@@ -90,6 +90,12 @@ export const authControllerRegister = <ThrowOnError extends boolean = false>(opt
         'Content-Type': 'application/json',
         ...options.headers
     }
+});
+
+export const authControllerRefresh = <ThrowOnError extends boolean = false>(options?: Options<AuthControllerRefreshData, ThrowOnError>) => (options?.client ?? client).post<AuthControllerRefreshResponses, unknown, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/api/v1/auth/refresh',
+    ...options
 });
 
 /**

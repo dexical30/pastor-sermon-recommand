@@ -1,14 +1,14 @@
 import { Injectable } from "@nestjs/common";
 
-import { comparePassword } from "@/domain/user/util/password-hash";
+import { RegisterDto } from "@/modules/auth/dto/register.dto";
+import { BaseUserDto } from "@/modules/user/dto/base-user.dto";
+import { UserService } from "@/modules/user/user.service";
+import { comparePassword } from "@/modules/user/util/password-hash";
 import { AuthSchema, EnvSchema } from "@/shared/config/env.schema";
 import { PrismaService } from "@/shared/prisma/prisma.service";
 import { validatePlainToInstance } from "@/shared/utils/validate-plain-to-instance";
 import { ConfigService } from "@nestjs/config";
 import { JwtService } from "@nestjs/jwt";
-import { BaseUserDto } from "../user/dto/base-user.dto";
-import { UserService } from "../user/user.service";
-import { RegisterDto } from "./dto/register.dto";
 
 @Injectable()
 export class AuthService {
@@ -63,5 +63,13 @@ export class AuthService {
       registerDto.username,
       registerDto.password
     );
+  }
+
+  async refresh(refreshToken: string) {
+    const decoded = this.jwtService.verify(refreshToken, {
+      secret: this.authConfig.jwt.secret,
+    });
+    const user = await this.userService.findOne(decoded.sub);
+    return await this.login(user);
   }
 }

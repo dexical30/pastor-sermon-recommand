@@ -541,6 +541,19 @@ export type AuthControllerRegisterResponses = {
 
 export type AuthControllerRegisterResponse = AuthControllerRegisterResponses[keyof AuthControllerRegisterResponses];
 
+export type AuthControllerRefreshData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/auth/refresh';
+};
+
+export type AuthControllerRefreshResponses = {
+    200: JwtResponseDto;
+};
+
+export type AuthControllerRefreshResponse = AuthControllerRefreshResponses[keyof AuthControllerRefreshResponses];
+
 export type ChatControllerSearchData = {
     body: SearchQueryDto;
     path?: never;

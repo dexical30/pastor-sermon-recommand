@@ -1,15 +1,24 @@
+import { CurrentUser } from "@/modules/auth/decorators/current-user.decorator";
+import { JwtResponseDto } from "@/modules/auth/dto/jwt-user.dto";
+import { LoginDto } from "@/modules/auth/dto/login.dto";
+import { RegisterDto } from "@/modules/auth/dto/register.dto";
+import { Public } from "@/modules/auth/strategy/jwt.guard";
+import { LocalAuthGuard } from "@/modules/auth/strategy/local.guard";
+import { BaseUserDto } from "@/modules/user/dto/base-user.dto";
+import { UserService } from "@/modules/user/user.service";
 import { ApiAuth } from "@/shared/swagger/auth-api";
-import { Body, Controller, Get, Post, Res, UseGuards } from "@nestjs/common";
+import {
+  Body,
+  Controller,
+  Get,
+  Post,
+  Req,
+  Res,
+  UseGuards,
+} from "@nestjs/common";
 import { ApiBody, ApiOkResponse } from "@nestjs/swagger";
-import { BaseUserDto } from "../user/dto/base-user.dto";
-import { UserService } from "../user/user.service";
+import type { Request } from "express";
 import { AuthService } from "./auth.service";
-import { CurrentUser } from "./decorators/current-user.decorator";
-import { JwtResponseDto } from "./dto/jwt-user.dto";
-import { LoginDto } from "./dto/login.dto";
-import { RegisterDto } from "./dto/register.dto";
-import { Public } from "./strategy/jwt.guard";
-import { LocalAuthGuard } from "./strategy/local.guard";
 
 @Controller("auth")
 @ApiAuth()
@@ -54,5 +63,25 @@ export class AuthController {
   @Public()
   async register(@Body() registerDto: RegisterDto) {
     return await this.authService.register(registerDto);
+  }
+
+  @Post("refresh")
+  @ApiOkResponse({ type: JwtResponseDto })
+  @Public()
+  async refresh(@Req() req: Request, @Res({ passthrough: true }) res) {
+    const refreshToken = req.cookies["refreshToken"];
+
+    const tokens = await this.authService.refresh(refreshToken);
+
+    res.cookie("refreshToken", tokens.refreshToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+    });
+
+    return {
+      accessToken: tokens.accessToken,
+    };
   }
 }

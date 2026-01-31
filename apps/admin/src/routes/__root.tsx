@@ -2,7 +2,7 @@ import { AppHeader } from "@/components/app-header";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { Toaster } from "@/components/ui/sonner";
-import { useAuthStore } from "@/shared/store/auth-store";
+import { useAuthStore } from "@/store/auth-store";
 import {
   createRootRoute,
   Outlet,
@@ -13,19 +13,24 @@ import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import { useEffect } from "react";
 
 function RootComponent() {
-  const { isAuthenticated } = useAuthStore();
+  const { isAuthenticated, isReady } = useAuthStore();
   const navigate = useNavigate();
   const routerState = useRouterState();
   const isSignInPage = routerState.location.pathname === "/sign-in";
 
   useEffect(() => {
+    if (!isReady) return;
     if (!isAuthenticated && !isSignInPage) {
       navigate({ to: "/sign-in" });
     }
     if (isAuthenticated && isSignInPage) {
       navigate({ to: "/" });
     }
-  }, [isAuthenticated, isSignInPage, navigate]);
+  }, [isReady, isAuthenticated, isSignInPage, navigate]);
+
+  if (!isReady) {
+    return null;
+  }
 
   if (!isAuthenticated && !isSignInPage) {
     return null;

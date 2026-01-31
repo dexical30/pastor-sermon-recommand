@@ -1,4 +1,4 @@
-import { BaseUserDto } from "@/domain/user/dto/base-user.dto";
+import { BaseUserDto } from "@/modules/user/dto/base-user.dto";
 import { createParamDecorator, ExecutionContext } from "@nestjs/common";
 
 export const CurrentUser = createParamDecorator(

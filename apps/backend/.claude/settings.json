@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(yarn lint)",
+      "Bash(yarn test:*)",
+      "Bash(yarn install)",
+      "Bash(yarn prisma:*)",
+      "Bash(yarn prisma:generate)",
+      "Bash(yarn prisma:migrate)",
+      "Bash(yarn prisma:seed)",
+      "Bash(rm -rf node_modules)",
+      "Bash(rm -rf dist)"
+    ],
+    "deny": [
+      "Bash(curl:*)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secrets/**)"
+    ]
+  },
+  "companyAnnouncements": [
+    "Welcome to Acme Corp! Review our code guidelines at docs.acme.com",
+    "Reminder: Code reviews required for all PRs",
+    "New security policy in effect"
+  ]
+}
