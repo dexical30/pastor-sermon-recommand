@@ -1,20 +1,23 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Suspense, useState } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { overlay } from "overlay-kit";
-import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import type { BaseUserDto } from "@api/index";
+import { usersListKey } from "@/features/users/react-query/keys";
+import { usersListQueryOptions } from "@/features/users/react-query/query";
 import { mockUsers, type User } from "@/shared/mock-data";
+import type { BaseUserDto } from "@api/index";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { createFileRoute } from "@tanstack/react-router";
+import { Plus } from "lucide-react";
+import { overlay } from "overlay-kit";
+import { Suspense, useState } from "react";
 import { toast } from "sonner";
 import {
   CreateUserModalContent,
   type CreateUserFormValues,
-} from "./components/-create-user-modal";
-import { EditUserModal, type EditUserFormValues } from "./components/-edit-user-modal";
-import { UserTable } from "./components/-user-table";
-import { usersListQueryOptions } from "@/features/users/react-query/query";
-import { usersListKey } from "@/features/users/react-query/keys";
+} from "./-components/create-user-modal";
+import {
+  EditUserModal,
+  type EditUserFormValues,
+} from "./-components/edit-user-modal";
+import { UserTable } from "./-components/user-table";
 
 function UsersPage() {
   const queryClient = useQueryClient();
@@ -53,15 +56,18 @@ function UsersPage() {
 
   const handleEdit = (values: EditUserFormValues) => {
     if (!editTarget) return;
-    queryClient.setQueryData(usersListKey, (prev: { items: BaseUserDto[]; meta?: unknown } | undefined) => {
-      if (!prev?.items) return prev;
-      return {
-        ...prev,
-        items: prev.items.map((u) =>
-          u.id === editTarget.id ? { ...u, nickname: values.nickname } : u,
-        ),
-      };
-    });
+    queryClient.setQueryData(
+      usersListKey,
+      (prev: { items: BaseUserDto[]; meta?: unknown } | undefined) => {
+        if (!prev?.items) return prev;
+        return {
+          ...prev,
+          items: prev.items.map((u) =>
+            u.id === editTarget.id ? { ...u, nickname: values.nickname } : u
+          ),
+        };
+      }
+    );
     setEditOpen(false);
     setEditTarget(null);
     toast.success("사용자 정보가 수정되었습니다.");
@@ -76,15 +82,15 @@ function UsersPage() {
         </div>
         <Button
           onClick={async () => {
-            const result = await overlay.openAsync<CreateUserFormValues | undefined>(
-              ({ isOpen, close, unmount }) => (
-                <CreateUserModalContent
-                  isOpen={isOpen}
-                  close={close}
-                  unmount={unmount}
-                />
-              )
-            );
+            const result = await overlay.openAsync<
+              CreateUserFormValues | undefined
+            >(({ isOpen, close, unmount }) => (
+              <CreateUserModalContent
+                isOpen={isOpen}
+                close={close}
+                unmount={unmount}
+              />
+            ));
             if (result) {
               handleCreate(result);
             }
@@ -95,7 +101,13 @@ function UsersPage() {
         </Button>
       </div>
 
-      <Suspense fallback={<div className="rounded-md border p-8 text-center text-muted-foreground">로딩 중...</div>}>
+      <Suspense
+        fallback={
+          <div className="rounded-md border p-8 text-center text-muted-foreground">
+            로딩 중...
+          </div>
+        }
+      >
         <UserTable
           search={search}
           onSearchChange={setSearch}
