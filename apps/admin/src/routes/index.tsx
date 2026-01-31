@@ -1,7 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BookOpen, Church, FileText, Users } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import {
   Table,
   TableBody,
@@ -10,32 +15,64 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { mockSermons, mockPastors } from "@/shared/mock-data";
+import { useQuery, queryOptions } from "@tanstack/react-query";
+import { pastorListWithCountsQueryOptions } from "@/features/pastor/react-query/query";
+import {
+  sermonsListQueryOptions,
+  type ChunkListResponseDto,
+} from "@/features/sermon/react-query/query";
+import { usersListQueryOptions } from "@/features/users/react-query/query";
+import { chatControllerGetChunks } from "@api/sdk.gen";
 
-const stats = [
-  { title: "목사님", value: mockPastors.length, icon: Church, description: "등록된 목사님" },
-  { title: "설교", value: mockSermons.length, icon: BookOpen, description: "전체 설교 수" },
-  { title: "청크", value: 156, icon: FileText, description: "처리된 청크 수" },
-  { title: "사용자", value: 8, icon: Users, description: "등록 사용자 수" },
-];
-
-function statusBadge(status: string) {
-  switch (status) {
-    case "completed":
-      return <Badge variant="default">완료</Badge>;
-    case "processing":
-      return <Badge variant="secondary">처리중</Badge>;
-    case "pending":
-      return <Badge variant="outline">대기</Badge>;
-    case "failed":
-      return <Badge variant="destructive">실패</Badge>;
-    default:
-      return <Badge variant="outline">{status}</Badge>;
-  }
-}
+const chunkSummaryQueryOptions = queryOptions({
+  queryKey: ["chunks", "summary"],
+  queryFn: async () => {
+    const { data, error } = await chatControllerGetChunks({
+      query: { limit: 1, offset: 0 },
+    });
+    if (error) {
+      throw error;
+    }
+    return (data ?? { chunks: [], total: 0 }) as ChunkListResponseDto;
+  },
+});
 
 function DashboardPage() {
-  const recentSermons = mockSermons.slice(0, 5);
+  const { data: pastors } = useQuery(pastorListWithCountsQueryOptions);
+  const { data: sermons } = useQuery(sermonsListQueryOptions());
+  const { data: users } = useQuery(usersListQueryOptions);
+  const { data: chunkSummary } = useQuery(chunkSummaryQueryOptions);
+
+  const totalPastors = pastors?.items?.length ?? 0;
+  const totalSermons = sermons?.items?.length ?? 0;
+  const totalChunks = chunkSummary?.total ?? 0;
+  const totalUsers = users?.meta?.total ?? users?.items?.length ?? 0;
+
+  const stats = [
+    {
+      title: "목사님",
+      value: totalPastors,
+      icon: Church,
+      description: "등록된 목사님",
+    },
+    {
+      title: "설교",
+      value: totalSermons,
+      icon: BookOpen,
+      description: "전체 설교 수",
+    },
+    {
+      title: "청크",
+      value: totalChunks,
+      icon: FileText,
+      description: "처리된 청크 수",
+    },
+    { title: "사용자", value: totalUsers, icon: Users, description: "등록 사용자 수" },
+  ];
+
+  const recentSermons = (sermons?.items ?? []).slice(0, 5);
+
+  const averageChunks = totalSermons > 0 ? totalChunks / totalSermons : 0;
 
   return (
     <div className="space-y-6">
@@ -71,17 +108,26 @@ function DashboardPage() {
                 <TableRow>
                   <TableHead>제목</TableHead>
                   <TableHead>목사님</TableHead>
-                  <TableHead>상태</TableHead>
+                  <TableHead>YouTube</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {recentSermons.map((sermon) => (
                   <TableRow key={sermon.id}>
                     <TableCell className="font-medium">{sermon.title}</TableCell>
-                    <TableCell>{sermon.pastorName}</TableCell>
-                    <TableCell>{statusBadge(sermon.status)}</TableCell>
+                    <TableCell>{sermon.pastor?.name ?? "-"}</TableCell>
+                    <TableCell className="max-w-32 truncate text-xs text-muted-foreground">
+                      {sermon.youtubeUrl ?? "-"}
+                    </TableCell>
                   </TableRow>
                 ))}
+                {recentSermons.length === 0 && (
+                  <TableRow>
+                    <TableCell colSpan={3} className="text-center text-muted-foreground">
+                      설교가 없습니다.
+                    </TableCell>
+                  </TableRow>
+                )}
               </TableBody>
             </Table>
           </CardContent>
@@ -89,33 +135,25 @@ function DashboardPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>AI 처리 현황</CardTitle>
-            <CardDescription>설교 처리 파이프라인 상태</CardDescription>
+            <CardTitle>청크 현황</CardTitle>
+            <CardDescription>설교 처리 파이프라인 요약</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-sm">처리 완료</span>
-                <span className="text-sm font-bold text-green-600 dark:text-green-400">
-                  {mockSermons.filter((s) => s.status === "completed").length}건
-                </span>
+                <span className="text-sm">총 청크 수</span>
+                <span className="text-sm font-bold">{totalChunks}건</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm">처리 중</span>
-                <span className="text-sm font-bold text-yellow-600 dark:text-yellow-400">
-                  {mockSermons.filter((s) => s.status === "processing").length}건
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm">대기 중</span>
+                <span className="text-sm">설교당 평균 청크</span>
                 <span className="text-sm font-bold text-muted-foreground">
-                  {mockSermons.filter((s) => s.status === "pending").length}건
+                  {averageChunks.toFixed(1)}개
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm">실패</span>
-                <span className="text-sm font-bold text-red-600 dark:text-red-400">
-                  {mockSermons.filter((s) => s.status === "failed").length}건
+                <span className="text-sm">목사님 수</span>
+                <span className="text-sm font-bold text-muted-foreground">
+                  {totalPastors}명
                 </span>
               </div>
             </div>

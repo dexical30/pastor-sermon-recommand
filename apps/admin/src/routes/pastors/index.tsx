@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import {
@@ -11,17 +11,26 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { mockPastors } from "@/shared/mock-data";
+import { useQuery } from "@tanstack/react-query";
+import { pastorListWithCountsQueryOptions } from "@/features/pastor/react-query/query";
 
 function PastorsPage() {
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
-
-  const filteredPastors = mockPastors.filter(
-    (p) =>
-      p.name.toLowerCase().includes(search.toLowerCase()) ||
-      p.description.toLowerCase().includes(search.toLowerCase()),
+  const { data, isLoading, error } = useQuery(
+    pastorListWithCountsQueryOptions
   );
+
+  const filteredPastors = useMemo(() => {
+    const list = data?.items ?? [];
+    if (!search.trim()) return list;
+    const lowered = search.toLowerCase();
+    return list.filter(
+      (pastor) =>
+        pastor.name.toLowerCase().includes(lowered) ||
+        (pastor.description ?? "").toLowerCase().includes(lowered)
+    );
+  }, [data?.items, search]);
 
   return (
     <div className="space-y-6">
@@ -52,26 +61,43 @@ function PastorsPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {filteredPastors.map((pastor) => (
-              <TableRow
-                key={pastor.id}
-                className="cursor-pointer"
-                onClick={() =>
-                  navigate({ to: "/sermons", search: { pastorId: pastor.id } })
-                }
-              >
-                <TableCell>{pastor.id}</TableCell>
-                <TableCell>
-                  <Avatar className="h-8 w-8">
-                    <AvatarFallback>{pastor.name.charAt(0)}</AvatarFallback>
-                  </Avatar>
+            {isLoading && (
+              <TableRow>
+                <TableCell colSpan={5} className="text-center text-muted-foreground">
+                  목사님 정보를 불러오는 중...
                 </TableCell>
-                <TableCell className="font-medium">{pastor.name}</TableCell>
-                <TableCell className="text-muted-foreground">{pastor.description}</TableCell>
-                <TableCell>{pastor.sermonCount}</TableCell>
               </TableRow>
-            ))}
-            {filteredPastors.length === 0 && (
+            )}
+            {error && !isLoading && (
+              <TableRow>
+                <TableCell colSpan={5} className="text-center text-destructive">
+                  목사님 정보를 불러오지 못했습니다.
+                </TableCell>
+              </TableRow>
+            )}
+            {!isLoading && !error &&
+              filteredPastors.map((pastor) => (
+                <TableRow
+                  key={pastor.id}
+                  className="cursor-pointer"
+                  onClick={() =>
+                    navigate({ to: "/sermons", search: { pastorId: pastor.id } })
+                  }
+                >
+                  <TableCell>{pastor.id}</TableCell>
+                  <TableCell>
+                    <Avatar className="h-8 w-8">
+                      <AvatarFallback>{pastor.name.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                  </TableCell>
+                  <TableCell className="font-medium">{pastor.name}</TableCell>
+                  <TableCell className="text-muted-foreground">
+                    {pastor.description ?? "-"}
+                  </TableCell>
+                  <TableCell>{pastor.sermonCount}</TableCell>
+                </TableRow>
+              ))}
+            {!isLoading && !error && filteredPastors.length === 0 && (
               <TableRow>
                 <TableCell colSpan={5} className="text-center text-muted-foreground">
                   목사님이 없습니다.

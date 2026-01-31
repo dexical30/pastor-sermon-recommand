@@ -10,25 +10,45 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { meQueryOptions } from "@/features/users/react-query/query";
+import { updateMyProfileMutationOptions } from "@/features/users/react-query/mutation";
 import { useAuthStore } from "@/store/auth-store";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 function ProfilePage() {
   const { actions } = useAuthStore();
+  const queryClient = useQueryClient();
 
   const { data: user } = useQuery(meQueryOptions);
+  const { mutateAsync: updateProfile, isPending } = useMutation(
+    updateMyProfileMutationOptions
+  );
 
-  const [nickname, setNickname] = useState(user?.nickname ?? "");
+  const [nickname, setNickname] = useState("");
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
-  const handleNicknameUpdate = (e: React.FormEvent) => {
+  useEffect(() => {
+    setNickname(user?.nickname ?? "");
+  }, [user?.nickname]);
+
+  const handleNicknameUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success("닉네임이 변경되었습니다.");
+    if (!nickname.trim()) {
+      toast.error("닉네임을 입력하세요.");
+      return;
+    }
+
+    try {
+      await updateProfile({ nickname });
+      queryClient.invalidateQueries({ queryKey: ["me"] });
+      toast.success("닉네임이 변경되었습니다.");
+    } catch {
+      toast.error("닉네임 변경에 실패했습니다.");
+    }
   };
 
   const handlePasswordUpdate = (e: React.FormEvent) => {
@@ -37,7 +57,7 @@ function ProfilePage() {
       toast.error("새 비밀번호가 일치하지 않습니다.");
       return;
     }
-    toast.success("비밀번호가 변경되었습니다.");
+    toast.error("비밀번호 변경 API가 아직 준비되지 않았습니다.");
     setCurrentPassword("");
     setNewPassword("");
     setConfirmPassword("");
@@ -57,8 +77,8 @@ function ProfilePage() {
         </CardHeader>
         <CardContent>
           <div className="space-y-2">
-            <p className="text-sm text-muted-foreground">아이디</p>
-            <p className="font-medium">{user?.username}</p>
+            <p className="text-sm text-muted-foreground">닉네임</p>
+            <p className="font-medium">{user?.nickname ?? "-"}</p>
           </div>
         </CardContent>
       </Card>
@@ -77,9 +97,12 @@ function ProfilePage() {
                 value={nickname}
                 onChange={(e) => setNickname(e.target.value)}
                 className="max-w-sm"
+                disabled={isPending}
               />
             </div>
-            <Button type="submit">저장</Button>
+            <Button type="submit" disabled={isPending}>
+              {isPending ? "저장 중..." : "저장"}
+            </Button>
           </form>
         </CardContent>
       </Card>
