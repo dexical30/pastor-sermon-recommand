@@ -40,7 +40,7 @@ export function AppHeader() {
           <div className="flex items-center justify-start gap-2 p-2">
             <div className="flex flex-col space-y-1 leading-none">
               <p className="font-medium">{user?.nickname}</p>
-              <p className="text-xs text-muted-foreground">{user?.username}</p>
+              <p className="text-xs text-muted-foreground">{user?.role}</p>
             </div>
           </div>
           <DropdownMenuSeparator />
