@@ -14,6 +14,13 @@ export class PastorRepository {
       skip: params?.skip,
       take: params?.take,
       orderBy: { createdAt: "desc" },
+      include: {
+        _count: {
+          select: {
+            sermons: true,
+          },
+        },
+      },
     });
   }
 
