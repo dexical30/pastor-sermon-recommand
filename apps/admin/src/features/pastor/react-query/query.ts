@@ -1,4 +1,3 @@
-import { sermonControllerListByPastorId } from "@api/sdk.gen";
 import type { OffsetPaginationMeta, PastorResponseDto } from "@api/types.gen";
 import { client } from "@api/client.gen";
 import { queryOptions } from "@tanstack/react-query";
@@ -45,30 +44,12 @@ export const pastorListWithCountsQueryOptions = queryOptions({
   queryKey: pastorListWithCountsKey,
   queryFn: async () => {
     const list = await fetchPastors();
-    const sermonCounts = await Promise.all(
-      list.items.map(async (pastor) => {
-        const { data, error } = await sermonControllerListByPastorId({
-          path: { pastorId: String(pastor.id) },
-        });
-        if (error) {
-          throw error;
-        }
-        return {
-          pastorId: pastor.id,
-          count: data?.meta?.total ?? data?.items?.length ?? 0,
-        };
-      })
-    );
-
-    const countsMap = new Map(
-      sermonCounts.map((item) => [item.pastorId, item.count])
-    );
 
     return {
       ...list,
       items: list.items.map((pastor) => ({
         ...pastor,
-        sermonCount: countsMap.get(pastor.id) ?? 0,
+        sermonCount: pastor.sermonCount ?? 0,
       })),
     };
   },
