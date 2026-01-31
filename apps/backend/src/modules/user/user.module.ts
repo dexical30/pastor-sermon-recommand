@@ -1,19 +1,16 @@
 import { Module } from "@nestjs/common";
 import { AuthModule } from "../auth/auth.module";
-import { UserRepository } from "./repository/user.repository";
+import { USER_READ_PORT } from "../auth/ports/user-read.port";
 import { UserReadAdapter } from "./adapters/user-read.adapter";
+import { AdminUserController } from "./interfaces/http/admin/admin-user.controller";
+import { AdminUserService } from "./interfaces/http/admin/admin-user.service";
 import { UserController } from "./interfaces/http/public/user.controller";
 import { UserService } from "./interfaces/http/public/user.service";
-import {
-  AdminUserController,
-  CreateAdminController,
-} from "./interfaces/http/admin/admin-user.controller";
-import { AdminUserService } from "./interfaces/http/admin/admin-user.service";
-import { USER_READ_PORT } from "../auth/ports/user-read.port";
+import { UserRepository } from "./repository/user.repository";
 
 @Module({
   imports: [AuthModule],
-  controllers: [UserController, AdminUserController, CreateAdminController],
+  controllers: [UserController, AdminUserController],
   providers: [
     UserRepository,
     UserService,

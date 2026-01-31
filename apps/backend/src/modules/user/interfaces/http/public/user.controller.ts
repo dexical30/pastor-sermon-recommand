@@ -1,22 +1,16 @@
+import type { CurrentUserPayload } from "@/common/auth/decorator";
+import { CurrentUser } from "@/common/auth/decorator";
 import { ApiAuth } from "@/infra/swagger/auth-api";
 import {
   Body,
   Controller,
-  Delete,
   Get,
-  HttpCode,
-  HttpStatus,
   Param,
   ParseIntPipe,
   Patch,
   Query,
 } from "@nestjs/common";
-import {
-  ApiNoContentResponse,
-  ApiNotFoundResponse,
-  ApiOkResponse,
-  ApiTags,
-} from "@nestjs/swagger";
+import { ApiNotFoundResponse, ApiOkResponse, ApiTags } from "@nestjs/swagger";
 import {
   QueryUserListRequestDto,
   UpdateUserRequestDto,
@@ -39,28 +33,20 @@ export class UserController {
     return this.userService.findAll(query);
   }
 
+  @Patch("update")
+  @ApiOkResponse({ type: UserResponseDto })
+  @ApiNotFoundResponse({ description: "User not found" })
+  updateMe(
+    @CurrentUser() user: CurrentUserPayload,
+    @Body() dto: UpdateUserRequestDto
+  ): Promise<UserResponseDto> {
+    return this.userService.update(user.id, dto);
+  }
+
   @Get(":id")
   @ApiOkResponse({ type: UserResponseDto })
   @ApiNotFoundResponse({ description: "User not found" })
   findOne(@Param("id", ParseIntPipe) id: number): Promise<UserResponseDto> {
     return this.userService.findOne(id);
-  }
-
-  @Patch(":id")
-  @ApiOkResponse({ type: UserResponseDto })
-  @ApiNotFoundResponse({ description: "User not found" })
-  update(
-    @Param("id", ParseIntPipe) id: number,
-    @Body() dto: UpdateUserRequestDto
-  ): Promise<UserResponseDto> {
-    return this.userService.update(id, dto);
-  }
-
-  @Delete(":id")
-  @HttpCode(HttpStatus.NO_CONTENT)
-  @ApiNoContentResponse({ description: "User deleted successfully" })
-  @ApiNotFoundResponse({ description: "User not found" })
-  remove(@Param("id", ParseIntPipe) id: number): Promise<void> {
-    return this.userService.remove(id);
   }
 }

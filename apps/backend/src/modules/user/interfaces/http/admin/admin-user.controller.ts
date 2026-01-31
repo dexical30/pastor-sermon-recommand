@@ -1,4 +1,4 @@
-import { AdminGuard, Public } from "@/common/auth/guard";
+import { AdminGuard } from "@/common/auth/guard";
 import { ApiAuth } from "@/infra/swagger/auth-api";
 import {
   Body,
@@ -59,21 +59,5 @@ export class AdminUserController {
   @ApiNotFoundResponse({ description: "User not found" })
   remove(@Param("id", ParseIntPipe) id: number): Promise<void> {
     return this.adminUserService.remove(id);
-  }
-}
-
-@Controller("user")
-@ApiTags("User")
-export class CreateAdminController {
-  constructor(private readonly adminUserService: AdminUserService) {}
-
-  @Post("create-admin")
-  @Public()
-  @ApiCreatedResponse({ type: AdminUserResponseDto })
-  @ApiConflictResponse({ description: "Username already exists" })
-  createAdmin(
-    @Body() dto: AdminCreateUserRequestDto
-  ): Promise<AdminUserResponseDto> {
-    return this.adminUserService.createAdmin(dto.username, dto.password);
   }
 }
