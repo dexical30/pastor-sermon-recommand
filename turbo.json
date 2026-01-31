@@ -1,0 +1,51 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": [".env", ".env.*"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**", "build/**"],
+      "description": "Compile/bundle for production"
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true,
+      "description": "Run development server"
+    },
+    "lint": {
+      "description": "Run ESLint"
+    },
+    "test": {
+      "dependsOn": ["build"],
+      "outputs": ["coverage/**"],
+      "description": "Run tests"
+    },
+    "test:e2e": {
+      "cache": false,
+      "dependsOn": ["build"],
+      "description": "Run e2e tests"
+    },
+    "test:watch": {
+      "cache": false,
+      "persistent": true,
+      "description": "Run tests in watch mode"
+    },
+    "prisma:generate": {
+      "outputs": ["node_modules/.prisma/**", "node_modules/@prisma/client/**"],
+      "description": "Generate Prisma client"
+    },
+    "prisma:migrate": {
+      "cache": false,
+      "description": "Run Prisma migrations"
+    },
+    "prisma:seed": {
+      "cache": false,
+      "dependsOn": ["prisma:generate"],
+      "description": "Seed database"
+    },
+    "apigen": {
+      "outputs": ["generated/**"],
+      "description": "Generate API client from OpenAPI"
+    }
+  }
+}

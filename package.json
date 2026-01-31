@@ -7,11 +7,24 @@
     "packages/*"
   ],
   "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "test:e2e": "turbo run test:e2e",
+    "prisma:generate": "turbo run prisma:generate",
+    "prisma:migrate": "turbo run prisma:migrate",
+    "prisma:seed": "turbo run prisma:seed",
+    "apigen": "turbo run apigen",
     "app": "yarn workspace @apps/app",
     "backend": "yarn workspace @apps/backend",
+    "admin": "yarn workspace admin",
     "docker:dev": "docker-compose -f docker-compose.dev.yml up -d",
     "cloudflare": "cloudflared tunnel run macbook",
     "deploy:app": "yarn app deploy"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0"
   },
   "packageManager": "yarn@4.12.0"
 }

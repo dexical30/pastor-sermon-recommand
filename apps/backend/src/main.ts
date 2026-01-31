@@ -13,8 +13,15 @@ async function bootstrap() {
   app.useGlobalPipes(new ValidationPipe({ transform: true }));
 
   if (process.env.NODE_ENV !== "production") {
+    // credentials: true 사용 시 origin은 반드시 구체적인 출처여야 함 (* 불가)
+    const devOrigins = [
+      "http://localhost:3000",
+      "http://localhost:5173",
+      "http://127.0.0.1:3000",
+      "http://127.0.0.1:5173",
+    ];
     app.enableCors({
-      origin: "*",
+      origin: devOrigins,
       credentials: true,
     });
   }

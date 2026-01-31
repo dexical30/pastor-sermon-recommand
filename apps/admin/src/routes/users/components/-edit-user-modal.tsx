@@ -1,3 +1,4 @@
+import type { BaseUserDto } from "@api/index";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -18,10 +19,8 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import type { User } from "@/shared/mock-data";
 
 const editUserSchema = z.object({
-  username: z.string().min(1, "아이디를 입력하세요"),
   nickname: z.string().min(1, "닉네임을 입력하세요"),
 });
 
@@ -30,7 +29,7 @@ export type EditUserFormValues = z.infer<typeof editUserSchema>;
 interface EditUserModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  user: User | null;
+  user: BaseUserDto | null;
   onSubmit: (values: EditUserFormValues) => void;
 }
 
@@ -42,9 +41,7 @@ export function EditUserModal({
 }: EditUserModalProps) {
   const form = useForm<EditUserFormValues>({
     resolver: zodResolver(editUserSchema),
-    values: user
-      ? { username: user.username, nickname: user.nickname }
-      : { username: "", nickname: "" },
+    values: user ? { nickname: user.nickname } : { nickname: "" },
   });
 
   const handleOpenChange = (next: boolean) => {
@@ -65,23 +62,11 @@ export function EditUserModal({
         <DialogHeader>
           <DialogTitle>사용자 정보 수정</DialogTitle>
           <DialogDescription>
-            사용자의 아이디와 닉네임을 수정합니다.
+            사용자 닉네임을 수정합니다.
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={handleSubmit} className="space-y-4 py-4">
-            <FormField
-              control={form.control}
-              name="username"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>아이디</FormLabel>
-                  <FormControl>
-                    <Input placeholder="아이디" {...field} />
-                  </FormControl>
-                </FormItem>
-              )}
-            />
             <FormField
               control={form.control}
               name="nickname"

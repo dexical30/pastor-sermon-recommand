@@ -4,14 +4,15 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { overlay } from "overlay-kit";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import type { BaseUserDto } from "@api/index";
 import { mockUsers, type User } from "@/shared/mock-data";
 import { toast } from "sonner";
 import {
   CreateUserModalContent,
   type CreateUserFormValues,
-} from "./components/create-user-modal";
-import { EditUserModal, type EditUserFormValues } from "./components/edit-user-modal";
-import { UserTable } from "./components/user-table";
+} from "./components/-create-user-modal";
+import { EditUserModal, type EditUserFormValues } from "./components/-edit-user-modal";
+import { UserTable } from "./components/-user-table";
 import { usersListQueryOptions } from "@/features/users/react-query/query";
 import { usersListKey } from "@/features/users/react-query/keys";
 
@@ -21,7 +22,7 @@ function UsersPage() {
 
   const [search, setSearch] = useState("");
   const [editOpen, setEditOpen] = useState(false);
-  const [editTarget, setEditTarget] = useState<User | null>(null);
+  const [editTarget, setEditTarget] = useState<BaseUserDto | null>(null);
 
   const handleCreate = (values: CreateUserFormValues) => {
     queryClient.setQueryData<User[]>(usersListKey, (prev) => {
@@ -45,20 +46,21 @@ function UsersPage() {
     toast.success("사용자가 삭제되었습니다.");
   };
 
-  const openEdit = (user: User) => {
+  const openEdit = (user: BaseUserDto) => {
     setEditTarget(user);
     setEditOpen(true);
   };
 
   const handleEdit = (values: EditUserFormValues) => {
     if (!editTarget) return;
-    queryClient.setQueryData<User[]>(usersListKey, (prev) => {
-      const list = prev ?? mockUsers;
-      return list.map((u) =>
-        u.id === editTarget.id
-          ? { ...u, username: values.username, nickname: values.nickname }
-          : u,
-      );
+    queryClient.setQueryData(usersListKey, (prev: { items: BaseUserDto[]; meta?: unknown } | undefined) => {
+      if (!prev?.items) return prev;
+      return {
+        ...prev,
+        items: prev.items.map((u) =>
+          u.id === editTarget.id ? { ...u, nickname: values.nickname } : u,
+        ),
+      };
     });
     setEditOpen(false);
     setEditTarget(null);

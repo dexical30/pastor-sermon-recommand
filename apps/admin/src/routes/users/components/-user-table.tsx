@@ -10,14 +10,14 @@ import {
 } from "@/components/ui/table";
 import { usersListQueryOptions } from "@/features/users/react-query/query";
 import { format } from "@/shared/datetime/format";
-import type { User } from "@/shared/mock-data";
+import type { BaseUserDto } from "@api/index";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Pencil, Search, Trash2 } from "lucide-react";
 
 interface UserTableProps {
   search: string;
   onSearchChange: (value: string) => void;
-  onEdit: (user: User) => void;
+  onEdit: (user: BaseUserDto) => void;
   onDelete: (id: number) => void;
 }
 
@@ -55,7 +55,7 @@ export function UserTable({
             </TableRow>
           </TableHeader>
           <TableBody>
-            {filteredUsers.map((user) => (
+            {filteredUsers?.map((user) => (
               <TableRow key={user.id}>
                 <TableCell>{user.id}</TableCell>
                 <TableCell className="font-medium">{user.nickname}</TableCell>
@@ -65,7 +65,7 @@ export function UserTable({
                     <Button
                       variant="ghost"
                       size="icon"
-                      onClick={() => onEdit(user as unknown as User)}
+                      onClick={() => onEdit(user)}
                     >
                       <Pencil className="h-4 w-4 text-muted-foreground" />
                     </Button>
@@ -80,7 +80,7 @@ export function UserTable({
                 </TableCell>
               </TableRow>
             ))}
-            {filteredUsers.length === 0 && (
+            {(!filteredUsers || filteredUsers.length === 0) && (
               <TableRow>
                 <TableCell
                   colSpan={5}
