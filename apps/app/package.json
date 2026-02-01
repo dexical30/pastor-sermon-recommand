@@ -17,7 +17,8 @@
     "storybook-generate": "sb-rn-get-stories",
     "apigen": "tsx scripts/apigen.ts",
     "deploy": "/opt/developer/app-ci/scripts/deploy.sh",
-    "ota": "eas update --channel production"
+    "ota": "eas update --channel production",
+    "docker:build": "docker build -f apps/app/Dockerfile -t churchpastor/app:prod ."
   },
   "dependencies": {
     "@babel/core": "^7.28.5",

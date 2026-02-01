@@ -1,0 +1,31 @@
+# Dependencies and build outputs (reinstalled in image)
+node_modules
+**/node_modules
+**/dist
+.turbo
+
+# Git and IDE
+.git
+.gitignore
+.vscode
+.cursor
+*.md
+!apps/*/README.md
+
+# Env and secrets
+.env
+.env.*
+!.env.example
+
+# Tests and coverage
+**/coverage
+**/*.spec.ts
+**/*.test.ts
+**/test
+**/e2e
+**/__tests__
+
+# Misc
+.DS_Store
+*.log
+*.log.*

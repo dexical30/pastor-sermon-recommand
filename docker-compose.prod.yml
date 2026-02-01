@@ -1,0 +1,82 @@
+# Production stack. Build images from repo root:
+#   docker build -f apps/backend/Dockerfile -t churchpastor/backend:prod .
+#   docker build -f apps/admin/Dockerfile -t churchpastor/admin:prod .
+#   docker build -f apps/app/Dockerfile -t churchpastor/app:prod .
+# Then: docker compose -f docker-compose.prod.yml up -d
+#
+# Backend requires SERVER_JWT_SECRET (and optionally SERVER_OPENAI_API_KEY, etc.) via env file or environment.
+version: "3.9"
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: churchpastor-postgres-prod
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: churchpastor
+      POSTGRES_PASSWORD: churchpastor
+      POSTGRES_DB: churchpastor
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U churchpastor -d churchpastor"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - churchpastor-prod-network
+
+  redis:
+    image: redis:7
+    container_name: churchpastor-redis-prod
+    ports:
+      - "6379:6379"
+    networks:
+      - churchpastor-prod-network
+
+  backend:
+    image: churchpastor/backend:prod
+    container_name: churchpastor-backend-prod
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://churchpastor:churchpastor@postgres:5432/churchpastor
+      DATABASE_REDIS_HOST: redis
+      DATABASE_REDIS_PORT: 6379
+      SERVER_PORT: 3000
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - churchpastor-prod-network
+
+  admin:
+    image: churchpastor/admin:prod
+    container_name: churchpastor-admin-prod
+    ports:
+      - "3001:80"
+    depends_on:
+      - backend
+    networks:
+      - churchpastor-prod-network
+
+  app:
+    image: churchpastor/app:prod
+    container_name: churchpastor-app-prod
+    ports:
+      - "3002:80"
+    depends_on:
+      - backend
+    networks:
+      - churchpastor-prod-network
+
+volumes:
+  pg_data:
+
+networks:
+  churchpastor-prod-network:
+    driver: bridge
