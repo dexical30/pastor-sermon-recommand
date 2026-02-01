@@ -4,6 +4,8 @@ import cookieParser from "cookie-parser";
 import { AppModule } from "./app.module";
 import { setupSwagger } from "./infra/swagger/setup";
 
+import "@infra/sentry/instrument";
+
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 

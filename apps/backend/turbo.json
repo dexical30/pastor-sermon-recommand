@@ -2,7 +2,157 @@
   "extends": ["//"],
   "tasks": {
     "build": {
-      "dependsOn": ["^build", "prisma:generate"]
+      "dependsOn": ["^build", "prisma:generate"],
+      "env": [
+        "DATABASE_PORT",
+        "DATABASE_REDIS_HOST",
+        "DATABASE_REDIS_PORT",
+        "DATABASE_URL",
+        "NODE_ENV",
+        "OPEN_API_KEY",
+        "SERVER_ACCESS_TOKEN_EXPIRES_IN",
+        "SERVER_JWT_SECRET",
+        "SERVER_PASSWORD_HASH_ROUNDS",
+        "SERVER_REFRESH_TOKEN_EXPIRES_IN",
+        "SERVER_SENTRY_DSN",
+        "SERVER_STORAGE_DRIVER",
+        "SERVER_STORAGE_URL",
+        "SERVER_PORT",
+        "SERVER_URL"
+      ]
+    },
+    "dev": {
+      "env": [
+        "DATABASE_PORT",
+        "DATABASE_REDIS_HOST",
+        "DATABASE_REDIS_PORT",
+        "DATABASE_URL",
+        "NODE_ENV",
+        "OPEN_API_KEY",
+        "SERVER_ACCESS_TOKEN_EXPIRES_IN",
+        "SERVER_JWT_SECRET",
+        "SERVER_PASSWORD_HASH_ROUNDS",
+        "SERVER_REFRESH_TOKEN_EXPIRES_IN",
+        "SERVER_SENTRY_DSN",
+        "SERVER_STORAGE_DRIVER",
+        "SERVER_STORAGE_URL",
+        "SERVER_PORT",
+        "SERVER_URL"
+      ]
+    },
+    "lint": {
+      "env": [
+        "DATABASE_PORT",
+        "DATABASE_REDIS_HOST",
+        "DATABASE_REDIS_PORT",
+        "DATABASE_URL",
+        "NODE_ENV",
+        "OPEN_API_KEY",
+        "SERVER_ACCESS_TOKEN_EXPIRES_IN",
+        "SERVER_JWT_SECRET",
+        "SERVER_PASSWORD_HASH_ROUNDS",
+        "SERVER_REFRESH_TOKEN_EXPIRES_IN",
+        "SERVER_SENTRY_DSN",
+        "SERVER_STORAGE_DRIVER",
+        "SERVER_STORAGE_URL",
+        "SERVER_PORT",
+        "SERVER_URL"
+      ]
+    },
+    "test": {
+      "env": [
+        "DATABASE_PORT",
+        "DATABASE_REDIS_HOST",
+        "DATABASE_REDIS_PORT",
+        "DATABASE_URL",
+        "NODE_ENV",
+        "OPEN_API_KEY",
+        "SERVER_ACCESS_TOKEN_EXPIRES_IN",
+        "SERVER_JWT_SECRET",
+        "SERVER_PASSWORD_HASH_ROUNDS",
+        "SERVER_REFRESH_TOKEN_EXPIRES_IN",
+        "SERVER_SENTRY_DSN",
+        "SERVER_STORAGE_DRIVER",
+        "SERVER_STORAGE_URL",
+        "SERVER_PORT",
+        "SERVER_URL"
+      ]
+    },
+    "test:e2e": {
+      "env": [
+        "DATABASE_PORT",
+        "DATABASE_REDIS_HOST",
+        "DATABASE_REDIS_PORT",
+        "DATABASE_URL",
+        "NODE_ENV",
+        "OPEN_API_KEY",
+        "SERVER_ACCESS_TOKEN_EXPIRES_IN",
+        "SERVER_JWT_SECRET",
+        "SERVER_PASSWORD_HASH_ROUNDS",
+        "SERVER_REFRESH_TOKEN_EXPIRES_IN",
+        "SERVER_SENTRY_DSN",
+        "SERVER_STORAGE_DRIVER",
+        "SERVER_STORAGE_URL",
+        "SERVER_PORT",
+        "SERVER_URL"
+      ]
+    },
+    "test:watch": {
+      "env": [
+        "DATABASE_PORT",
+        "DATABASE_REDIS_HOST",
+        "DATABASE_REDIS_PORT",
+        "DATABASE_URL",
+        "NODE_ENV",
+        "OPEN_API_KEY",
+        "SERVER_ACCESS_TOKEN_EXPIRES_IN",
+        "SERVER_JWT_SECRET",
+        "SERVER_PASSWORD_HASH_ROUNDS",
+        "SERVER_REFRESH_TOKEN_EXPIRES_IN",
+        "SERVER_SENTRY_DSN",
+        "SERVER_STORAGE_DRIVER",
+        "SERVER_STORAGE_URL",
+        "SERVER_PORT",
+        "SERVER_URL"
+      ]
+    },
+    "prisma:migrate": {
+      "env": [
+        "DATABASE_PORT",
+        "DATABASE_REDIS_HOST",
+        "DATABASE_REDIS_PORT",
+        "DATABASE_URL",
+        "NODE_ENV",
+        "OPEN_API_KEY",
+        "SERVER_ACCESS_TOKEN_EXPIRES_IN",
+        "SERVER_JWT_SECRET",
+        "SERVER_PASSWORD_HASH_ROUNDS",
+        "SERVER_REFRESH_TOKEN_EXPIRES_IN",
+        "SERVER_SENTRY_DSN",
+        "SERVER_STORAGE_DRIVER",
+        "SERVER_STORAGE_URL",
+        "SERVER_PORT",
+        "SERVER_URL"
+      ]
+    },
+    "prisma:seed": {
+      "env": [
+        "DATABASE_PORT",
+        "DATABASE_REDIS_HOST",
+        "DATABASE_REDIS_PORT",
+        "DATABASE_URL",
+        "NODE_ENV",
+        "OPEN_API_KEY",
+        "SERVER_ACCESS_TOKEN_EXPIRES_IN",
+        "SERVER_JWT_SECRET",
+        "SERVER_PASSWORD_HASH_ROUNDS",
+        "SERVER_REFRESH_TOKEN_EXPIRES_IN",
+        "SERVER_SENTRY_DSN",
+        "SERVER_STORAGE_DRIVER",
+        "SERVER_STORAGE_URL",
+        "SERVER_PORT",
+        "SERVER_URL"
+      ]
     }
   }
 }

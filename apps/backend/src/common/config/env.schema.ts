@@ -1,7 +1,11 @@
 import ms, { StringValue } from "ms";
 import { z } from "zod";
 
-const msValue = z.custom<StringValue>((val) => ms(val as StringValue));
+const msValue = z.custom<StringValue>((val) => {
+  if (val === undefined || val === null || val === "") return false;
+  const result = ms(val as StringValue);
+  return typeof result === "number" && result > 0;
+});
 
 export const databaseSchema = z.object({
   host: z.string(),
