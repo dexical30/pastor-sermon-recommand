@@ -40,7 +40,7 @@ model SermonJob {
   id Int @id @default(autoincrement())
 
   sermonId Int @unique
-  sermon Sermon @relation(fields: [sermonId], references: [id])
+  sermon Sermon @relation(fields: [sermonId], references: [id], onDelete: Cascade)
 
   jobId String @unique
 
@@ -81,7 +81,7 @@ model SermonTimeline {
   id Int @id @default(autoincrement())
 
   sermonId Int
-  sermon Sermon @relation(fields: [sermonId], references: [id])
+  sermon Sermon @relation(fields: [sermonId], references: [id], onDelete: Cascade)
 
   startAt Int
   endAt Int
@@ -109,7 +109,7 @@ model SermonChunk {
   importance Float?
 
   sermonId Int
-  sermon Sermon @relation(fields: [sermonId], references: [id])
+  sermon Sermon @relation(fields: [sermonId], references: [id], onDelete: Cascade)
 
   vector SermonChunkVector?
 
@@ -145,7 +145,7 @@ model SermonSummary {
   id Int @id @default(autoincrement())
 
   sermonId Int
-  sermon Sermon @relation(fields: [sermonId], references: [id])
+  sermon Sermon @relation(fields: [sermonId], references: [id], onDelete: Cascade)
 
   summary String
 

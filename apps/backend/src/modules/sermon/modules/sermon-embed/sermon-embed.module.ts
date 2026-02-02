@@ -1,9 +1,11 @@
+import { RedisModule } from "@/infra/redis/redis.module";
 import { Module } from "@nestjs/common";
+import { SermonRepository } from "../../repository";
 import { SermonEmbedService } from "./sermon-embed.service";
-import { registerQueue } from "./sermon.queue";
 
 @Module({
-  imports: [registerQueue()],
+  imports: [RedisModule],
+  providers: [SermonEmbedService, SermonRepository],
   exports: [SermonEmbedService],
 })
 export class SermonEmbedModule {}

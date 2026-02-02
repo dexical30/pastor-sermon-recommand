@@ -1,30 +1,34 @@
 import { PrismaService } from "@/infra/prisma/prisma.service";
-import { Injectable } from "@nestjs/common";
+import { Inject, Injectable } from "@nestjs/common";
 import { SermonJobStatus } from "@prisma/client";
-import { Queue } from "bullmq";
-import { EMBED_JOB_NAME, SermonQueue } from "./sermon.queue";
+import Redis from "ioredis";
+import { v4 as uuidv4 } from "uuid";
 
 @Injectable()
 export class SermonEmbedService {
   constructor(
     private readonly prisma: PrismaService,
-    @SermonQueue() private readonly sermonQueue: Queue
+    @Inject("REDIS") private readonly redis: Redis
   ) {}
 
   async fromYoutubeUrl(sermonId: number, youtubeUrl: string) {
-    const job = await this.sermonQueue.add(EMBED_JOB_NAME, { youtubeUrl });
+    const jobId = uuidv4();
 
-    if (!job.id) {
-      throw new Error("Job ID is required");
-    }
+    await this.redis.rpush(
+      "rq:queue:sermon-embed",
+      JSON.stringify({
+        jobId,
+        sermonId,
+        youtubeUrl,
+      })
+    );
 
-    await this.prisma.sermonJob.create({
+    return await this.prisma.sermonJob.create({
       data: {
         sermonId,
+        jobId,
         status: SermonJobStatus.WAITING,
-        jobId: job.id,
       },
     });
-    return { job };
   }
 }

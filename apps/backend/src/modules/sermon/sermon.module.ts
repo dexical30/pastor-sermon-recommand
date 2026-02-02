@@ -1,19 +1,16 @@
-import { BullModule } from "@nestjs/bullmq";
 import { Module } from "@nestjs/common";
 import { ChatModule } from "../chat/chat.module";
+import { AdminSermonController } from "./interfaces/http/admin/admin-sermon.controller";
+import { AdminSermonService } from "./interfaces/http/admin/admin-sermon.service";
 import { SermonController } from "./interfaces/http/public/sermon.controller";
 import { SermonService } from "./interfaces/http/public/sermon.service";
+import { SermonEmbedModule } from "./modules/sermon-embed/sermon-embed.module";
 import { SermonRepository } from "./repository/sermon.repository";
 
 @Module({
-  imports: [
-    ChatModule,
-    BullModule.registerQueue({
-      name: "sermon",
-    }),
-  ],
-  controllers: [SermonController],
-  providers: [SermonRepository, SermonService],
+  imports: [ChatModule, SermonEmbedModule],
+  controllers: [SermonController, AdminSermonController],
+  providers: [SermonRepository, SermonService, AdminSermonService],
   exports: [SermonRepository],
 })
 export class SermonModule {}

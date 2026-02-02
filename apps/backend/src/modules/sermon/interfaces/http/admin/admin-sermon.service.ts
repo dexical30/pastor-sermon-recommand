@@ -1,4 +1,5 @@
 import { SermonRepository } from "@/modules/sermon/repository/sermon.repository";
+import { Injectable } from "@nestjs/common";
 import { MediaType } from "@prisma/client";
 import { SermonEmbedService } from "../../../modules/sermon-embed/sermon-embed.service";
 
@@ -7,6 +8,7 @@ interface CreateSermonByYoutubeUrlParams {
   pastorId: number;
 }
 
+@Injectable()
 export class AdminSermonService {
   constructor(
     private readonly sermonRepository: SermonRepository,
