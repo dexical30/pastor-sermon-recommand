@@ -1,5 +1,4 @@
 
-
 // 설교 모델
 model Sermon {
   id Int @id @default(autoincrement())
@@ -19,8 +18,40 @@ model Sermon {
   chunks SermonChunk[]
   timelines SermonTimeline[]
   chunkSummaries SermonSummary[]
+  job SermonJob?
 
   @@map("sermon")
+}
+
+
+
+enum SermonJobStatus {
+  WAITING
+  DOWNLOADING
+  TRANSCRIBING
+  CHUNKING
+  EMBEDDING
+  SUMMARY
+  COMPLETED
+  FAILED
+}
+
+model SermonJob {
+  id Int @id @default(autoincrement())
+
+  sermonId Int @unique
+  sermon Sermon @relation(fields: [sermonId], references: [id])
+
+  jobId String @unique
+
+  status SermonJobStatus
+  error String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  @@map("sermon_job")
 }
 
 enum MediaType {
@@ -40,6 +71,7 @@ model SermonMedia {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   deletedAt DateTime?
+
 
   @@map("sermon_media")
 }

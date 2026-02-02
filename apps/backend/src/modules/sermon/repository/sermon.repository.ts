@@ -1,5 +1,6 @@
 import { PrismaService } from "@/infra/prisma/prisma.service";
 import { Injectable } from "@nestjs/common";
+import { Prisma } from "@prisma/client";
 
 @Injectable()
 export class SermonRepository {
@@ -43,5 +44,9 @@ export class SermonRepository {
 
   async findPastorById(id: number) {
     return this.prisma.pastor.findUnique({ where: { id } });
+  }
+
+  async create(data: Prisma.SermonCreateInput) {
+    return this.prisma.sermon.create({ data });
   }
 }

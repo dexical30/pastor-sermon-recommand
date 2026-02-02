@@ -1,0 +1,37 @@
+import { SermonRepository } from "@/modules/sermon/repository/sermon.repository";
+import { MediaType } from "@prisma/client";
+import { SermonEmbedService } from "../../../modules/sermon-embed/sermon-embed.service";
+
+interface CreateSermonByYoutubeUrlParams {
+  youtubeUrl: string;
+  pastorId: number;
+}
+
+export class AdminSermonService {
+  constructor(
+    private readonly sermonRepository: SermonRepository,
+    private readonly sermonEmbedService: SermonEmbedService
+  ) {}
+
+  async createSermonByYoutubeUrl(params: CreateSermonByYoutubeUrlParams) {
+    const sermon = await this.sermonRepository.create({
+      title: "test",
+      description: "test",
+      pastor: {
+        connect: {
+          id: params.pastorId,
+        },
+      },
+      media: {
+        create: {
+          mediaType: MediaType.YOUTUBE,
+          mediaUrl: params.youtubeUrl,
+        },
+      },
+    });
+
+    await this.sermonEmbedService.fromYoutubeUrl(sermon.id, params.youtubeUrl);
+
+    return sermon;
+  }
+}
