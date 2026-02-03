@@ -1,0 +1,44 @@
+// YouTube 플레이리스트 (API playlist 리소스 기준)
+model YoutubePlaylist {
+  id Int @id @default(autoincrement())
+
+  youtubePlaylistId String @unique // YouTube API playlist ID (예: PLxxx)
+  title String
+  description String?
+  channelId String?
+  channelTitle String?
+  thumbnailUrl String?
+  publishedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  videos YoutubeVideo[]
+
+  @@index([youtubePlaylistId])
+  @@map("youtube_playlist")
+}
+
+// YouTube 영상 (API video 리소스 기준, playlist 소속은 선택)
+model YoutubeVideo {
+  id Int @id @default(autoincrement())
+
+  youtubeVideoId String // YouTube API video ID (예: dQw4w9WgXcQ)
+  title String
+  description String
+  channelId String?
+  channelTitle String?
+  thumbnailUrl String?
+  publishedAt DateTime?
+
+  playlistId Int? // nullable: 플레이리스트에 속하지 않은 영상도 저장 가능
+  playlist YoutubePlaylist? @relation(fields: [playlistId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  @@index([playlistId])
+  @@map("youtube_video")
+}

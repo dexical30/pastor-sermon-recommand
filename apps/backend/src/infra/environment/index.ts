@@ -31,4 +31,7 @@ export const environment = {
   sentry: {
     dsn: process.env.SERVER_SENTRY_DSN,
   },
+  google: {
+    youtubeApiKey: process.env.SERVER_YOUTUBE_API_KEY,
+  },
 };

@@ -58,6 +58,12 @@ export const embeddingSchema = z.object({
 
 export type EmbeddingSchema = z.infer<typeof embeddingSchema>;
 
+export const googleApiSchema = z.object({
+  youtubeApiKey: z.string().optional(),
+});
+
+export type GoogleApiSchema = z.infer<typeof googleApiSchema>;
+
 // 전체 환경변수 스키마
 export const envSchema = z.object({
   rootUrl: z.string(),
@@ -68,6 +74,7 @@ export const envSchema = z.object({
   storage: storageSchema,
   ai: aiSchema,
   embedding: embeddingSchema.optional(),
+  google: googleApiSchema,
 });
 
 export type EnvSchema = z.infer<typeof envSchema>;
