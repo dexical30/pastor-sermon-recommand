@@ -2,10 +2,10 @@ import { defineConfig, env } from "prisma/config";
 import "dotenv/config";
 
 export default defineConfig({
-  schema: "prisma/schema.prisma",
+  schema: "../../packages/prisma/prisma",
   migrations: {
-    path: "prisma/migrations",
-    seed: "tsx prisma/seed.ts",
+    path: "../../packages/prisma/prisma/migrations",
+    seed: "tsx ../../packages/prisma/prisma/seed.ts",
   },
   datasource: {
     url: env("DATABASE_URL"),

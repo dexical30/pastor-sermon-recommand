@@ -1,4 +1,4 @@
-import { SourceDto } from "@/src/api";
+import { SourceDto } from "@packages/api";
 import { Bubble, MessageBox, MessageRole } from "@/src/components/chat";
 import BaseLayout from "@/src/components/layout/BaseLayout";
 import Box from "@/src/components/ui/Box";

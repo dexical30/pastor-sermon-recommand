@@ -3,7 +3,7 @@ import Box from "@/src/components/ui/Box";
 import Text from "@/src/components/ui/Text";
 import { useQuery } from "@tanstack/react-query";
 
-import { SermonResponseDto } from "@/src/api";
+import { SermonResponseDto } from "@packages/api";
 import { queryPastorDetailOptions } from "@/src/features/pastor/pastor-detail";
 import { DetailScreenProps } from "@/src/screens/pastor/navigation-types";
 import { Image } from "expo-image";

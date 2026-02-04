@@ -6,7 +6,7 @@ import {
   updateAdminUserMutationOptions,
 } from "@/features/users/react-query/mutation";
 import { usersListQueryOptions } from "@/features/users/react-query/query";
-import type { BaseUserDto } from "@api/index";
+import type { BaseUserDto } from "@packages/api";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Plus } from "lucide-react";

@@ -13,6 +13,21 @@
       "types": "./generated/client/index.ts",
       "import": "./generated/client/index.ts",
       "require": "./generated/client/index.ts"
+    },
+    "./client.gen": {
+      "types": "./generated/client.gen.ts",
+      "import": "./generated/client.gen.ts",
+      "require": "./generated/client.gen.ts"
+    },
+    "./sdk.gen": {
+      "types": "./generated/sdk.gen.ts",
+      "import": "./generated/sdk.gen.ts",
+      "require": "./generated/sdk.gen.ts"
+    },
+    "./types.gen": {
+      "types": "./generated/types.gen.ts",
+      "import": "./generated/types.gen.ts",
+      "require": "./generated/types.gen.ts"
     }
   },
   "packageManager": "yarn@4.12.0",

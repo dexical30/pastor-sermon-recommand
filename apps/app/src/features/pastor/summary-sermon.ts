@@ -1,4 +1,4 @@
-import { chatControllerGetSummaries } from "@/src/api/sdk.gen";
+import { chatControllerGetSummaries } from "@packages/api/sdk.gen";
 import { queryOptions } from "@tanstack/react-query";
 
 export const summarySermon = async (sermonId: number) => {

@@ -1,4 +1,4 @@
-import { sermonControllerAsk } from "@api/sdk.gen";
+import { sermonControllerAsk } from "@packages/api/sdk.gen";
 import { mutationOptions } from "@tanstack/react-query";
 
 export const sermonAskMutationOptions = mutationOptions({

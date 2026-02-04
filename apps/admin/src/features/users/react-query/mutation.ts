@@ -1,5 +1,5 @@
-import { client } from "@api/client.gen";
-import type { BaseUserDto } from "@api/types.gen";
+import { client } from "@/api/client";
+import type { BaseUserDto } from "@packages/api/types.gen";
 import { mutationOptions } from "@tanstack/react-query";
 
 export type AdminCreateUserInput = {

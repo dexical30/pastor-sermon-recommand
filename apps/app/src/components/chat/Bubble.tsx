@@ -1,4 +1,4 @@
-import { SourceDto } from "@/src/api";
+import { SourceDto } from "@packages/api";
 import { Pressable, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 import Box from "../ui/Box";

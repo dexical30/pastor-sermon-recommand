@@ -129,7 +129,7 @@ src/
 
 ### Prisma 스키마 위치
 ```
-prisma/
+packages/prisma/prisma/
 ├── schema.prisma          # 메인 스키마 (generator, datasource)
 └── models/
     ├── user.prisma        # User, LocalAuth, Social

@@ -1,4 +1,4 @@
-import { SermonResponseDto } from "@/src/api";
+import { SermonResponseDto } from "@packages/api";
 import Box from "@/src/components/ui/Box";
 import Text from "@/src/components/ui/Text";
 import { querySermonListByPastorIdOptions } from "@/src/features/sermon/qeury";

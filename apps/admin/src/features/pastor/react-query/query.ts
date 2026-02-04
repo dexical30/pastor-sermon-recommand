@@ -1,5 +1,5 @@
-import type { OffsetPaginationMeta, PastorResponseDto } from "@api/types.gen";
-import { client } from "@api/client.gen";
+import type { OffsetPaginationMeta, PastorResponseDto } from "@packages/api/types.gen";
+import { client } from "@/api/client";
 import { queryOptions } from "@tanstack/react-query";
 import { pastorListKey, pastorListWithCountsKey } from "./keys";
 

@@ -19,8 +19,7 @@
     "noUncheckedIndexedAccess": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"],
-      "@api/*": ["./src/api/generated/*"]
+      "@/*": ["./src/*"]
     }
   },
   "include": ["src"]

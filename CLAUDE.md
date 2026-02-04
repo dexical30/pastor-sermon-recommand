@@ -25,7 +25,7 @@ packages/
 
 ### Key Technologies
 - **Database**: PostgreSQL 16 with pgvector extension (1536-dim vectors)
-- **ORM**: Prisma with modular schema (`prisma/models/*.prisma`)
+- **ORM**: Prisma with modular schema (`packages/prisma/prisma/models/*.prisma`)
 - **Embeddings**: OpenAI `text-embedding-3-small` for backend search, Sentence Transformers for ai-server
 - **Authentication**: JWT with Passport (local + JWT strategies)
 
@@ -70,7 +70,7 @@ python main.py                  # Process YouTube sermon (edit URL in main.py)
 
 ## Database Schema
 
-Core models in `apps/backend/prisma/models/`:
+Core models in `packages/prisma/prisma/models/`:
 - **Sermon**: Main sermon entity linked to Pastor
 - **SermonMedia**: YouTube video metadata
 - **SermonTimeline**: Whisper-generated speech segments with timestamps

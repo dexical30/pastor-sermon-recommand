@@ -1,4 +1,4 @@
-import { chatControllerSearch } from "@api/sdk.gen";
+import { chatControllerSearch } from "@packages/api/sdk.gen";
 import { mutationOptions } from "@tanstack/react-query";
 
 export const searchSermonMutationOptions = mutationOptions({

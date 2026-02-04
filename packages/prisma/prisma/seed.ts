@@ -1,7 +1,7 @@
 import "dotenv/config";
-import { PrismaService } from "../src/infra/prisma/prisma.service";
+import { PrismaClient } from "@prisma/client";
 
-const prisma = new PrismaService();
+const prisma = new PrismaClient();
 
 async function main() {
   await prisma.$connect();

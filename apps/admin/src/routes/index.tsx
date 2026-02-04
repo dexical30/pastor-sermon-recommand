@@ -22,7 +22,7 @@ import {
   type ChunkListResponseDto,
 } from "@/features/sermon/react-query/query";
 import { usersListQueryOptions } from "@/features/users/react-query/query";
-import { chatControllerGetChunks } from "@api/sdk.gen";
+import { chatControllerGetChunks } from "@packages/api/sdk.gen";
 
 const chunkSummaryQueryOptions = queryOptions({
   queryKey: ["chunks", "summary"],

@@ -4,7 +4,7 @@ import {
   sermonControllerGetSummary,
   sermonControllerGetTimeline,
   sermonControllerListByPastorId,
-} from "@api/sdk.gen";
+} from "@packages/api/sdk.gen";
 import type {
   ChunkDto,
   OffsetPaginationMeta,
@@ -13,7 +13,7 @@ import type {
   SermonResponseDto,
   SermonSummaryResponseDto,
   SermonTimelineResponseDto,
-} from "@api/types.gen";
+} from "@packages/api/types.gen";
 import { queryOptions } from "@tanstack/react-query";
 import { fetchPastors } from "@/features/pastor/react-query/query";
 import {

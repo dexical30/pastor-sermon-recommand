@@ -12,7 +12,6 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      "@api": path.resolve(__dirname, "./src/api/generated"),
       "@": path.resolve(__dirname, "./src"),
     },
   },
