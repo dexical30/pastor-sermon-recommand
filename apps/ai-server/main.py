@@ -18,6 +18,15 @@ def process_job(payload: dict):
     youtube_url = payload["youtubeUrl"]
 
     print(f"[START] jobId={job_id}, sermonId={sermon_id}")
+
+
+    process_main = ProcessMain(options=ProcessMainOptions(
+        job_id=job_id,
+        reference_id=sermon_id,
+        youtube_url=youtube_url
+    ))
+    process_main.process()
+    
     
     # -------------------------------
     # TODO: 실제 GPU 작업 위치
