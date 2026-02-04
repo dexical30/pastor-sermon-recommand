@@ -20,8 +20,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import type { ChunkDto } from "@api/types.gen";
-import { sermonControllerFindOne } from "@api/sdk.gen";
+import type { ChunkDto } from "@packages/api/types.gen";
+import { sermonControllerFindOne } from "@packages/api/sdk.gen";
 import { searchSermonMutationOptions } from "@/features/search/react-query/mutation";
 import { pastorListQueryOptions } from "@/features/pastor/react-query/query";
 import type { SermonWithPastor } from "@/features/sermon/react-query/query";

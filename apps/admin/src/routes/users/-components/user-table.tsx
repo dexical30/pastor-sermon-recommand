@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/table";
 import { usersListQueryOptions } from "@/features/users/react-query/query";
 import { format } from "@/shared/datetime/format";
-import type { BaseUserDto } from "@api/index";
+import type { BaseUserDto } from "@packages/api";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Pencil, Search, Trash2 } from "lucide-react";
 

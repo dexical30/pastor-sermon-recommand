@@ -15,7 +15,6 @@
     "codegen": "./android/gradlew generateCodegenArtifacts",
     "test:e2e": "maestro test ./e2e/flow.yaml",
     "storybook-generate": "sb-rn-get-stories",
-    "apigen": "tsx scripts/apigen.ts",
     "deploy": "/opt/developer/app-ci/scripts/deploy.sh",
     "ota": "eas update --channel production",
     "docker:build": "docker build -f apps/app/Dockerfile -t churchpastor/app:prod ."
@@ -26,6 +25,7 @@
     "@expo/vector-icons": "^15.0.3",
     "@gorhom/bottom-sheet": "^5.2.8",
     "@hey-api/client-fetch": "^0.10.0",
+    "@packages/api": "workspace:*",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-native-community/datetimepicker": "^8.6.0",
     "@react-native-community/slider": "^5.1.1",
@@ -73,12 +73,10 @@
     "storybook": "^10.1.11"
   },
   "devDependencies": {
-    "@hey-api/openapi-ts": "^0.90.4",
     "@types/react": "~19.1.0",
     "eslint": "^9.25.0",
     "eslint-config-expo": "~10.0.0",
     "jest": "^29.7.0",
-    "tsx": "^4.21.0",
     "typescript": "~5.9.2"
   },
   "private": true

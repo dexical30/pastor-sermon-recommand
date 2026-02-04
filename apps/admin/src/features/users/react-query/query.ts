@@ -3,7 +3,7 @@ import {
   authControllerMe,
   userControllerFindAll,
   userControllerFindOne,
-} from "@api/sdk.gen";
+} from "@packages/api/sdk.gen";
 import { queryOptions } from "@tanstack/react-query";
 import { usersListKey } from "./keys";
 

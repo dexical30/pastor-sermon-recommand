@@ -19,6 +19,7 @@
     "app": "yarn workspace @apps/app",
     "backend": "yarn workspace @apps/backend",
     "admin": "yarn workspace admin",
+    "prisma": "yarn workspace @packages/prisma",
     "docker:dev": "docker-compose -f docker-compose.dev.yml up -d",
     "cloudflare": "cloudflared tunnel run macbook",
     "deploy:app": "yarn app deploy"

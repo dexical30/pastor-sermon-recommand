@@ -37,7 +37,7 @@ src/
 Each feature module typically has: `domain/` (exceptions, types), `repository/` or `application/`, `interfaces/http/` with `public/` and optionally `admin/`, `adapters/` and `ports/` where applicable.
 
 ```
-prisma/
+packages/prisma/prisma/
 ├── schema.prisma           # Aggregates models
 ├── models/                 # Modular schema files
 │   ├── auth.prisma
@@ -95,7 +95,7 @@ export { XxxModule } from "./xxx/xxx.module";
 
 ### 4. Prisma (when the module has new DB entities)
 
-- Add or extend `prisma/models/<entity>.prisma` with the new model (schema lives under `prisma/models/`; root `prisma/schema.prisma` only has generator/datasource).
+- Add or extend `packages/prisma/prisma/models/<entity>.prisma` with the new model (schema lives under `packages/prisma/prisma/models/`; root `packages/prisma/prisma/schema.prisma` only has generator/datasource).
 - Run `yarn backend prisma:migrate` and optionally `yarn backend prisma:generate`.
 
 ### 5. Dependencies between modules

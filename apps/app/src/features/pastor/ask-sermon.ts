@@ -1,4 +1,4 @@
-import { chatControllerAsk, chatControllerAskPastor } from "@/src/api";
+import { chatControllerAsk, chatControllerAskPastor } from "@packages/api";
 
 export const askSermon = async (sermonId: number, question: string) => {
   const response = await chatControllerAsk({

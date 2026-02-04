@@ -146,7 +146,7 @@ __metadata:
     "@expo/vector-icons": "npm:^15.0.3"
     "@gorhom/bottom-sheet": "npm:^5.2.8"
     "@hey-api/client-fetch": "npm:^0.10.0"
-    "@hey-api/openapi-ts": "npm:^0.90.4"
+    "@packages/api": "workspace:*"
     "@react-native-async-storage/async-storage": "npm:2.2.0"
     "@react-native-community/datetimepicker": "npm:^8.6.0"
     "@react-native-community/slider": "npm:^5.1.1"
@@ -196,7 +196,6 @@ __metadata:
     react-native-worklets: "npm:0.5.1"
     react-native-youtube-iframe: "npm:^2.4.1"
     storybook: "npm:^10.1.11"
-    tsx: "npm:^4.21.0"
     typescript: "npm:~5.9.2"
   languageName: unknown
   linkType: soft
@@ -222,6 +221,7 @@ __metadata:
     "@nestjs/swagger": "npm:^11.2.3"
     "@nestjs/testing": "npm:^11.0.1"
     "@packages/eslint-config": "workspace:*"
+    "@packages/prisma": "workspace:*"
     "@packages/typescript-config": "workspace:*"
     "@prisma/adapter-better-sqlite3": "npm:^7.0.0"
     "@prisma/adapter-pg": "npm:^7.0.0"
@@ -4670,6 +4670,16 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@packages/prisma@workspace:*, @packages/prisma@workspace:packages/prisma":
+  version: 0.0.0-use.local
+  resolution: "@packages/prisma@workspace:packages/prisma"
+  dependencies:
+    "@prisma/client": "npm:^7.3.0"
+    prisma: "npm:^7.3.0"
+    tsx: "npm:^4.21.0"
+  languageName: unknown
+  linkType: soft
+
 "@packages/typescript-config@workspace:*, @packages/typescript-config@workspace:packages/typescript-config":
   version: 0.0.0-use.local
   resolution: "@packages/typescript-config@workspace:packages/typescript-config"
@@ -8180,7 +8190,6 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "admin@workspace:apps/admin"
   dependencies:
-    "@hey-api/openapi-ts": "npm:^0.90.4"
     "@hookform/resolvers": "npm:^5.2.2"
     "@packages/api": "workspace:*"
     "@radix-ui/react-avatar": "npm:^1.1.11"
@@ -8214,7 +8223,6 @@ __metadata:
     sonner: "npm:^2.0.7"
     tailwind-merge: "npm:^2.6.0"
     tailwindcss: "npm:^4.0.0"
-    tsx: "npm:^4.21.0"
     tw-animate-css: "npm:^1.2.5"
     typescript: "npm:^5.7.0"
     vite: "npm:^6.0.0"

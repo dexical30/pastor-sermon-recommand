@@ -1,4 +1,4 @@
-import { sermonControllerFindOne, sermonControllerGetSummary, sermonControllerGetTimeline, sermonControllerListByPastorId } from "@/src/api";
+import { sermonControllerFindOne, sermonControllerGetSummary, sermonControllerGetTimeline, sermonControllerListByPastorId } from "@packages/api";
 import { queryKeys } from "./keys";
 
 export const querySermonListByPastorIdOptions = (pastorId: number) => ({

@@ -27,7 +27,7 @@ packages/
 ### 주요 기술
 
 - **데이터베이스**: PostgreSQL 16 with pgvector extension (1536차원 벡터)
-- **ORM**: Prisma with 모듈형 스키마 (`prisma/models/*.prisma`)
+- **ORM**: Prisma with 모듈형 스키마 (`packages/prisma/prisma/models/*.prisma`)
 - **임베딩**: OpenAI `text-embedding-3-small` (backend 검색용), Sentence Transformers (ai-server용)
 - **인증**: JWT with Passport (local + JWT strategies)
 
@@ -112,7 +112,7 @@ python main.py                  # YouTube 설교 처리 (main.py에서 URL 수�
 
 ## 데이터베이스 스키마
 
-`apps/backend/prisma/models/`의 주요 모델:
+`packages/prisma/prisma/models/`의 주요 모델:
 
 - **Sermon**: Pastor와 연결된 주요 설교 엔티티
 - **SermonMedia**: YouTube 비디오 메타데이터
