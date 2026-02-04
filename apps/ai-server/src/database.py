@@ -1,28 +1,52 @@
+from __future__ import annotations
+
 from dataclasses import dataclass
-import psycopg2
+import os
+from typing import Generator
+from contextlib import contextmanager
+
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session, sessionmaker
+
 
 @dataclass
 class DatabaseOptions:
-  host: str
-  port: int
-  user: str
-  database: str
-  password: str
+    host: str | None = None
+    port: int | None = None
+    user: str | None = None
+    database: str | None = None
+    password: str | None = None
 
-class Database:
-  def __init__(self, options: DatabaseOptions):
-    self.options = options
-    self.conn = psycopg2.connect(
-      host=options.host or os.getenv("DATABASE_HOST"),
-      port=options.port or os.getenv("DATABASE_PORT"),
-      database=options.database or os.getenv("DATABASE_NAME"),
-      user=options.user or os.getenv("DATABASE_USER"),
-      password=options.password or os.getenv("DATABASE_PASSWORD"),
-    )
-    self.cursor = self.conn.cursor()
 
-  def close(self):
-    self.cursor.close()
-    self.conn.close()
+def _env_or_default(value: str | None, env_key: str, default: str | None = None) -> str | None:
+    return value if value is not None else os.getenv(env_key, default)
 
-  def insert_chunk(self, chunk: Chunk):
+
+def build_database_url(options: DatabaseOptions | None = None) -> str:
+    options = options or DatabaseOptions()
+    host = _env_or_default(options.host, "DATABASE_HOST", "localhost")
+    port = _env_or_default(str(options.port) if options.port else None, "DATABASE_PORT", "5432")
+    database = _env_or_default(options.database, "DATABASE_NAME", "churchpastor")
+    user = _env_or_default(options.user, "DATABASE_USER", "churchpastor")
+    password = _env_or_default(options.password, "DATABASE_PASSWORD", "churchpastor")
+    return f"postgresql+psycopg2://{user}:{password}@{host}:{port}/{database}"
+
+
+def create_session_factory(options: DatabaseOptions | None = None) -> sessionmaker[Session]:
+    engine = create_engine(build_database_url(options))
+    return sessionmaker(bind=engine, autoflush=False, autocommit=False, future=True)
+
+
+@contextmanager
+def session_scope(
+    session_factory: sessionmaker[Session],
+) -> Generator[Session, None, None]:
+    session = session_factory()
+    try:
+        yield session
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+    finally:
+        session.close()
