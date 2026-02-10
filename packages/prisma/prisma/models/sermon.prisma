@@ -27,6 +27,7 @@ model Sermon {
 
 enum SermonJobStatus {
   WAITING
+  PROCESSING
   COMPLETED
   FAILED
 }
