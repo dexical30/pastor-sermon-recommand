@@ -7,6 +7,7 @@ import {
   Settings,
   UserCircle,
   Church,
+  ClipboardList,
 } from "lucide-react";
 import {
   Sidebar,
@@ -25,6 +26,7 @@ const navItems = [
   { title: "대시보드", href: "/", icon: LayoutDashboard },
   { title: "목사님", href: "/pastors", icon: UserCircle },
   { title: "설교", href: "/sermons", icon: BookOpen },
+  { title: "설교 작업", href: "/sermon-jobs", icon: ClipboardList },
   { title: "사용자", href: "/users", icon: Users },
   { title: "채팅 테스트", href: "/search", icon: Search },
 ];
