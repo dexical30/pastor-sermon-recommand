@@ -4,6 +4,8 @@ import { MediaType } from "@prisma/client";
 import { SermonEmbedService } from "../../../modules/sermon-embed/sermon-embed.service";
 
 interface CreateSermonByYoutubeUrlParams {
+  title: string;
+  description: string;
   youtubeUrl: string;
   pastorId: number;
 }
@@ -17,8 +19,8 @@ export class AdminSermonService {
 
   async createSermonByYoutubeUrl(params: CreateSermonByYoutubeUrlParams) {
     const sermon = await this.sermonRepository.create({
-      title: "test",
-      description: "test",
+      title: params.title,
+      description: params.description,
       pastor: {
         connect: {
           id: params.pastorId,
