@@ -1,5 +1,8 @@
-import type { OffsetPaginationMeta, PastorResponseDto } from "@packages/api/types.gen";
 import { client } from "@/api/client";
+import type {
+  OffsetPaginationMeta,
+  PastorResponseDto,
+} from "@packages/api/types.gen";
 import { queryOptions } from "@tanstack/react-query";
 import { pastorListKey, pastorListWithCountsKey } from "./keys";
 
@@ -20,6 +23,8 @@ const emptyMeta: OffsetPaginationMeta = {
   currentPage: 1,
   nextPage: {},
   previousPage: {},
+  hasNextPage: false,
+  hasPreviousPage: false,
 };
 
 export const fetchPastors = async () => {
