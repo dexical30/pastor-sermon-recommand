@@ -77,9 +77,9 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRoute
   '/sign-in': typeof SignInRoute
   '/sermons/$id': typeof SermonsIdRoute
-  '/sermon-jobs/': typeof SermonJobsIndexRoute
   '/pastors/': typeof PastorsIndexRoute
   '/search/': typeof SearchIndexRoute
+  '/sermon-jobs/': typeof SermonJobsIndexRoute
   '/sermons/': typeof SermonsIndexRoute
   '/users/': typeof UsersIndexRoute
 }
@@ -89,9 +89,9 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsRoute
   '/sign-in': typeof SignInRoute
   '/sermons/$id': typeof SermonsIdRoute
-  '/sermon-jobs': typeof SermonJobsIndexRoute
   '/pastors': typeof PastorsIndexRoute
   '/search': typeof SearchIndexRoute
+  '/sermon-jobs': typeof SermonJobsIndexRoute
   '/sermons': typeof SermonsIndexRoute
   '/users': typeof UsersIndexRoute
 }
@@ -102,9 +102,9 @@ export interface FileRoutesById {
   '/settings': typeof SettingsRoute
   '/sign-in': typeof SignInRoute
   '/sermons/$id': typeof SermonsIdRoute
-  '/sermon-jobs/': typeof SermonJobsIndexRoute
   '/pastors/': typeof PastorsIndexRoute
   '/search/': typeof SearchIndexRoute
+  '/sermon-jobs/': typeof SermonJobsIndexRoute
   '/sermons/': typeof SermonsIndexRoute
   '/users/': typeof UsersIndexRoute
 }
@@ -116,9 +116,9 @@ export interface FileRouteTypes {
     | '/settings'
     | '/sign-in'
     | '/sermons/$id'
-    | '/sermon-jobs/'
     | '/pastors/'
     | '/search/'
+    | '/sermon-jobs/'
     | '/sermons/'
     | '/users/'
   fileRoutesByTo: FileRoutesByTo
@@ -128,9 +128,9 @@ export interface FileRouteTypes {
     | '/settings'
     | '/sign-in'
     | '/sermons/$id'
-    | '/sermon-jobs'
     | '/pastors'
     | '/search'
+    | '/sermon-jobs'
     | '/sermons'
     | '/users'
   id:
@@ -140,9 +140,9 @@ export interface FileRouteTypes {
     | '/settings'
     | '/sign-in'
     | '/sermons/$id'
-    | '/sermon-jobs/'
     | '/pastors/'
     | '/search/'
+    | '/sermon-jobs/'
     | '/sermons/'
     | '/users/'
   fileRoutesById: FileRoutesById
@@ -153,9 +153,9 @@ export interface RootRouteChildren {
   SettingsRoute: typeof SettingsRoute
   SignInRoute: typeof SignInRoute
   SermonsIdRoute: typeof SermonsIdRoute
-  SermonJobsIndexRoute: typeof SermonJobsIndexRoute
   PastorsIndexRoute: typeof PastorsIndexRoute
   SearchIndexRoute: typeof SearchIndexRoute
+  SermonJobsIndexRoute: typeof SermonJobsIndexRoute
   SermonsIndexRoute: typeof SermonsIndexRoute
   UsersIndexRoute: typeof UsersIndexRoute
 }
@@ -241,9 +241,9 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsRoute: SettingsRoute,
   SignInRoute: SignInRoute,
   SermonsIdRoute: SermonsIdRoute,
-  SermonJobsIndexRoute: SermonJobsIndexRoute,
   PastorsIndexRoute: PastorsIndexRoute,
   SearchIndexRoute: SearchIndexRoute,
+  SermonJobsIndexRoute: SermonJobsIndexRoute,
   SermonsIndexRoute: SermonsIndexRoute,
   UsersIndexRoute: UsersIndexRoute,
 }

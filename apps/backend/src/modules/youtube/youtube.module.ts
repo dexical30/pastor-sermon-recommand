@@ -1,13 +1,12 @@
 import { Module } from "@nestjs/common";
-import { ConfigModule } from "@/common/config/config.module";
-import YoutubeApiProvider from "@/infra/youtube-api/youtube-api.provider";
+import { YoutubeApiModule } from "@/infra/youtube-api/youtube-api.module";
 import { AdminYoutubeController } from "./interfaces/http/admin/admin-youtube.controller";
 import { AdminYoutubeService } from "./interfaces/http/admin/admin-youtube.service";
 import { YoutubeRepository } from "./repository/youtube.repository";
 
 @Module({
-  imports: [ConfigModule],
+  imports: [YoutubeApiModule],
   controllers: [AdminYoutubeController],
-  providers: [YoutubeApiProvider, YoutubeRepository, AdminYoutubeService],
+  providers: [YoutubeRepository, AdminYoutubeService],
 })
 export class YoutubeModule {}
