@@ -27,13 +27,17 @@ model Sermon {
 
 enum SermonJobStatus {
   WAITING
+  COMPLETED
+  FAILED
+}
+
+enum SermonJobStep {
+  INIT
   DOWNLOADING
   TRANSCRIBING
   CHUNKING
   EMBEDDING
   SUMMARY
-  COMPLETED
-  FAILED
 }
 
 model SermonJob {
@@ -45,6 +49,7 @@ model SermonJob {
   jobId String @unique
 
   status SermonJobStatus @default(WAITING)
+  step SermonJobStep @default(INIT)
   error String?
 
   createdAt DateTime @default(now())
