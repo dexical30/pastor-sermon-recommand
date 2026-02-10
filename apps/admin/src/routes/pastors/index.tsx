@@ -1,6 +1,5 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   Table,
@@ -10,19 +9,36 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { useQuery } from "@tanstack/react-query";
-import { pastorListWithCountsQueryOptions } from "@/features/pastor/react-query/query";
+import { pastorListWithCountsKey } from "@/features/pastor/react-query/keys";
+import { createAdminPastorMutationOptions } from "@/features/pastor/react-query/mutation";
+import {
+  pastorListWithCountsQueryOptions,
+  type PastorWithSermonCount,
+} from "@/features/pastor/react-query/query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { Plus, Search } from "lucide-react";
+import { overlay } from "overlay-kit";
+import { useMemo, useState } from "react";
+import { toast } from "sonner";
+import {
+  CreatePastorModalContent,
+  type CreatePastorFormValues,
+} from "./-components/create-pastor-modal";
 
 function PastorsPage() {
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const { mutateAsync: createPastor } = useMutation(
+    createAdminPastorMutationOptions
+  );
   const { data, isLoading, error } = useQuery(
     pastorListWithCountsQueryOptions
   );
 
   const filteredPastors = useMemo(() => {
-    const list = data?.items ?? [];
+    const list: PastorWithSermonCount[] = data?.items ?? [];
     if (!search.trim()) return list;
     const lowered = search.toLowerCase();
     return list.filter(
@@ -32,11 +48,43 @@ function PastorsPage() {
     );
   }, [data?.items, search]);
 
+  const handleCreate = async (values: CreatePastorFormValues) => {
+    try {
+      await createPastor(values);
+      queryClient.invalidateQueries({ queryKey: pastorListWithCountsKey });
+      toast.success("목사님이 생성되었습니다.");
+    } catch {
+      toast.error("목사님 생성에 실패했습니다.");
+    }
+  };
+
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">목사님 관리</h1>
-        <p className="text-muted-foreground">등록된 목사님 목록</p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">목사님 관리</h1>
+          <p className="text-muted-foreground">등록된 목사님 목록</p>
+        </div>
+        <Button
+          onClick={async () => {
+            const result = await overlay.openAsync<
+              CreatePastorFormValues | undefined
+            >(({ isOpen, close, unmount }) => (
+              <CreatePastorModalContent
+                isOpen={isOpen}
+                close={close}
+                unmount={unmount}
+              />
+            ));
+
+            if (result) {
+              await handleCreate(result);
+            }
+          }}
+        >
+          <Plus className="mr-2 h-4 w-4" />
+          목사님 추가
+        </Button>
       </div>
 
       <div className="flex items-center gap-2">
@@ -75,7 +123,8 @@ function PastorsPage() {
                 </TableCell>
               </TableRow>
             )}
-            {!isLoading && !error &&
+            {!isLoading &&
+              !error &&
               filteredPastors.map((pastor) => (
                 <TableRow
                   key={pastor.id}
