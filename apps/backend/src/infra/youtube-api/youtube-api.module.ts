@@ -1,7 +1,7 @@
 import { ConfigModule } from "@/common/config/config.module";
 import { Module } from "@nestjs/common";
-import { YoutubeApiService } from "./youtube-api.service";
 import YoutubeApiProvider from "./youtube-api.provider";
+import { YoutubeApiService } from "./youtube-api.service";
 
 const YOUTUBE_API = "YOUTUBE_API";
 
@@ -17,4 +17,3 @@ const YOUTUBE_API = "YOUTUBE_API";
   exports: [YOUTUBE_API, YoutubeApiService],
 })
 export class YoutubeApiModule {}
-
