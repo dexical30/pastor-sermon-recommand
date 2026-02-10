@@ -83,4 +83,13 @@ export class YoutubeApiService {
     });
     return response.data?.items ?? [];
   }
+
+  parseYoutubeUrl(url: string) {
+    const videoId = url.split("v=")[1];
+    const playlistId = url.split("list=")[1];
+    return {
+      videoId,
+      playlistId,
+    };
+  }
 }
