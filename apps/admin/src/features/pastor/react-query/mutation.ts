@@ -1,6 +1,4 @@
-import { client } from "@/api/client";
-import { formDataBodySerializer } from "@packages/api/client";
-import type { PastorResponseDto } from "@packages/api/types.gen";
+import { adminPastorControllerCreate } from "@packages/api/sdk.gen";
 import { mutationOptions } from "@tanstack/react-query";
 
 export type AdminCreatePastorInput = {
@@ -16,11 +14,9 @@ export const createAdminPastorMutationOptions = mutationOptions({
       description: payload.description,
       thumbnail: payload.thumbnail,
     };
-    const { data, error } = await client.post<PastorResponseDto>({
-      url: "/api/v1/admin/pastor",
+
+    const { data, error } = await adminPastorControllerCreate({
       body,
-      bodySerializer: formDataBodySerializer.bodySerializer,
-      security: [{ scheme: "bearer", type: "http" }],
     });
 
     if (error) {

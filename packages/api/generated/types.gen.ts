@@ -159,13 +159,13 @@ export type AdminUpdateUserRequestDto = {
 
 export type SearchQueryDto = {
     /**
-     * Sermon ID to search within
-     */
-    sermonId: number;
-    /**
      * Search query text
      */
     query: string;
+    /**
+     * Sermon ID to search within
+     */
+    sermonId?: number;
     /**
      * Maximum number of results
      */
