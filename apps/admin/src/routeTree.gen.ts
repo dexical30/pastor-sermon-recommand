@@ -15,6 +15,7 @@ import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as UsersIndexRouteImport } from './routes/users/index'
 import { Route as SermonsIndexRouteImport } from './routes/sermons/index'
+import { Route as SermonJobsIndexRouteImport } from './routes/sermon-jobs/index'
 import { Route as SearchIndexRouteImport } from './routes/search/index'
 import { Route as PastorsIndexRouteImport } from './routes/pastors/index'
 import { Route as SermonsIdRouteImport } from './routes/sermons/$id'
@@ -49,6 +50,11 @@ const SermonsIndexRoute = SermonsIndexRouteImport.update({
   path: '/sermons/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SermonJobsIndexRoute = SermonJobsIndexRouteImport.update({
+  id: '/sermon-jobs/',
+  path: '/sermon-jobs/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SearchIndexRoute = SearchIndexRouteImport.update({
   id: '/search/',
   path: '/search/',
@@ -71,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRoute
   '/sign-in': typeof SignInRoute
   '/sermons/$id': typeof SermonsIdRoute
+  '/sermon-jobs/': typeof SermonJobsIndexRoute
   '/pastors/': typeof PastorsIndexRoute
   '/search/': typeof SearchIndexRoute
   '/sermons/': typeof SermonsIndexRoute
@@ -82,6 +89,7 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsRoute
   '/sign-in': typeof SignInRoute
   '/sermons/$id': typeof SermonsIdRoute
+  '/sermon-jobs': typeof SermonJobsIndexRoute
   '/pastors': typeof PastorsIndexRoute
   '/search': typeof SearchIndexRoute
   '/sermons': typeof SermonsIndexRoute
@@ -94,6 +102,7 @@ export interface FileRoutesById {
   '/settings': typeof SettingsRoute
   '/sign-in': typeof SignInRoute
   '/sermons/$id': typeof SermonsIdRoute
+  '/sermon-jobs/': typeof SermonJobsIndexRoute
   '/pastors/': typeof PastorsIndexRoute
   '/search/': typeof SearchIndexRoute
   '/sermons/': typeof SermonsIndexRoute
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/sign-in'
     | '/sermons/$id'
+    | '/sermon-jobs/'
     | '/pastors/'
     | '/search/'
     | '/sermons/'
@@ -118,6 +128,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/sign-in'
     | '/sermons/$id'
+    | '/sermon-jobs'
     | '/pastors'
     | '/search'
     | '/sermons'
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/sign-in'
     | '/sermons/$id'
+    | '/sermon-jobs/'
     | '/pastors/'
     | '/search/'
     | '/sermons/'
@@ -141,6 +153,7 @@ export interface RootRouteChildren {
   SettingsRoute: typeof SettingsRoute
   SignInRoute: typeof SignInRoute
   SermonsIdRoute: typeof SermonsIdRoute
+  SermonJobsIndexRoute: typeof SermonJobsIndexRoute
   PastorsIndexRoute: typeof PastorsIndexRoute
   SearchIndexRoute: typeof SearchIndexRoute
   SermonsIndexRoute: typeof SermonsIndexRoute
@@ -191,6 +204,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SermonsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sermon-jobs/': {
+      id: '/sermon-jobs/'
+      path: '/sermon-jobs'
+      fullPath: '/sermon-jobs/'
+      preLoaderRoute: typeof SermonJobsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/search/': {
       id: '/search/'
       path: '/search'
@@ -221,6 +241,7 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsRoute: SettingsRoute,
   SignInRoute: SignInRoute,
   SermonsIdRoute: SermonsIdRoute,
+  SermonJobsIndexRoute: SermonJobsIndexRoute,
   PastorsIndexRoute: PastorsIndexRoute,
   SearchIndexRoute: SearchIndexRoute,
   SermonsIndexRoute: SermonsIndexRoute,

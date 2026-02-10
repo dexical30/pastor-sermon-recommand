@@ -1,8 +1,13 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import datetime
 import os
 
+from sqlalchemy import update
+
+from .database import create_session_factory, session_scope
+from .models import SermonJob
 from .process_chunk import ProcessChunk, ProcessChunkOptions
 from .process_openai_embedding import ProcessOpenaiEmbedding, ProcessOpenaiEmbeddingOptions
 from .process_openai_whisper import ProcessOpenaiWhisper, ProcessOpenaiWhisperOptions
@@ -18,11 +23,15 @@ class ProcessMainOptions:
     language: str = "ko"
 
 
+_UNSET = object()
+
+
 class ProcessMain:
     def __init__(self, options: ProcessMainOptions):
         self.options = options
         temp_path = os.getenv("TEMP_PATH", "./temp")
         self.audio_path = f"{temp_path}/{options.job_id}.mp3"
+        self.session_factory = create_session_factory()
 
         self.process_download = ProcessYTDLPDownload(
             options=ProcessYTDLPOptions(
@@ -62,17 +71,49 @@ class ProcessMain:
         3) timeline 기반 chunk 생성
         4) chunk 임베딩 저장
         """
-        print("🎬 [1/4] 다운로드 시작")
-        self.process_download.process()
+        try:
+            self._update_job(status="PROCESSING", step="DOWNLOADING", error=None)
+            print("🎬 [1/4] 다운로드 시작")
+            self.process_download.process()
 
-        print("📝 [2/4] Whisper 전사 + timeline 저장")
-        self.process_transcribe.process()
+            self._update_job(status="PROCESSING", step="TRANSCRIBING")
+            print("📝 [2/4] Whisper 전사 + timeline 저장")
+            self.process_transcribe.process()
 
-        print("🧩 [3/4] Chunk 생성")
-        self.process_chunk.process()
+            self._update_job(status="PROCESSING", step="CHUNKING")
+            print("🧩 [3/4] Chunk 생성")
+            self.process_chunk.process()
 
-        if self.process_embedding:
-            print("🔎 [4/4] Embedding 생성")
-            self.process_embedding.process()
-        else:
-            print("⚠️  OPEN_API_KEY가 없어 embedding 단계는 건너뜁니다.")
+            self._update_job(status="PROCESSING", step="EMBEDDING")
+            if self.process_embedding:
+                print("🔎 [4/4] Embedding 생성")
+                self.process_embedding.process()
+            else:
+                print("⚠️  OPEN_API_KEY가 없어 embedding 단계는 건너뜁니다.")
+
+            self._update_job(status="PROCESSING", step="SUMMARY")
+            self._update_job(status="COMPLETED", step="SUMMARY")
+        except Exception as exc:
+            self._update_job(status="FAILED", error=str(exc))
+            raise
+
+    def _update_job(
+        self,
+        *,
+        status: str | None = None,
+        step: str | None = None,
+        error: str | None | object = _UNSET,
+    ) -> None:
+        values: dict[str, object] = {"updatedAt": datetime.datetime.utcnow()}
+        if status is not None:
+            values["status"] = status
+        if step is not None:
+            values["step"] = step
+        if error is not _UNSET:
+            values["error"] = error
+        with session_scope(self.session_factory) as session:
+            session.execute(
+                update(SermonJob)
+                .where(SermonJob.jobId == self.options.job_id)
+                .values(**values)
+            )
