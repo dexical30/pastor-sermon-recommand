@@ -1,5 +1,6 @@
 import { PrismaService } from "@/infra/prisma/prisma.service";
 import { Injectable } from "@nestjs/common";
+import { Prisma } from "@prisma/client";
 
 @Injectable()
 export class PastorRepository {
@@ -26,5 +27,9 @@ export class PastorRepository {
 
   async count() {
     return this.prisma.pastor.count();
+  }
+
+  async create(data: Prisma.PastorCreateInput) {
+    return this.prisma.pastor.create({ data });
   }
 }
