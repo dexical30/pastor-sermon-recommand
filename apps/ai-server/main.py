@@ -5,6 +5,8 @@ import time
 import traceback
 import os
 
+from src.process_main import ProcessMain, ProcessMainOptions
+
 REDIS_HOST = os.getenv("REDIS_HOST", "localhost")
 REDIS_PORT = int(os.getenv("REDIS_PORT", 6379))
 QUEUE_NAME = "rq:queue:sermon-embed"
@@ -20,11 +22,13 @@ def process_job(payload: dict):
     print(f"[START] jobId={job_id}, sermonId={sermon_id}")
 
 
-    process_main = ProcessMain(options=ProcessMainOptions(
-        job_id=job_id,
-        reference_id=sermon_id,
-        youtube_url=youtube_url
-    ))
+    process_main = ProcessMain(
+        options=ProcessMainOptions(
+            job_id=job_id,
+            sermon_id=sermon_id,
+            youtube_url=youtube_url,
+        )
+    )
     process_main.process()
     
     
