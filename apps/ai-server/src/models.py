@@ -1,10 +1,10 @@
-from typing import Any, Optional
+from typing import Optional
 import datetime
 
+from pgvector.sqlalchemy import Vector
 from sqlalchemy import DateTime, Double, Enum, ForeignKeyConstraint, Index, Integer, PrimaryKeyConstraint, String, Text, text
 from sqlalchemy.dialects.postgresql import TIMESTAMP
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
-from sqlalchemy.sql.sqltypes import NullType
 
 class Base(DeclarativeBase):
     pass
@@ -295,7 +295,7 @@ class SermonChunkVector(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     chunkId: Mapped[int] = mapped_column(Integer, nullable=False)
-    embedding: Mapped[Any] = mapped_column(NullType, nullable=False)
+    embedding: Mapped[list[float]] = mapped_column(Vector(1536), nullable=False)
     createdAt: Mapped[datetime.datetime] = mapped_column(TIMESTAMP(precision=3), nullable=False, server_default=text('CURRENT_TIMESTAMP'))
 
     sermon_chunk: Mapped['SermonChunk'] = relationship('SermonChunk', back_populates='sermon_chunk_vector')
