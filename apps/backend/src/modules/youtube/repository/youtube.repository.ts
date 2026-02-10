@@ -57,7 +57,7 @@ export class YoutubeRepository {
           create: videos.map((v) => ({
             youtubeVideoId: v.youtubeVideoId,
             title: v.title,
-            description: v.description ?? null,
+            description: v.description ?? "",
             channelId: v.channelId ?? null,
             channelTitle: v.channelTitle ?? null,
             thumbnailUrl: v.thumbnailUrl ?? null,

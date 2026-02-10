@@ -225,7 +225,6 @@ __metadata:
     "@packages/typescript-config": "workspace:*"
     "@prisma/adapter-better-sqlite3": "npm:^7.0.0"
     "@prisma/adapter-pg": "npm:^7.0.0"
-    "@prisma/client": "npm:^7.3.0"
     "@sentry/nestjs": "npm:^10.38.0"
     "@types/bcrypt": "npm:^6.0.0"
     "@types/better-sqlite3": "npm:^7.6.12"
@@ -249,6 +248,7 @@ __metadata:
     dotenv: "npm:^17.2.3"
     eslint: "npm:9.39.1"
     googleapis: "npm:^171.0.0"
+    image-size: "npm:^1.2.1"
     ioredis: "npm:^5.9.2"
     jest: "npm:^30.0.0"
     langchain: "npm:^1.2.3"
@@ -258,7 +258,6 @@ __metadata:
     passport-jwt: "npm:^4.0.1"
     passport-local: "npm:^1.0.0"
     pg: "npm:^8.16.3"
-    prisma: "npm:^7.3.0"
     reflect-metadata: "npm:^0.2.2"
     rxjs: "npm:^7.8.1"
     source-map-support: "npm:^0.5.21"
@@ -13206,7 +13205,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"image-size@npm:^1.0.2":
+"image-size@npm:^1.0.2, image-size@npm:^1.2.1":
   version: 1.2.1
   resolution: "image-size@npm:1.2.1"
   dependencies:

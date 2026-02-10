@@ -1,5 +1,6 @@
 import { PrismaService } from "@/infra/prisma/prisma.service";
 import { Injectable } from "@nestjs/common";
+import { SearchSermon } from "@prisma/client/sql";
 
 interface VectorSearchResult {
   id: number;
@@ -12,21 +13,15 @@ export class ChatRepository {
   constructor(private readonly prisma: PrismaService) {}
 
   async searchBySermon(
-    sermonId: number,
     embeddingStr: string,
-    limit: number
+    options: {
+      sermonId?: number;
+      limit?: number;
+    }
   ): Promise<VectorSearchResult[]> {
-    return this.prisma.$queryRaw<VectorSearchResult[]>`
-      SELECT
-        scv.id,
-        scv."chunkId",
-        scv.embedding <=> ${embeddingStr}::vector AS distance
-      FROM sermon_chunk_vector scv
-      INNER JOIN sermon_chunk sc ON sc.id = scv."chunkId"
-      WHERE sc."sermonId" = ${sermonId}
-      ORDER BY distance
-      LIMIT ${limit}
-    `;
+    return this.prisma.$queryRawTyped(
+      SearchSermon(embeddingStr, options.sermonId ?? null, options.limit ?? 5)
+    ) as Promise<VectorSearchResult[]>;
   }
 
   async searchByPastor(

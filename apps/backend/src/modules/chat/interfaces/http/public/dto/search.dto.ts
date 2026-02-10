@@ -1,12 +1,13 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
-import { IsNumber, IsOptional, IsString, Min } from "class-validator";
 import { Type } from "class-transformer";
+import { IsNumber, IsOptional, IsString, Min } from "class-validator";
 
 export class SearchQueryDto {
   @ApiProperty({ description: "Sermon ID to search within" })
   @IsNumber()
   @Type(() => Number)
-  sermonId: number;
+  @IsOptional()
+  sermonId?: number;
 
   @ApiProperty({ description: "Search query text" })
   @IsString()

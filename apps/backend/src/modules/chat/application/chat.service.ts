@@ -1,14 +1,14 @@
 import { Injectable } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import OpenAI from "openai";
-import { ChatRepository } from "../repository/chat.repository";
 import {
   ChunkNotFoundException,
   EmbeddingGenerationException,
 } from "../domain/chat.exception";
+import { ChatRepository } from "../repository/chat.repository";
 
 export interface SearchParams {
-  sermonId: number;
+  sermonId?: number;
   query: string;
   limit?: number;
 }
@@ -98,9 +98,11 @@ export class ChatService {
     const embeddingStr = `[${embedding.join(",")}]`;
 
     const vectorResults = await this.chatRepository.searchBySermon(
-      sermonId,
       embeddingStr,
-      limit
+      {
+        sermonId,
+        limit: limit ?? 5,
+      }
     );
 
     const chunkIds = vectorResults.map((r) => r.chunkId);

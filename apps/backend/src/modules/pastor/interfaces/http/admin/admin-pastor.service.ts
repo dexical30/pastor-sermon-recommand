@@ -3,7 +3,7 @@ import { plainToInstance } from "class-transformer";
 import { imageSize } from "image-size";
 import { randomUUID } from "crypto";
 import { PastorRepository } from "../../../repository/pastor.repository";
-import { StorageService } from "@/infra/storage/storage.interface";
+import type { StorageService } from "@/infra/storage/storage.interface";
 import { AdminCreatePastorRequestDto, AdminPastorResponseDto } from "./dto";
 
 const THUMBNAIL_SIZE = 300;
