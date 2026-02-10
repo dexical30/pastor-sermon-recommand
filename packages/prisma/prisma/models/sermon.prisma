@@ -44,7 +44,7 @@ model SermonJob {
 
   jobId String @unique
 
-  status SermonJobStatus
+  status SermonJobStatus @default(WAITING)
   error String?
 
   createdAt DateTime @default(now())
