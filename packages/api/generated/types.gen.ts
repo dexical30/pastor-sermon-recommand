@@ -426,6 +426,48 @@ export type PastorListResponseDto = {
     meta: OffsetPaginationMeta;
 };
 
+export type AdminCreatePastorRequestDto = {
+    /**
+     * Pastor name
+     */
+    name: string;
+    /**
+     * Pastor thumbnail URL
+     */
+    thumbnail: string;
+    /**
+     * Pastor description
+     */
+    description: string;
+};
+
+export type AdminPastorResponseDto = {
+    /**
+     * Pastor ID
+     */
+    id: number;
+    /**
+     * Pastor name
+     */
+    name: string;
+    /**
+     * Pastor thumbnail URL
+     */
+    thumbnail: string;
+    /**
+     * Pastor description
+     */
+    description: string;
+    /**
+     * Created timestamp
+     */
+    createdAt: string;
+    /**
+     * Updated timestamp
+     */
+    updatedAt: string;
+};
+
 export type PlaylistVideoItemDto = {
     /**
      * YouTube video ID
@@ -897,6 +939,19 @@ export type PastorControllerFindOneResponses = {
 };
 
 export type PastorControllerFindOneResponse = PastorControllerFindOneResponses[keyof PastorControllerFindOneResponses];
+
+export type AdminPastorControllerCreateData = {
+    body: AdminCreatePastorRequestDto;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/pastor';
+};
+
+export type AdminPastorControllerCreateResponses = {
+    201: AdminPastorResponseDto;
+};
+
+export type AdminPastorControllerCreateResponse = AdminPastorControllerCreateResponses[keyof AdminPastorControllerCreateResponses];
 
 export type AdminYoutubeControllerGetPlaylistVideosData = {
     body?: never;
