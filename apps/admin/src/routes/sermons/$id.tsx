@@ -1,9 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Check, Pencil, Send, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -11,7 +7,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Separator } from "@/components/ui/separator";
 import {
   Table,
   TableBody,
@@ -20,10 +18,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Separator } from "@/components/ui/separator";
-import { toast } from "sonner";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { sermonAskMutationOptions } from "@/features/sermon/react-query/mutation";
 import {
   sermonChunksQueryOptions,
   sermonDetailQueryOptions,
@@ -31,7 +27,11 @@ import {
   sermonTimelineQueryOptions,
   type ChunkListItem,
 } from "@/features/sermon/react-query/query";
-import { sermonAskMutationOptions } from "@/features/sermon/react-query/mutation";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowLeft, Check, Pencil, Send, X } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { toast } from "sonner";
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -60,9 +60,11 @@ const formatKeywords = (value: unknown): string[] => {
 
 function SermonDetailPage() {
   const { id } = Route.useParams();
-  const { data: sermon, isLoading, error } = useQuery(
-    sermonDetailQueryOptions(id)
-  );
+  const {
+    data: sermon,
+    isLoading,
+    error,
+  } = useQuery(sermonDetailQueryOptions(id));
   const { data: timelineData } = useQuery(sermonTimelineQueryOptions(id));
   const { data: summaryData } = useQuery(sermonSummaryQueryOptions(id));
   const { data: chunkData } = useQuery(sermonChunksQueryOptions(id));
@@ -118,10 +120,11 @@ function SermonDetailPage() {
       const result = await askSermon({ id, question });
       const sourcesText = result?.sources?.length
         ? `\n\n출처:\n${result.sources
-            .map((source) =>
-              `- ${source.sermonTitle ?? "설교"} (${formatMs(source.start)}~${formatMs(
-                source.end
-              )})`
+            .map(
+              (source) =>
+                `- ${source.sermonTitle ?? "설교"} (${formatMs(source.start)}~${formatMs(
+                  source.end
+                )})`
             )
             .join("\n")}`
         : "";
@@ -178,7 +181,7 @@ function SermonDetailPage() {
               <CardTitle>설교 정보</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="flex flex-col gap-4">
                 <div>
                   <p className="text-sm text-muted-foreground">목사님</p>
                   <p className="font-medium">{sermon.pastor?.name ?? "-"}</p>
@@ -186,7 +189,9 @@ function SermonDetailPage() {
                 <div>
                   <p className="text-sm text-muted-foreground">YouTube</p>
                   <p className="truncate text-sm text-primary">
-                    {sermon.youtubeUrl ?? "-"}
+                    <Link to={sermon.youtubeUrl ?? ""} target="_blank">
+                      {sermon.youtubeUrl ?? "-"}
+                    </Link>
                   </p>
                 </div>
                 <div>
@@ -243,7 +248,9 @@ function SermonDetailPage() {
                                     )
                                   );
                                   setEditingId(null);
-                                  toast.success("타임라인 텍스트가 수정되었습니다.");
+                                  toast.success(
+                                    "타임라인 텍스트가 수정되었습니다."
+                                  );
                                 }
                                 if (e.key === "Escape") {
                                   setEditingId(null);
@@ -270,7 +277,9 @@ function SermonDetailPage() {
                                     )
                                   );
                                   setEditingId(null);
-                                  toast.success("타임라인 텍스트가 수정되었습니다.");
+                                  toast.success(
+                                    "타임라인 텍스트가 수정되었습니다."
+                                  );
                                 }}
                               >
                                 <Check className="h-4 w-4 text-green-600" />
@@ -403,14 +412,19 @@ function SermonDetailPage() {
                             : "bg-muted"
                         }`}
                       >
-                        <p className="whitespace-pre-wrap text-sm">{msg.content}</p>
+                        <p className="whitespace-pre-wrap text-sm">
+                          {msg.content}
+                        </p>
                       </div>
                     </div>
                   ))}
                 </div>
               </ScrollArea>
               <Separator />
-              <form onSubmit={handleChat} className="flex items-center gap-2 p-4">
+              <form
+                onSubmit={handleChat}
+                className="flex items-center gap-2 p-4"
+              >
                 <Input
                   placeholder="질문을 입력하세요..."
                   value={chatInput}
