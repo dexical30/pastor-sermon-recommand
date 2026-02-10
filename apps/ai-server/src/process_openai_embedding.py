@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from typing import List
 
 from openai import OpenAI
-from sqlalchemy import select, text
+from sqlalchemy import select
 
 from .database import create_session_factory, session_scope
 from .models import SermonChunk, SermonChunkVector
@@ -26,9 +26,6 @@ class ProcessOpenaiEmbedding:
         self.client = OpenAI(api_key=self.options.openai_api_key)
 
     def process(self) -> int:
-        with session_scope(self.session_factory) as session:
-            session.execute(text("CREATE EXTENSION IF NOT EXISTS vector;"))
-
         chunks = self._get_chunks_without_embedding()
         if not chunks:
             return 0
@@ -37,16 +34,13 @@ class ProcessOpenaiEmbedding:
         created = 0
         with session_scope(self.session_factory) as session:
             for chunk, embedding in zip(chunks, embeddings):
-                embedding_str = f"[{','.join(map(str, embedding))}]"
-                session.execute(
-                    text(
-                        """
-                        INSERT INTO sermon_chunk_vector ("chunkId", embedding, "createdAt")
-                        VALUES (:chunk_id, :embedding::vector, NOW())
-                        """
-                    ),
-                    {"chunk_id": chunk.id, "embedding": embedding_str},
+                # pgvector + SQLAlchemy 매핑을 그대로 활용하여,
+                # Python 리스트를 바로 Vector 컬럼에 저장한다.
+                vector = SermonChunkVector(
+                    chunkId=chunk.id,
+                    embedding=embedding,
                 )
+                session.add(vector)
                 created += 1
         return created
 

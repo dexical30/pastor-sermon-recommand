@@ -4,10 +4,16 @@ from dataclasses import dataclass
 import datetime
 import os
 
-from sqlalchemy import update
+from sqlalchemy import delete, update
 
 from .database import create_session_factory, session_scope
-from .models import SermonJob
+from .models import (
+    Sermon,
+    SermonChunk,
+    SermonJob,
+    SermonSummary,
+    SermonTimeline,
+)
 from .process_chunk import ProcessChunk, ProcessChunkOptions
 from .process_openai_embedding import ProcessOpenaiEmbedding, ProcessOpenaiEmbeddingOptions
 from .process_openai_whisper import ProcessOpenaiWhisper, ProcessOpenaiWhisperOptions
@@ -30,7 +36,7 @@ class ProcessMain:
     def __init__(self, options: ProcessMainOptions):
         self.options = options
         temp_path = os.getenv("TEMP_PATH", "./temp")
-        self.audio_path = f"{temp_path}/{options.job_id}.mp3"
+        self.audio_path = f"{temp_path}/{options.job_id}"
         self.session_factory = create_session_factory()
 
         self.process_download = ProcessYTDLPDownload(
@@ -41,7 +47,7 @@ class ProcessMain:
         )
         self.process_transcribe = ProcessOpenaiWhisper(
             options=ProcessOpenaiWhisperOptions(
-                audio_path=self.audio_path,
+                audio_path=f"{self.audio_path}.mp3",
                 sermon_id=options.sermon_id,
                 whisper_model=options.whisper_model,
                 language=options.language,
@@ -72,6 +78,13 @@ class ProcessMain:
         4) chunk 임베딩 저장
         """
         try:
+            # 기존 동일 sermonId 데이터가 있는 경우 모두 정리
+            # - sermon_chunk (→ sermon_chunk_vector 는 FK on delete CASCADE)
+            # - sermon_summary
+            # - sermon_timeline
+            # - sermon.summary 컬럼
+            self._reset_sermon_data()
+
             self._update_job(status="PROCESSING", step="DOWNLOADING", error=None)
             print("🎬 [1/4] 다운로드 시작")
             self.process_download.process()
@@ -89,13 +102,49 @@ class ProcessMain:
                 print("🔎 [4/4] Embedding 생성")
                 self.process_embedding.process()
             else:
-                print("⚠️  OPEN_API_KEY가 없어 embedding 단계는 건너뜁니다.")
+                raise Exception("OPEN_API_KEY가 없습니다.")
 
             self._update_job(status="PROCESSING", step="SUMMARY")
             self._update_job(status="COMPLETED", step="SUMMARY")
         except Exception as exc:
             self._update_job(status="FAILED", error=str(exc))
             raise
+
+    def _reset_sermon_data(self) -> None:
+        """
+        동일 sermonId 에 대해 job 을 다시 실행할 때,
+        기존에 생성되어 있던 데이터들을 정리한다.
+
+        - sermon_chunk (및 FK 로 연결된 sermon_chunk_vector)
+        - sermon_summary
+        - sermon_timeline
+        - sermon.summary 컬럼
+        """
+        now = datetime.datetime.utcnow()
+        sermon_id = self.options.sermon_id
+
+        with session_scope(self.session_factory) as session:
+            # sermon_chunk 삭제 (FK on delete CASCADE 로 sermon_chunk_vector 도 함께 삭제)
+            session.execute(
+                delete(SermonChunk).where(SermonChunk.sermonId == sermon_id)
+            )
+
+            # sermon_summary 삭제
+            session.execute(
+                delete(SermonSummary).where(SermonSummary.sermonId == sermon_id)
+            )
+
+            # sermon_timeline 삭제
+            session.execute(
+                delete(SermonTimeline).where(SermonTimeline.sermonId == sermon_id)
+            )
+
+            # Sermon.summary 초기화
+            session.execute(
+                update(Sermon)
+                .where(Sermon.id == sermon_id)
+                .values(summary=None, updatedAt=now)
+            )
 
     def _update_job(
         self,

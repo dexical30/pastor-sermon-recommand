@@ -26,7 +26,7 @@ class ProcessYTDLPDownload:
 
         ydl_opts = {
             "format": "bestaudio/best",
-            "outtmpl": str(destination),
+            "outtmpl": f"{str(destination)}.%(ext)s",
             "postprocessors": [
                 {
                     "key": "FFmpegExtractAudio",

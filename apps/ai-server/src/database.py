@@ -34,7 +34,15 @@ def build_database_url(options: DatabaseOptions | None = None) -> str:
 
 def create_session_factory(options: DatabaseOptions | None = None) -> sessionmaker[Session]:
     engine = create_engine(build_database_url(options))
-    return sessionmaker(bind=engine, autoflush=False, autocommit=False, future=True)
+    # expire_on_commit=False 로 설정하여, commit 이후에도 로드된 ORM 인스턴스의 속성에
+    # 접근할 때 세션이 필요하지 않도록 한다. (DetachedInstanceError 방지)
+    return sessionmaker(
+        bind=engine,
+        autoflush=False,
+        autocommit=False,
+        expire_on_commit=False,
+        future=True,
+    )
 
 
 @contextmanager

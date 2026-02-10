@@ -5,7 +5,11 @@ import time
 import traceback
 import os
 
+from dotenv import load_dotenv
 from src.process_main import ProcessMain, ProcessMainOptions
+
+# .env 파일 로드 (현재 디렉터리 기준)
+load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), ".env"))
 
 REDIS_HOST = os.getenv("REDIS_HOST", "localhost")
 REDIS_PORT = int(os.getenv("REDIS_PORT", 6379))
