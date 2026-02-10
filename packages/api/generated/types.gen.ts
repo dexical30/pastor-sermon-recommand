@@ -389,6 +389,14 @@ export type SermonSummaryResponseDto = {
 
 export type SermonCreateRequestDto = {
     /**
+     * Sermon title
+     */
+    title: string;
+    /**
+     * Sermon description
+     */
+    description: string;
+    /**
      * Youtube URL
      */
     youtubeUrl: string;

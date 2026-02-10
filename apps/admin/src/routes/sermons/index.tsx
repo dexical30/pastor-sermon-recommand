@@ -1,7 +1,8 @@
 import { createFileRoute, Link, useSearch } from "@tanstack/react-router";
 import { useCallback, useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { Plus, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
@@ -17,12 +18,23 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { pastorListQueryOptions } from "@/features/pastor/react-query/query";
 import {
   sermonsListQueryOptions,
   type SermonWithPastor,
 } from "@/features/sermon/react-query/query";
+import {
+  createAdminSermonMutationOptions,
+  type AdminCreateSermonInput,
+} from "@/features/sermon/react-query/mutation";
+import { overlay } from "overlay-kit";
+import { toast } from "sonner";
+import {
+  CreateSermonModalContent,
+  type CreateSermonFormValues,
+} from "./-components/create-sermon-modal";
+import { sermonsListKey } from "@/features/sermon/react-query/keys";
 
 function SermonsPage() {
   const searchParams = useSearch({ from: "/sermons/" });
@@ -33,6 +45,10 @@ function SermonsPage() {
   );
 
   const pastorId = pastorFilter === "all" ? undefined : Number(pastorFilter);
+  const queryClient = useQueryClient();
+  const { mutateAsync: createSermon } = useMutation(
+    createAdminSermonMutationOptions
+  );
   const { data: pastors } = useQuery(pastorListQueryOptions);
   const {
     data: sermonsList,
@@ -72,11 +88,51 @@ function SermonsPage() {
     });
   }, [resolvePastorName, sermonsList?.items, search]);
 
+  const handleCreate = async (values: CreateSermonFormValues) => {
+    const payload: AdminCreateSermonInput = {
+      title: values.title,
+      description: values.description,
+      youtubeUrl: values.youtubeUrl,
+      pastorId: Number(values.pastorId),
+    };
+
+    try {
+      await createSermon(payload);
+      queryClient.invalidateQueries({ queryKey: sermonsListKey });
+      toast.success("설교가 추가되었습니다.");
+    } catch {
+      toast.error("설교 추가에 실패했습니다.");
+    }
+  };
+
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">설교 관리</h1>
-        <p className="text-muted-foreground">전체 설교 목록</p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">설교 관리</h1>
+          <p className="text-muted-foreground">전체 설교 목록</p>
+        </div>
+        <Button
+          onClick={async () => {
+            const result = await overlay.openAsync<
+              CreateSermonFormValues | undefined
+            >(({ isOpen, close, unmount }) => (
+              <CreateSermonModalContent
+                isOpen={isOpen}
+                close={close}
+                unmount={unmount}
+                pastors={pastors?.items ?? []}
+              />
+            ));
+
+            if (result) {
+              await handleCreate(result);
+            }
+          }}
+        >
+          <Plus className="mr-2 h-4 w-4" />
+          설교 추가
+        </Button>
       </div>
 
       <div className="flex items-center gap-4">
