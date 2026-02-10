@@ -17,7 +17,6 @@ class ProcessOpenaiWhisperOptions:
     whisper_model: str = "base"
     language: str = "ko"
 
-
 class ProcessOpenaiWhisper:
     def __init__(self, options: ProcessOpenaiWhisperOptions):
         self.options = options
@@ -27,12 +26,16 @@ class ProcessOpenaiWhisper:
         segments = self.transcribe()
         return self.store_timelines(segments)
 
+    def _generate_initial_prompt(self) -> str:
+        return f"이 음성은 교회 설교이며 시편, 창세기, 마태복음 같은 성경단어나 구절이 자주 등장합니다."
+
     def transcribe(self) -> List[dict]:
         model = whisper.load_model(self.options.whisper_model)
         result = model.transcribe(
             self.options.audio_path,
             language=self.options.language,
-            verbose=False,
+            verbose=False,  
+            initial_prompt=self._generate_initial_prompt(),
         )
         return result.get("segments", [])
 
