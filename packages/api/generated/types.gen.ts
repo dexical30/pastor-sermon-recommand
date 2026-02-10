@@ -432,9 +432,9 @@ export type AdminCreatePastorRequestDto = {
      */
     name: string;
     /**
-     * Pastor thumbnail URL
+     * Pastor thumbnail image (300x300)
      */
-    thumbnail: string;
+    thumbnail?: Blob | File;
     /**
      * Pastor description
      */
