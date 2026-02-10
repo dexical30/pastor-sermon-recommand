@@ -1,7 +1,16 @@
 import { AdminGuard } from "@/common/auth/guard";
 import { ApiAuth } from "@/infra/swagger/auth-api";
-import { Body, Controller, Post, UseGuards } from "@nestjs/common";
-import { ApiCreatedResponse, ApiTags } from "@nestjs/swagger";
+import {
+  Body,
+  Controller,
+  Post,
+  UploadedFile,
+  UseGuards,
+  UseInterceptors,
+} from "@nestjs/common";
+import { FileInterceptor } from "@nestjs/platform-express";
+import { ApiConsumes, ApiCreatedResponse, ApiTags } from "@nestjs/swagger";
+import { memoryStorage } from "multer";
 import { AdminPastorService } from "./admin-pastor.service";
 import { AdminCreatePastorRequestDto, AdminPastorResponseDto } from "./dto";
 
@@ -14,9 +23,16 @@ export class AdminPastorController {
 
   @Post()
   @ApiCreatedResponse({ type: AdminPastorResponseDto })
+  @ApiConsumes("multipart/form-data")
+  @UseInterceptors(
+    FileInterceptor("thumbnail", {
+      storage: memoryStorage(),
+    })
+  )
   create(
-    @Body() dto: AdminCreatePastorRequestDto
+    @Body() dto: AdminCreatePastorRequestDto,
+    @UploadedFile() thumbnail?: Express.Multer.File
   ): Promise<AdminPastorResponseDto> {
-    return this.adminPastorService.create(dto);
+    return this.adminPastorService.create(dto, thumbnail);
   }
 }

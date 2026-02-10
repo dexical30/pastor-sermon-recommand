@@ -13,15 +13,59 @@ import {
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
+  FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 
+const THUMBNAIL_SIZE = 300;
+
+const getImageDimensions = (file: File) =>
+  new Promise<{ width: number; height: number }>((resolve, reject) => {
+    const image = new Image();
+    const url = URL.createObjectURL(file);
+
+    image.onload = () => {
+      resolve({ width: image.width, height: image.height });
+      URL.revokeObjectURL(url);
+    };
+
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("Invalid image"));
+    };
+
+    image.src = url;
+  });
+
 const createPastorSchema = z.object({
   name: z.string().min(1, "이름을 입력하세요"),
-  thumbnail: z.string().min(1, "썸네일 URL을 입력하세요"),
+  thumbnail: z
+    .instanceof(File)
+    .optional()
+    .refine((file) => !file || file.type.startsWith("image/"), {
+      message: "이미지 파일만 업로드 가능합니다.",
+    })
+    .refine(
+      async (file) => {
+        if (!file) {
+          return true;
+        }
+
+        const { width, height } = await getImageDimensions(file).catch(() => ({
+          width: 0,
+          height: 0,
+        }));
+
+        return width === THUMBNAIL_SIZE && height === THUMBNAIL_SIZE;
+      },
+      {
+        message: `썸네일 이미지는 ${THUMBNAIL_SIZE} x ${THUMBNAIL_SIZE} 사이즈여야 합니다.`,
+      }
+    ),
   description: z.string().min(1, "설명을 입력하세요"),
 });
 
@@ -42,7 +86,7 @@ export function CreatePastorModalContent({
     resolver: zodResolver(createPastorSchema),
     defaultValues: {
       name: "",
-      thumbnail: "",
+      thumbnail: undefined,
       description: "",
     },
   });
@@ -77,6 +121,7 @@ export function CreatePastorModalContent({
                   <FormControl>
                     <Input placeholder="목사님 이름 입력" {...field} />
                   </FormControl>
+                  <FormMessage />
                 </FormItem>
               )}
             />
@@ -85,10 +130,23 @@ export function CreatePastorModalContent({
               name="thumbnail"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>썸네일 URL</FormLabel>
+                  <FormLabel>썸네일 (선택)</FormLabel>
                   <FormControl>
-                    <Input placeholder="https://..." {...field} />
+                    <Input
+                      type="file"
+                      accept="image/*"
+                      name={field.name}
+                      onBlur={field.onBlur}
+                      onChange={(event) =>
+                        field.onChange(event.target.files?.[0])
+                      }
+                      ref={field.ref}
+                    />
                   </FormControl>
+                  <FormDescription>
+                    300 x 300 이미지 파일만 업로드할 수 있습니다.
+                  </FormDescription>
+                  <FormMessage />
                 </FormItem>
               )}
             />
@@ -101,6 +159,7 @@ export function CreatePastorModalContent({
                   <FormControl>
                     <Input placeholder="설명 입력" {...field} />
                   </FormControl>
+                  <FormMessage />
                 </FormItem>
               )}
             />

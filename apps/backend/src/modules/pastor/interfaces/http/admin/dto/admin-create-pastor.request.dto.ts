@@ -1,4 +1,4 @@
-import { ApiProperty } from "@nestjs/swagger";
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 import { IsNotEmpty, IsString } from "class-validator";
 
 export class AdminCreatePastorRequestDto {
@@ -7,10 +7,12 @@ export class AdminCreatePastorRequestDto {
   @IsNotEmpty()
   name: string;
 
-  @ApiProperty({ description: "Pastor thumbnail URL", example: "https://example.com/thumbnail.jpg" })
-  @IsString()
-  @IsNotEmpty()
-  thumbnail: string;
+  @ApiPropertyOptional({
+    description: "Pastor thumbnail image (300x300)",
+    type: "string",
+    format: "binary",
+  })
+  thumbnail?: unknown;
 
   @ApiProperty({ description: "Pastor description", example: "담임목사" })
   @IsString()
