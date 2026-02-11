@@ -4,11 +4,13 @@ import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
 const DOCKERFILES = [
-  { file: "docker/Dockerfile.backend", tag: "churchpastor/backend:prod" },
-  { file: "docker/Dockerfile.admin", tag: "churchpastor/admin:prod" },
-  { file: "docker/Dockerfile.web", tag: "churchpastor/web:prod" },
-  { file: "docker/Dockerfile.ai-server", tag: "churchpastor/ai-server:prod" },
+  { file: "docker/Dockerfile.backend", tag: "churchpastor/backend:prod", name: "backend" },
+  { file: "docker/Dockerfile.admin", tag: "churchpastor/admin:prod", name: "admin" },
+  { file: "docker/Dockerfile.web", tag: "churchpastor/web:prod", name: "web" },
+  { file: "docker/Dockerfile.ai-server", tag: "churchpastor/ai-server:prod", name: "ai-server" },
 ];
+
+const VALID_TARGETS = DOCKERFILES.map((d) => d.name);
 
 async function build(dockerfile, tag) {
   console.log(chalk.blue(`Building ${tag}...`));
@@ -23,16 +25,37 @@ const argv = await yargs(hideBin(process.argv))
     default: false,
     description: "Rebuild node-base image before building apps",
   })
+  .option("target", {
+    alias: "t",
+    type: "array",
+    string: true,
+    description: "Build specific targets only (can be specified multiple times)",
+    choices: VALID_TARGETS,
+  })
   .option("help", {
     alias: "h",
     type: "boolean",
     description: "Show help message",
   })
   .usage("Usage: $0 [OPTIONS]")
-  .example("$0", "Build apps only (use existing node-base)")
-  .example("$0 --update-base", "Rebuild node-base, then build apps")
+  .example("$0", "Build all apps (use existing node-base)")
+  .example("$0 --update-base", "Rebuild node-base, then build all apps")
+  .example("$0 --target admin", "Build admin app only")
+  .example("$0 --target admin --target backend", "Build admin and backend apps only")
+  .example("$0 -t admin -t backend -u", "Rebuild node-base, then build admin and backend")
   .help()
   .parse();
+
+// Validate targets if specified
+const targets = argv.target || [];
+if (targets.length > 0) {
+  const invalidTargets = targets.filter((t) => !VALID_TARGETS.includes(t));
+  if (invalidTargets.length > 0) {
+    console.error(chalk.red(`Invalid targets: ${invalidTargets.join(", ")}`));
+    console.error(chalk.yellow(`Valid targets: ${VALID_TARGETS.join(", ")}`));
+    process.exit(1);
+  }
+}
 
 // Step 1: Build node-base if requested
 if (argv.updateBase) {
@@ -42,8 +65,21 @@ if (argv.updateBase) {
   console.log(chalk.yellow("Skipping node-base build (use --update-base to rebuild)"));
 }
 
-// Step 2: Build all app images
-for (const { file, tag } of DOCKERFILES) {
+// Step 2: Build selected app images
+const filesToBuild = targets.length > 0
+  ? DOCKERFILES.filter((d) => targets.includes(d.name))
+  : DOCKERFILES;
+
+if (filesToBuild.length === 0) {
+  console.log(chalk.yellow("No targets to build."));
+  process.exit(0);
+}
+
+if (targets.length > 0) {
+  console.log(chalk.cyan(`Building selected targets: ${targets.join(", ")}`));
+}
+
+for (const { file, tag } of filesToBuild) {
   await build(file, tag);
 }
 
