@@ -147,3 +147,129 @@ WHISPER_MODEL=base  # base, small, medium, large
 
 Backend API 접두사: `/api/v1`
 Swagger 문서: `/api/v1/docs` (실행 중일 때)
+
+## 빌드 및 배포
+
+### Docker 이미지 빌드
+
+프로젝트는 멀티 스테이지 빌드를 사용하여 최적화된 Docker 이미지를 생성합니다.
+
+#### 빌드 스크립트 사용 (권장)
+
+```bash
+# 모든 앱 빌드 (기존 node-base 사용)
+yarn build:images
+
+# node-base 재빌드 후 모든 앱 빌드
+yarn build:images --update-base
+yarn build:images -u
+
+# 특정 타겟만 빌드
+yarn build:images --target admin
+yarn build:images -t admin
+
+# 여러 타겟 빌드
+yarn build:images --target admin --target backend
+yarn build:images -t admin -t backend
+
+# node-base 재빌드 + 특정 타겟 빌드
+yarn build:images -u -t admin -t backend
+```
+
+**사용 가능한 타겟:**
+- `backend` - NestJS API 서버
+- `admin` - Admin 대시보드 (Vite SPA)
+- `web` - Web 앱 (Expo web)
+- `ai-server` - Python ML 서비스
+
+#### 수동 빌드
+
+```bash
+# 1. node-base 이미지 먼저 빌드 (필수)
+docker build -f docker/Dockerfile.node-base -t churchpastor/node-base:latest .
+
+# 2. 각 앱 이미지 빌드
+docker build -f docker/Dockerfile.backend -t churchpastor/backend:prod .
+docker build -f docker/Dockerfile.admin -t churchpastor/admin:prod .
+docker build -f docker/Dockerfile.web -t churchpastor/web:prod .
+docker build -f docker/Dockerfile.ai-server -t churchpastor/ai-server:prod .
+```
+
+### 프로덕션 배포
+
+#### 전체 스택 배포
+
+```bash
+# 1. 이미지 빌드
+yarn build:images
+
+# 2. Docker Compose로 전체 스택 시작
+docker compose -f docker-compose.prod.yml up -d
+```
+
+#### 특정 서비스만 재배포
+
+```bash
+# 특정 서비스만 재빌드 및 재시작
+docker compose -f docker-compose.prod.yml up -d --build <서비스명>
+
+# 예시
+docker compose -f docker-compose.prod.yml up -d --build admin
+docker compose -f docker-compose.prod.yml up -d --build backend
+docker compose -f docker-compose.prod.yml up -d --build app
+docker compose -f docker-compose.prod.yml up -d --build ai-server
+
+# 여러 서비스 동시 재배포
+docker compose -f docker-compose.prod.yml up -d --build admin backend
+```
+
+#### 컨테이너 관리
+
+```bash
+# 컨테이너 상태 확인
+docker compose -f docker-compose.prod.yml ps
+
+# 특정 서비스 로그 확인
+docker compose -f docker-compose.prod.yml logs -f <서비스명>
+
+# 특정 서비스 재시작 (이미지 재빌드 없이)
+docker compose -f docker-compose.prod.yml restart <서비스명>
+
+# 전체 스택 중지
+docker compose -f docker-compose.prod.yml down
+
+# 전체 스택 중지 및 볼륨 제거
+docker compose -f docker-compose.prod.yml down -v
+```
+
+### 빌드 최적화
+
+프로젝트는 멀티 스테이지 빌드를 사용하여 빌드 시간을 최적화합니다:
+
+1. **node-base 이미지**: 모든 Node.js 앱의 공통 의존성(`yarn install`)을 포함
+2. **앱별 이미지**: node-base를 베이스로 사용하여 소스 코드만 복사하고 빌드
+
+이 구조의 장점:
+- 의존성이 변경되지 않으면 node-base 레이어 재사용
+- 빌드 시간 단축
+- 일관된 의존성 버전 보장
+
+### 환경 변수 설정
+
+프로덕션 배포 전 각 앱의 `.env.production` 파일을 설정해야 합니다:
+
+```bash
+# Backend 환경 변수
+apps/backend/.env.production
+
+# Admin 환경 변수
+apps/admin/.env.production
+
+# App 환경 변수
+apps/app/.env.production
+
+# AI Server 환경 변수
+apps/ai-server/.env.production
+```
+
+각 앱의 환경 변수 요구사항은 해당 앱의 문서를 참조하세요.
