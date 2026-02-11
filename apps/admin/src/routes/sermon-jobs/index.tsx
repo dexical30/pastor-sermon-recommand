@@ -1,8 +1,5 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -11,14 +8,17 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { sermonJobsListKey } from "@/features/sermon-job/react-query/keys";
+import { retrySermonJobMutationOptions } from "@/features/sermon-job/react-query/mutation";
 import {
   sermonJobsListQueryOptions,
   type SermonJobResponseDto,
   type SermonJobStatus,
   type SermonJobStep,
 } from "@/features/sermon-job/react-query/query";
-import { retrySermonJobMutationOptions } from "@/features/sermon-job/react-query/mutation";
-import { sermonJobsListKey } from "@/features/sermon-job/react-query/keys";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { toast } from "sonner";
 
 const statusLabel: Record<SermonJobStatus, string> = {
   WAITING: "대기",
@@ -36,7 +36,10 @@ const stepLabel: Record<SermonJobStep, string> = {
   SUMMARY: "요약",
 };
 
-const statusVariant: Record<SermonJobStatus, "default" | "secondary" | "destructive" | "outline"> = {
+const statusVariant: Record<
+  SermonJobStatus,
+  "default" | "secondary" | "destructive" | "outline"
+> = {
   WAITING: "outline",
   PROCESSING: "secondary",
   COMPLETED: "default",
@@ -91,7 +94,10 @@ function SermonJobsPage() {
           <TableBody>
             {isLoading && (
               <TableRow>
-                <TableCell colSpan={8} className="text-center text-muted-foreground">
+                <TableCell
+                  colSpan={8}
+                  className="text-center text-muted-foreground"
+                >
                   작업을 불러오는 중...
                 </TableCell>
               </TableRow>
@@ -105,12 +111,16 @@ function SermonJobsPage() {
             )}
             {!isLoading && !error && (data?.items ?? []).length === 0 && (
               <TableRow>
-                <TableCell colSpan={8} className="text-center text-muted-foreground">
+                <TableCell
+                  colSpan={8}
+                  className="text-center text-muted-foreground"
+                >
                   작업이 없습니다.
                 </TableCell>
               </TableRow>
             )}
-            {!isLoading && !error &&
+            {!isLoading &&
+              !error &&
               (data?.items ?? []).map((job) => (
                 <TableRow key={job.id}>
                   <TableCell>{job.id}</TableCell>
@@ -124,17 +134,21 @@ function SermonJobsPage() {
                         {job.sermonTitle ?? `설교 ${job.sermonId}`}
                       </Link>
                     ) : (
-                      job.sermonTitle ?? "-"
+                      (job.sermonTitle ?? "-")
                     )}
                   </TableCell>
                   <TableCell>{job.pastorName ?? "-"}</TableCell>
                   <TableCell>
-                    <Badge variant={statusVariant[job.status]}>
-                      {statusLabel[job.status]}
+                    <Badge
+                      variant={statusVariant[job.status as SermonJobStatus]}
+                    >
+                      {statusLabel[job.status as SermonJobStatus]}
                     </Badge>
                   </TableCell>
                   <TableCell>
-                    <Badge variant="outline">{stepLabel[job.step]}</Badge>
+                    <Badge variant="outline">
+                      {stepLabel[job.step as SermonJobStep]}
+                    </Badge>
                   </TableCell>
                   <TableCell className="text-xs text-muted-foreground">
                     {formatDateTime(job.updatedAt)}

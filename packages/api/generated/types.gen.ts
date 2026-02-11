@@ -406,6 +406,58 @@ export type SermonCreateRequestDto = {
     pastorId: number;
 };
 
+export type SermonJobResponseDto = {
+    /**
+     * Sermon job ID
+     */
+    id: number;
+    /**
+     * Sermon ID
+     */
+    sermonId: number;
+    /**
+     * Queue job ID
+     */
+    jobId: string;
+    status: 'WAITING' | 'PROCESSING' | 'COMPLETED' | 'FAILED';
+    step: 'INIT' | 'DOWNLOADING' | 'TRANSCRIBING' | 'CHUNKING' | 'EMBEDDING' | 'SUMMARY';
+    /**
+     * Last error message
+     */
+    error?: {
+        [key: string]: unknown;
+    };
+    /**
+     * Sermon title
+     */
+    sermonTitle?: string;
+    /**
+     * Pastor ID
+     */
+    pastorId?: number;
+    /**
+     * Pastor name
+     */
+    pastorName?: string;
+    /**
+     * YouTube URL
+     */
+    youtubeUrl?: string;
+    /**
+     * Created at
+     */
+    createdAt: string;
+    /**
+     * Updated at
+     */
+    updatedAt: string;
+};
+
+export type SermonJobListResponseDto = {
+    items: Array<SermonJobResponseDto>;
+    meta: OffsetPaginationMeta;
+};
+
 export type PastorResponseDto = {
     /**
      * Pastor ID
@@ -912,6 +964,43 @@ export type AdminSermonControllerCreateSermonByYoutubeUrlResponses = {
      */
     201: unknown;
 };
+
+export type AdminSermonJobControllerListData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * The limit per page
+         */
+        limit?: number;
+        /**
+         * The page
+         */
+        page?: number;
+    };
+    url: '/api/v1/admin/sermon-job';
+};
+
+export type AdminSermonJobControllerListResponses = {
+    200: SermonJobListResponseDto;
+};
+
+export type AdminSermonJobControllerListResponse = AdminSermonJobControllerListResponses[keyof AdminSermonJobControllerListResponses];
+
+export type AdminSermonJobControllerRetryData = {
+    body?: never;
+    path: {
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/sermon-job/{id}/retry';
+};
+
+export type AdminSermonJobControllerRetryResponses = {
+    200: SermonJobResponseDto;
+};
+
+export type AdminSermonJobControllerRetryResponse = AdminSermonJobControllerRetryResponses[keyof AdminSermonJobControllerRetryResponses];
 
 export type PastorControllerFindAllData = {
     body?: never;

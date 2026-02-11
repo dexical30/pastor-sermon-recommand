@@ -1,7 +1,4 @@
-import type { BaseUserDto } from "@packages/api";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -18,7 +15,10 @@ import {
   FormLabel,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { UserResponseDto } from "@packages/api";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
 
 const editUserSchema = z.object({
   nickname: z.string().min(1, "닉네임을 입력하세요"),
@@ -29,7 +29,7 @@ export type EditUserFormValues = z.infer<typeof editUserSchema>;
 interface EditUserModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  user: BaseUserDto | null;
+  user: UserResponseDto | null;
   onSubmit: (values: EditUserFormValues) => void;
 }
 
@@ -61,9 +61,7 @@ export function EditUserModal({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>사용자 정보 수정</DialogTitle>
-          <DialogDescription>
-            사용자 닉네임을 수정합니다.
-          </DialogDescription>
+          <DialogDescription>사용자 닉네임을 수정합니다.</DialogDescription>
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={handleSubmit} className="space-y-4 py-4">

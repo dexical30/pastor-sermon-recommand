@@ -21,11 +21,15 @@
     "admin": "yarn workspace admin",
     "prisma": "yarn workspace @packages/prisma",
     "docker:dev": "docker-compose -f docker-compose.dev.yml up -d",
+    "docker:prod": "docker-compose -f docker-compose.prod.yml up -d",
+    "build:images": "yarn dlx zx scripts/build_image.mjs",
     "cloudflare": "cloudflared tunnel run macbook",
     "deploy:app": "yarn app deploy"
   },
   "devDependencies": {
-    "turbo": "^2.3.0"
+    "turbo": "^2.3.0",
+    "yargs": "^17.7.2",
+    "zx": "^8.1.7"
   },
   "packageManager": "yarn@4.12.0"
 }

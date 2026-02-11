@@ -1,7 +1,7 @@
 alembic==1.17.2
 annotated-types==0.7.0
 anyio==4.12.1
-audioop-lts==0.2.2
+audioop-lts==0.2.2; python_version>='3.13'
 banal==1.0.6
 cachetools==6.2.4
 certifi==2025.11.12

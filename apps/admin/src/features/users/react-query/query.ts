@@ -4,6 +4,7 @@ import {
   userControllerFindAll,
   userControllerFindOne,
 } from "@packages/api/sdk.gen";
+import type { UserResponseDto } from "@packages/api/types.gen";
 import { queryOptions } from "@tanstack/react-query";
 import { usersListKey } from "./keys";
 
@@ -20,7 +21,7 @@ export const meQueryOptions = queryOptions({
     if (error) {
       throw error;
     }
-    return data;
+    return data as UserResponseDto | undefined;
   },
 });
 
@@ -69,7 +70,7 @@ export const userDetailQueryOptions = (id: string) =>
   queryOptions({
     queryKey: [...usersListKey, "detail", id],
     queryFn: async () => {
-      const { data, error } = await userControllerFindOne({ path: { id } });
+      const { data, error } = await userControllerFindOne({ path: { id: Number(id) } });
       if (error) {
         throw error;
       }

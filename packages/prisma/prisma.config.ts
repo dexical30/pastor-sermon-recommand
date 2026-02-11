@@ -1,5 +1,12 @@
 import "dotenv/config";
-import { defineConfig, env } from "prisma/config";
+import { defineConfig } from "prisma/config";
+
+const url =
+  process.env.CI == "true"
+    ? process.env.DATABASE_CI_URL
+    : process.env.DATABASE_URL;
+
+console.log("URL", url);
 
 export default defineConfig({
   schema: "./prisma",
@@ -11,6 +18,6 @@ export default defineConfig({
     path: "./prisma/sql",
   },
   datasource: {
-    url: env("DATABASE_URL"),
+    url: url,
   },
 });

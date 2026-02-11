@@ -1,8 +1,5 @@
-import { createFileRoute, Link, useSearch } from "@tanstack/react-router";
-import { useCallback, useMemo, useState } from "react";
-import { Plus, Search } from "lucide-react";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -18,23 +15,26 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { pastorListQueryOptions } from "@/features/pastor/react-query/query";
-import {
-  sermonsListQueryOptions,
-  type SermonWithPastor,
-} from "@/features/sermon/react-query/query";
+import { sermonsListKey } from "@/features/sermon/react-query/keys";
 import {
   createAdminSermonMutationOptions,
   type AdminCreateSermonInput,
 } from "@/features/sermon/react-query/mutation";
+import {
+  sermonsListQueryOptions,
+  type SermonWithPastor,
+} from "@/features/sermon/react-query/query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { createFileRoute, Link, useSearch } from "@tanstack/react-router";
+import { Plus, Search } from "lucide-react";
 import { overlay } from "overlay-kit";
+import { useCallback, useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
   CreateSermonModalContent,
   type CreateSermonFormValues,
 } from "./-components/create-sermon-modal";
-import { sermonsListKey } from "@/features/sermon/react-query/keys";
 
 function SermonsPage() {
   const searchParams = useSearch({ from: "/sermons/" });
@@ -58,11 +58,13 @@ function SermonsPage() {
 
   const pastorNameMap = useMemo(() => {
     const map = new Map<number, string>();
-    pastors?.items?.forEach((pastor) => {
-      map.set(pastor.id, pastor.name);
-    });
+    if (pastors && 'items' in pastors) {
+      pastors.items?.forEach((pastor: { id: number; name: string }) => {
+        map.set(pastor.id, pastor.name);
+      });
+    }
     return map;
-  }, [pastors?.items]);
+  }, [pastors]);
 
   const resolvePastorName = useCallback(
     (sermon: SermonWithPastor) => {
@@ -121,7 +123,7 @@ function SermonsPage() {
                 isOpen={isOpen}
                 close={close}
                 unmount={unmount}
-                pastors={pastors?.items ?? []}
+                pastors={pastors && 'items' in pastors ? pastors.items : []}
               />
             ));
 
@@ -151,7 +153,7 @@ function SermonsPage() {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">전체 목사님</SelectItem>
-            {pastors?.items?.map((p) => (
+            {pastors && 'items' in pastors && pastors.items?.map((p: { id: number; name: string }) => (
               <SelectItem key={p.id} value={String(p.id)}>
                 {p.name}
               </SelectItem>
@@ -174,7 +176,10 @@ function SermonsPage() {
           <TableBody>
             {isLoading && (
               <TableRow>
-                <TableCell colSpan={5} className="text-center text-muted-foreground">
+                <TableCell
+                  colSpan={5}
+                  className="text-center text-muted-foreground"
+                >
                   설교를 불러오는 중...
                 </TableCell>
               </TableRow>
@@ -186,7 +191,8 @@ function SermonsPage() {
                 </TableCell>
               </TableRow>
             )}
-            {!isLoading && !error &&
+            {!isLoading &&
+              !error &&
               filteredSermons.map((sermon) => (
                 <TableRow key={sermon.id}>
                   <TableCell>{sermon.id}</TableCell>
@@ -210,7 +216,10 @@ function SermonsPage() {
               ))}
             {!isLoading && !error && filteredSermons.length === 0 && (
               <TableRow>
-                <TableCell colSpan={5} className="text-center text-muted-foreground">
+                <TableCell
+                  colSpan={5}
+                  className="text-center text-muted-foreground"
+                >
                   설교가 없습니다.
                 </TableCell>
               </TableRow>

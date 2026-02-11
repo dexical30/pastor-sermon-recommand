@@ -1,0 +1,15 @@
+FROM node:20-alpine AS node-base
+
+WORKDIR /app
+
+# Yarn 설정
+RUN corepack enable && corepack prepare yarn@4.12.0 --activate
+
+# Monorepo 구조 복사 (의존성 설치에 필요한 파일들)
+COPY .yarn ./.yarn
+COPY .yarnrc.yml package.json yarn.lock ./
+COPY packages ./packages
+COPY apps ./apps
+
+# Monorepo 전체 의존성 설치 (immutable 모드로 lockfile 기반 설치)
+RUN yarn install --immutable --frozen-lockfile

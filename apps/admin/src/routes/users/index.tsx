@@ -6,7 +6,7 @@ import {
   updateAdminUserMutationOptions,
 } from "@/features/users/react-query/mutation";
 import { usersListQueryOptions } from "@/features/users/react-query/query";
-import type { BaseUserDto } from "@packages/api";
+import type { UserResponseDto } from "@packages/api";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
@@ -39,7 +39,7 @@ function UsersPage() {
 
   const [search, setSearch] = useState("");
   const [editOpen, setEditOpen] = useState(false);
-  const [editTarget, setEditTarget] = useState<BaseUserDto | null>(null);
+  const [editTarget, setEditTarget] = useState<UserResponseDto | null>(null);
 
   const handleCreate = async (values: CreateUserFormValues) => {
     try {
@@ -65,7 +65,7 @@ function UsersPage() {
     }
   };
 
-  const openEdit = (user: BaseUserDto) => {
+  const openEdit = (user: UserResponseDto) => {
     setEditTarget(user);
     setEditOpen(true);
   };

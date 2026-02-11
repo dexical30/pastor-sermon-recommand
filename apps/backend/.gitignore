@@ -62,3 +62,5 @@ dev.db
 uploads/
 
 *.db
+
+swagger.json

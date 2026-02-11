@@ -1,19 +1,16 @@
 #!/usr/bin/env tsx
 
 import { createClient } from "@hey-api/openapi-ts";
+import path from "path";
 
-const DEFAULT_SPEC_URL = "https://churchpastor-dev-api.zenithmaker.com/docs-json";
-const DEFAULT_BASE_URL = "https://churchpastor-dev-api.zenithmaker.com";
-
-const OPENAPI_SPEC_URL = process.env.OPENAPI_SPEC_URL ?? DEFAULT_SPEC_URL;
-const OPENAPI_BASE_URL = process.env.OPENAPI_BASE_URL ?? DEFAULT_BASE_URL;
+const OPENAPI_BASE_URL = "http://localhost:3000";
 
 async function main() {
-  console.log("🚀 Fetching OpenAPI spec from:", OPENAPI_SPEC_URL);
+  const swaggerJsonPath = path.join(__dirname, "swagger.json");
 
   try {
     await createClient({
-      input: OPENAPI_SPEC_URL,
+      input: swaggerJsonPath,
       output: "generated",
       plugins: [
         "@hey-api/typescript",

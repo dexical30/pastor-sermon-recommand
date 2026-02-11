@@ -13,6 +13,7 @@ import type {
   SermonResponseDto,
   SermonSummaryResponseDto,
   SermonTimelineResponseDto,
+  SummaryMetaDto,
 } from "@packages/api/types.gen";
 import { queryOptions } from "@tanstack/react-query";
 import { fetchPastors } from "@/features/pastor/react-query/query";
@@ -54,6 +55,8 @@ const emptyMeta: OffsetPaginationMeta = {
   currentPage: 1,
   nextPage: {},
   previousPage: {},
+  hasNextPage: false,
+  hasPreviousPage: false,
 };
 
 const combineSermonLists = (lists: SermonListResponseDto[]) => {
@@ -76,7 +79,7 @@ export const sermonsListQueryOptions = (pastorId?: number) =>
     queryFn: async () => {
       if (pastorId) {
         const { data, error } = await sermonControllerListByPastorId({
-          path: { pastorId: String(pastorId) },
+          path: { pastorId },
         });
         if (error) {
           throw error;
@@ -85,14 +88,14 @@ export const sermonsListQueryOptions = (pastorId?: number) =>
       }
 
       const pastors = await fetchPastors();
-      if (pastors.items.length === 0) {
+      if (!pastors || !('items' in pastors) || pastors.items.length === 0) {
         return { items: [], meta: emptyMeta } as SermonListWithPastorResponse;
       }
 
       const lists = await Promise.all(
-        pastors.items.map(async (pastor) => {
+        pastors.items.map(async (pastor: PastorResponseDto) => {
           const { data, error } = await sermonControllerListByPastorId({
-            path: { pastorId: String(pastor.id) },
+            path: { pastorId: pastor.id },
           });
           if (error) {
             throw error;
@@ -110,7 +113,7 @@ export const sermonDetailQueryOptions = (id: string) =>
     queryKey: [...sermonDetailKey, id],
     queryFn: async () => {
       const { data, error } = await sermonControllerFindOne({
-        path: { id },
+        path: { id: Number(id) },
       });
       if (error) {
         throw error;
@@ -124,7 +127,7 @@ export const sermonTimelineQueryOptions = (id: string) =>
     queryKey: [...sermonTimelineKey, id],
     queryFn: async () => {
       const { data, error } = await sermonControllerGetTimeline({
-        path: { id },
+        path: { id: Number(id) },
       });
       if (error) {
         throw error;
@@ -133,17 +136,22 @@ export const sermonTimelineQueryOptions = (id: string) =>
     },
   });
 
+const emptySummaryMeta: SummaryMetaDto = {
+  total: 0,
+  page: 1,
+};
+
 export const sermonSummaryQueryOptions = (id: string) =>
   queryOptions({
     queryKey: [...sermonSummaryKey, id],
     queryFn: async () => {
       const { data, error } = await sermonControllerGetSummary({
-        path: { id },
+        path: { id: Number(id) },
       });
       if (error) {
         throw error;
       }
-      return data ?? ({ items: [] } as SermonSummaryResponseDto);
+      return data ?? ({ items: [], meta: emptySummaryMeta } as SermonSummaryResponseDto);
     },
   });
 

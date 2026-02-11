@@ -13,7 +13,7 @@ export const sermonAskMutationOptions = mutationOptions({
     question: string;
   }) => {
     const { data, error } = await sermonControllerAsk({
-      path: { id },
+      path: { id: Number(id) },
       query: { question },
     });
 

@@ -366,9 +366,7 @@ function SermonDetailPage() {
             {(summaryData?.items ?? []).map((summary) => (
               <Card key={summary.id}>
                 <CardHeader>
-                  <CardTitle className="text-base">
-                    {summary.summaryType}
-                  </CardTitle>
+                  <CardTitle className="text-base">{summary.type}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm leading-relaxed">{summary.summary}</p>

@@ -1,0 +1,2168 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "operationId": "AuthController_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Current user information"
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "operationId": "AuthController_refresh",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/user": {
+      "get": {
+        "operationId": "UserController_findAll",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "The limit per page",
+            "schema": {
+              "default": 10,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "The page",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserListResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "User"
+        ]
+      }
+    },
+    "/api/v1/user/update": {
+      "patch": {
+        "operationId": "UserController_updateMe",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found"
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "User"
+        ]
+      }
+    },
+    "/api/v1/user/{id}": {
+      "get": {
+        "operationId": "UserController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found"
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "User"
+        ]
+      }
+    },
+    "/api/v1/admin/user": {
+      "post": {
+        "operationId": "AdminUserController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminCreateUserRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminUserResponseDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Username already exists"
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "Admin - User"
+        ]
+      }
+    },
+    "/api/v1/admin/user/{id}": {
+      "patch": {
+        "operationId": "AdminUserController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminUpdateUserRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminUserResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found"
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "Admin - User"
+        ]
+      },
+      "delete": {
+        "operationId": "AdminUserController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "User deleted successfully"
+          },
+          "404": {
+            "description": "User not found"
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "Admin - User"
+        ]
+      }
+    },
+    "/api/v1/chat/search": {
+      "post": {
+        "operationId": "ChatController_search",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchQueryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResultDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "설교 내용 시맨틱 검색",
+        "tags": [
+          "Chat"
+        ]
+      }
+    },
+    "/api/v1/chat/ask": {
+      "post": {
+        "operationId": "ChatController_ask",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskQueryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AskResultDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "설교 내용 기반 AI 답변 생성 (RAG)",
+        "tags": [
+          "Chat"
+        ]
+      }
+    },
+    "/api/v1/chat/ask-pastor": {
+      "post": {
+        "operationId": "ChatController_askPastor",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskPastorQueryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AskResultDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "목사님 전체 설교 내용 기반 AI 답변 생성 (RAG)",
+        "tags": [
+          "Chat"
+        ]
+      }
+    },
+    "/api/v1/chat/chunks": {
+      "get": {
+        "operationId": "ChatController_getChunks",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "offset",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Chat"
+        ]
+      }
+    },
+    "/api/v1/chat/chunks/{id}": {
+      "get": {
+        "operationId": "ChatController_getChunkById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChunkDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Chat"
+        ]
+      }
+    },
+    "/api/v1/chat/summaries/{sermonId}": {
+      "get": {
+        "operationId": "ChatController_getSummaries",
+        "parameters": [
+          {
+            "name": "sermonId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryResultDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "설교 요약 목록 조회",
+        "tags": [
+          "Chat"
+        ]
+      }
+    },
+    "/api/v1/sermon/pastor/{pastorId}": {
+      "get": {
+        "operationId": "SermonController_listByPastorId",
+        "parameters": [
+          {
+            "name": "pastorId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SermonListResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "Sermon"
+        ]
+      }
+    },
+    "/api/v1/sermon/{id}/timeline": {
+      "get": {
+        "operationId": "SermonController_getTimeline",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SermonTimelineResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "Sermon"
+        ]
+      }
+    },
+    "/api/v1/sermon/{id}/summary": {
+      "get": {
+        "operationId": "SermonController_getSummary",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SermonSummaryResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "Sermon"
+        ]
+      }
+    },
+    "/api/v1/sermon/{id}/ask": {
+      "get": {
+        "operationId": "SermonController_ask",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "question",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AskResultDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "Sermon"
+        ]
+      }
+    },
+    "/api/v1/sermon/{id}": {
+      "get": {
+        "operationId": "SermonController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SermonResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Sermon not found"
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "Sermon"
+        ]
+      }
+    },
+    "/api/v1/admin/sermon/create": {
+      "post": {
+        "operationId": "AdminSermonController_createSermonByYoutubeUrl",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SermonCreateRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Sermon created successfully"
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "Admin - Sermon"
+        ]
+      }
+    },
+    "/api/v1/admin/sermon-job": {
+      "get": {
+        "operationId": "AdminSermonJobController_list",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "The limit per page",
+            "schema": {
+              "default": 10,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "The page",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SermonJobListResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "Admin - Sermon Job"
+        ]
+      }
+    },
+    "/api/v1/admin/sermon-job/{id}/retry": {
+      "post": {
+        "operationId": "AdminSermonJobController_retry",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SermonJobResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "Admin - Sermon Job"
+        ]
+      }
+    },
+    "/api/v1/pastor": {
+      "get": {
+        "operationId": "PastorController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PastorListResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "Pastor"
+        ]
+      }
+    },
+    "/api/v1/pastor/{id}": {
+      "get": {
+        "operationId": "PastorController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PastorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Pastor not found"
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "Pastor"
+        ]
+      }
+    },
+    "/api/v1/admin/pastor": {
+      "post": {
+        "operationId": "AdminPastorController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminCreatePastorRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminPastorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "Admin - Pastor"
+        ]
+      }
+    },
+    "/api/v1/admin/youtube/playlist/{playlistId}": {
+      "get": {
+        "operationId": "AdminYoutubeController_getPlaylistVideos",
+        "parameters": [
+          {
+            "name": "playlistId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Playlist video list (DB only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaylistVideosResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid playlist ID"
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "Admin - YouTube"
+        ]
+      }
+    },
+    "/api/v1/admin/youtube/playlist/sync": {
+      "post": {
+        "operationId": "AdminYoutubeController_syncPlaylist",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlaylistSyncRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Sync playlist from YouTube API and save to DB",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaylistVideosResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid playlist ID"
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "Admin - YouTube"
+        ]
+      }
+    },
+    "/api/v1/admin/youtube/videos/details": {
+      "post": {
+        "operationId": "AdminYoutubeController_getVideoDetails",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoDetailsRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Video details by IDs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoDetailsResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid video IDs"
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "Admin - YouTube"
+        ]
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "operationId": "HealthController_health",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Health"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Church Pastor API",
+    "description": "Church Pastor API v1",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "access-token": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http",
+        "in": "header"
+      }
+    },
+    "schemas": {
+      "LoginRequestDto": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "The username of the user",
+            "example": "admin"
+          },
+          "password": {
+            "type": "string",
+            "description": "The password of the user",
+            "example": "password"
+          }
+        },
+        "required": [
+          "username",
+          "password"
+        ]
+      },
+      "LoginResponseDto": {
+        "type": "object",
+        "properties": {
+          "accessToken": {
+            "type": "string",
+            "description": "The access token for authentication"
+          }
+        },
+        "required": [
+          "accessToken"
+        ]
+      },
+      "OffsetPaginationMeta": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number",
+            "description": "The total number of items",
+            "example": 100
+          },
+          "page": {
+            "type": "number",
+            "description": "The current page",
+            "example": 1
+          },
+          "limit": {
+            "type": "number",
+            "description": "The limit per page",
+            "example": 10
+          },
+          "totalPages": {
+            "type": "number",
+            "description": "The total number of pages",
+            "example": 10
+          },
+          "currentPage": {
+            "type": "number",
+            "description": "The current page",
+            "example": 1
+          },
+          "nextPage": {
+            "type": "object",
+            "description": "The next page",
+            "example": 2
+          },
+          "previousPage": {
+            "type": "object",
+            "description": "The previous page",
+            "example": 1
+          },
+          "hasNextPage": {
+            "type": "boolean",
+            "description": "Whether there is a next page",
+            "example": true
+          },
+          "hasPreviousPage": {
+            "type": "boolean",
+            "description": "Whether there is a previous page",
+            "example": true
+          }
+        },
+        "required": [
+          "total",
+          "page",
+          "limit",
+          "totalPages",
+          "currentPage",
+          "nextPage",
+          "previousPage",
+          "hasNextPage",
+          "hasPreviousPage"
+        ]
+      },
+      "UserResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "User ID",
+            "example": 1
+          },
+          "nickname": {
+            "type": "string",
+            "description": "User nickname",
+            "example": "john_doe"
+          },
+          "role": {
+            "type": "string",
+            "description": "User role",
+            "enum": [
+              "USER",
+              "ADMIN"
+            ],
+            "example": "USER"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Created timestamp"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Updated timestamp"
+          }
+        },
+        "required": [
+          "id",
+          "nickname",
+          "role",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "UserListResponseDto": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/OffsetPaginationMeta"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserResponseDto"
+            }
+          }
+        },
+        "required": [
+          "meta",
+          "items"
+        ]
+      },
+      "UpdateUserRequestDto": {
+        "type": "object",
+        "properties": {
+          "nickname": {
+            "type": "string",
+            "description": "User nickname",
+            "example": "new_nickname"
+          }
+        }
+      },
+      "AdminCreateUserRequestDto": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "Username for login",
+            "example": "newuser"
+          },
+          "password": {
+            "type": "string",
+            "description": "Password",
+            "example": "password123"
+          },
+          "nickname": {
+            "type": "string",
+            "description": "User nickname",
+            "example": "New User"
+          },
+          "role": {
+            "type": "string",
+            "description": "User role",
+            "enum": [
+              "USER",
+              "ADMIN"
+            ],
+            "default": "USER"
+          }
+        },
+        "required": [
+          "username",
+          "password"
+        ]
+      },
+      "AdminUserResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "User ID",
+            "example": 1
+          },
+          "nickname": {
+            "type": "string",
+            "description": "User nickname",
+            "example": "john_doe"
+          },
+          "username": {
+            "type": "string",
+            "description": "Username for login",
+            "example": "johndoe"
+          },
+          "role": {
+            "type": "string",
+            "description": "User role",
+            "enum": [
+              "USER",
+              "ADMIN"
+            ],
+            "example": "USER"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Created timestamp"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Updated timestamp"
+          }
+        },
+        "required": [
+          "id",
+          "nickname",
+          "role",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "AdminUpdateUserRequestDto": {
+        "type": "object",
+        "properties": {
+          "nickname": {
+            "type": "string",
+            "description": "User nickname",
+            "example": "Updated Name"
+          },
+          "role": {
+            "type": "string",
+            "description": "User role",
+            "enum": [
+              "USER",
+              "ADMIN"
+            ]
+          }
+        }
+      },
+      "SearchQueryDto": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query text"
+          },
+          "sermonId": {
+            "type": "number",
+            "description": "Sermon ID to search within"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum number of results",
+            "default": 5
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "ChunkDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          },
+          "text": {
+            "type": "string"
+          },
+          "avgLogprob": {
+            "type": "object"
+          },
+          "noSpeechRatio": {
+            "type": "object"
+          },
+          "summary": {
+            "type": "object"
+          },
+          "topic": {
+            "type": "object"
+          },
+          "keywords": {
+            "type": "object"
+          },
+          "importance": {
+            "type": "object"
+          },
+          "distance": {
+            "type": "number"
+          },
+          "sermonId": {
+            "type": "number"
+          },
+          "sermonTitle": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "start",
+          "end",
+          "text",
+          "distance",
+          "sermonId"
+        ]
+      },
+      "SearchResultDto": {
+        "type": "object",
+        "properties": {
+          "chunks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChunkDto"
+            }
+          },
+          "query": {
+            "type": "string"
+          },
+          "total": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "chunks",
+          "query",
+          "total"
+        ]
+      },
+      "AskQueryDto": {
+        "type": "object",
+        "properties": {
+          "sermonId": {
+            "type": "number",
+            "description": "Sermon ID to ask about"
+          },
+          "question": {
+            "type": "string",
+            "description": "Question to ask"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum number of context chunks",
+            "default": 5
+          }
+        },
+        "required": [
+          "sermonId",
+          "question"
+        ]
+      },
+      "SourceDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "sermonId": {
+            "type": "number"
+          },
+          "sermonTitle": {
+            "type": "string"
+          },
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          },
+          "text": {
+            "type": "string"
+          },
+          "distance": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "sermonId",
+          "start",
+          "end",
+          "text",
+          "distance"
+        ]
+      },
+      "AskResultDto": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string",
+            "description": "AI-generated answer"
+          },
+          "sources": {
+            "description": "Source chunks used for answer",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SourceDto"
+            }
+          },
+          "question": {
+            "type": "string",
+            "description": "Original question"
+          }
+        },
+        "required": [
+          "answer",
+          "sources",
+          "question"
+        ]
+      },
+      "AskPastorQueryDto": {
+        "type": "object",
+        "properties": {
+          "pastorId": {
+            "type": "number",
+            "description": "Pastor ID to ask about all sermons"
+          },
+          "question": {
+            "type": "string",
+            "description": "Question to ask"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum number of context chunks",
+            "default": 5
+          }
+        },
+        "required": [
+          "pastorId",
+          "question"
+        ]
+      },
+      "SummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "sermonId": {
+            "type": "number"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "startAt": {
+            "type": "object"
+          },
+          "endAt": {
+            "type": "object"
+          },
+          "summaryType": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "sermonId",
+          "summary",
+          "summaryType"
+        ]
+      },
+      "SummaryResultDto": {
+        "type": "object",
+        "properties": {
+          "summaries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SummaryDto"
+            }
+          }
+        },
+        "required": [
+          "summaries"
+        ]
+      },
+      "PastorInfoDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "Pastor ID",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "description": "Pastor name",
+            "example": "John Smith"
+          },
+          "thumbnail": {
+            "type": "string",
+            "description": "Pastor thumbnail URL"
+          },
+          "description": {
+            "type": "string",
+            "description": "Pastor description"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "SermonResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "Sermon ID",
+            "example": 1
+          },
+          "title": {
+            "type": "string",
+            "description": "Sermon title",
+            "example": "Sunday Service"
+          },
+          "description": {
+            "type": "string",
+            "description": "Sermon description"
+          },
+          "youtubeUrl": {
+            "type": "string",
+            "description": "YouTube URL"
+          },
+          "pastor": {
+            "description": "Pastor information",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PastorInfoDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ]
+      },
+      "SermonListResponseDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SermonResponseDto"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/OffsetPaginationMeta"
+          }
+        },
+        "required": [
+          "items",
+          "meta"
+        ]
+      },
+      "TimelineItemDto": {
+        "type": "object",
+        "properties": {
+          "startAt": {
+            "type": "number",
+            "description": "Start time in seconds",
+            "example": 0
+          },
+          "endAt": {
+            "type": "number",
+            "description": "End time in seconds",
+            "example": 30
+          },
+          "text": {
+            "type": "string",
+            "description": "Transcript text",
+            "example": "Hello everyone..."
+          }
+        },
+        "required": [
+          "startAt",
+          "endAt",
+          "text"
+        ]
+      },
+      "TimelineMetaDto": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number",
+            "description": "Total items",
+            "example": 100
+          },
+          "page": {
+            "type": "number",
+            "description": "Current page",
+            "example": 1
+          }
+        },
+        "required": [
+          "total",
+          "page"
+        ]
+      },
+      "SermonTimelineResponseDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TimelineItemDto"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/TimelineMetaDto"
+          }
+        },
+        "required": [
+          "items",
+          "meta"
+        ]
+      },
+      "SummaryItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "Summary ID",
+            "example": 1
+          },
+          "type": {
+            "type": "string",
+            "description": "Summary type",
+            "enum": [
+              "CHUNK",
+              "SERMON"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "description": "Summary content"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "summary"
+        ]
+      },
+      "SummaryMetaDto": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number",
+            "description": "Total items",
+            "example": 5
+          },
+          "page": {
+            "type": "number",
+            "description": "Current page",
+            "example": 1
+          }
+        },
+        "required": [
+          "total",
+          "page"
+        ]
+      },
+      "SermonSummaryResponseDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SummaryItemDto"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/SummaryMetaDto"
+          }
+        },
+        "required": [
+          "items",
+          "meta"
+        ]
+      },
+      "SermonCreateRequestDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Sermon title",
+            "example": "믿음의 여정"
+          },
+          "description": {
+            "type": "string",
+            "description": "Sermon description",
+            "example": "히브리서 11장을 중심으로 믿음의 본질을 다룹니다."
+          },
+          "youtubeUrl": {
+            "type": "string",
+            "description": "Youtube URL",
+            "example": "https://www.youtube.com/watch?v=vLLCWA7LbSA"
+          },
+          "pastorId": {
+            "type": "number",
+            "description": "Pastor ID",
+            "example": 1
+          }
+        },
+        "required": [
+          "title",
+          "description",
+          "youtubeUrl",
+          "pastorId"
+        ]
+      },
+      "SermonJobResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "Sermon job ID",
+            "example": 1
+          },
+          "sermonId": {
+            "type": "number",
+            "description": "Sermon ID",
+            "example": 10
+          },
+          "jobId": {
+            "type": "string",
+            "description": "Queue job ID"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "WAITING",
+              "PROCESSING",
+              "COMPLETED",
+              "FAILED"
+            ]
+          },
+          "step": {
+            "type": "string",
+            "enum": [
+              "INIT",
+              "DOWNLOADING",
+              "TRANSCRIBING",
+              "CHUNKING",
+              "EMBEDDING",
+              "SUMMARY"
+            ]
+          },
+          "error": {
+            "type": "object",
+            "description": "Last error message"
+          },
+          "sermonTitle": {
+            "type": "string",
+            "description": "Sermon title"
+          },
+          "pastorId": {
+            "type": "number",
+            "description": "Pastor ID"
+          },
+          "pastorName": {
+            "type": "string",
+            "description": "Pastor name"
+          },
+          "youtubeUrl": {
+            "type": "string",
+            "description": "YouTube URL"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Created at"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Updated at"
+          }
+        },
+        "required": [
+          "id",
+          "sermonId",
+          "jobId",
+          "status",
+          "step",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "SermonJobListResponseDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SermonJobResponseDto"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/OffsetPaginationMeta"
+          }
+        },
+        "required": [
+          "items",
+          "meta"
+        ]
+      },
+      "PastorResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "Pastor ID",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "description": "Pastor name",
+            "example": "John Smith"
+          },
+          "thumbnail": {
+            "type": "string",
+            "description": "Pastor thumbnail URL"
+          },
+          "description": {
+            "type": "string",
+            "description": "Pastor description"
+          },
+          "sermonCount": {
+            "type": "number",
+            "description": "Sermon count",
+            "example": 3
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "sermonCount"
+        ]
+      },
+      "PastorListResponseDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PastorResponseDto"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/OffsetPaginationMeta"
+          }
+        },
+        "required": [
+          "items",
+          "meta"
+        ]
+      },
+      "AdminCreatePastorRequestDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Pastor name",
+            "example": "John Smith"
+          },
+          "thumbnail": {
+            "type": "string",
+            "description": "Pastor thumbnail image (300x300)",
+            "format": "binary"
+          },
+          "description": {
+            "type": "string",
+            "description": "Pastor description",
+            "example": "담임목사"
+          }
+        },
+        "required": [
+          "name",
+          "description"
+        ]
+      },
+      "AdminPastorResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "Pastor ID",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "description": "Pastor name",
+            "example": "John Smith"
+          },
+          "thumbnail": {
+            "type": "string",
+            "description": "Pastor thumbnail URL"
+          },
+          "description": {
+            "type": "string",
+            "description": "Pastor description"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Created timestamp"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Updated timestamp"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "thumbnail",
+          "description",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "PlaylistVideoItemDto": {
+        "type": "object",
+        "properties": {
+          "videoId": {
+            "type": "string",
+            "description": "YouTube video ID",
+            "example": "dQw4w9WgXcQ"
+          },
+          "title": {
+            "type": "string",
+            "description": "Video title"
+          },
+          "description": {
+            "type": "string",
+            "description": "Video description"
+          },
+          "thumbnailUrl": {
+            "type": "string",
+            "description": "Thumbnail URL"
+          },
+          "publishedAt": {
+            "type": "string",
+            "description": "Published at (ISO 8601)",
+            "example": "2024-01-01T00:00:00Z"
+          }
+        },
+        "required": [
+          "videoId",
+          "title",
+          "description",
+          "thumbnailUrl",
+          "publishedAt"
+        ]
+      },
+      "PlaylistVideosResponseDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "description": "Playlist video list",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlaylistVideoItemDto"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "PlaylistSyncRequestDto": {
+        "type": "object",
+        "properties": {
+          "playlistId": {
+            "type": "string",
+            "description": "YouTube playlist ID to sync",
+            "example": "PLrAXtmErZgOeiKm4sgNOknGvNjby9efdfg"
+          }
+        },
+        "required": [
+          "playlistId"
+        ]
+      },
+      "VideoDetailsRequestDto": {
+        "type": "object",
+        "properties": {
+          "videoIds": {
+            "description": "YouTube video IDs (max 50)",
+            "example": [
+              "dQw4w9WgXcQ",
+              "abc123"
+            ],
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "videoIds"
+        ]
+      },
+      "VideoDetailItemDto": {
+        "type": "object",
+        "properties": {
+          "videoId": {
+            "type": "string",
+            "description": "YouTube video ID",
+            "example": "dQw4w9WgXcQ"
+          },
+          "title": {
+            "type": "string",
+            "description": "Video title"
+          },
+          "description": {
+            "type": "string",
+            "description": "Video description"
+          },
+          "thumbnailUrl": {
+            "type": "string",
+            "description": "Thumbnail URL"
+          },
+          "publishedAt": {
+            "type": "string",
+            "description": "Published at (ISO 8601)",
+            "example": "2024-01-01T00:00:00Z"
+          },
+          "channelTitle": {
+            "type": "string",
+            "description": "Channel title"
+          }
+        },
+        "required": [
+          "videoId",
+          "title",
+          "description",
+          "thumbnailUrl",
+          "publishedAt",
+          "channelTitle"
+        ]
+      },
+      "VideoDetailsResponseDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "description": "Video details list",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VideoDetailItemDto"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "HealthResponseDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Health status"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { client } from "@/api/client";
+import { adminSermonJobControllerList } from "@packages/api/sdk.gen";
 import type { OffsetPaginationMeta } from "@packages/api/types.gen";
 import { queryOptions } from "@tanstack/react-query";
 import { sermonJobsListKey } from "./keys";
@@ -47,13 +47,15 @@ const emptyMeta: OffsetPaginationMeta = {
 export const sermonJobsListQueryOptions = queryOptions({
   queryKey: sermonJobsListKey,
   queryFn: async () => {
-    const { data, error } = await client.get<SermonJobListResponseDto>({
-      url: "/api/v1/admin/sermon-job",
-      security: [{ scheme: "bearer", type: "http" }],
+    const { data, error } = await adminSermonJobControllerList({
+      query: {
+        page: 1,
+        limit: 10,
+      },
     });
     if (error) {
       throw error;
     }
-    return data ?? { items: [], meta: emptyMeta };
+    return (data ?? { items: [], meta: emptyMeta }) as SermonJobListResponseDto;
   },
 });

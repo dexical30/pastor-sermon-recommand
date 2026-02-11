@@ -1,4 +1,4 @@
-import { client } from "@/api/client";
+import { pastorControllerFindAll } from "@packages/api/sdk.gen";
 import type {
   OffsetPaginationMeta,
   PastorResponseDto,
@@ -27,17 +27,19 @@ const emptyMeta: OffsetPaginationMeta = {
   hasPreviousPage: false,
 };
 
+const emptyList: PastorListResponseDto = {
+  items: [],
+  meta: emptyMeta,
+};
+
 export const fetchPastors = async () => {
-  const { data, error } = await client.get<PastorListResponseDto>({
-    url: "/api/v1/pastor",
-    security: [{ scheme: "bearer", type: "http" }],
-  });
+  const { data, error } = await pastorControllerFindAll();
 
   if (error) {
     throw error;
   }
 
-  return data ?? { items: [], meta: emptyMeta };
+  return (data ?? emptyList) as PastorListResponseDto;
 };
 
 export const pastorListQueryOptions = queryOptions({
@@ -52,9 +54,9 @@ export const pastorListWithCountsQueryOptions = queryOptions({
 
     return {
       ...list,
-      items: list.items.map((pastor) => ({
+      items: list.items.map((pastor: PastorResponseDto) => ({
         ...pastor,
-        sermonCount: pastor.sermonCount ?? 0,
+        sermonCount: (pastor as any).sermonCount ?? 0,
       })),
     };
   },

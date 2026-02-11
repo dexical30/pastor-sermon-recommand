@@ -6,6 +6,8 @@
   "scripts": {
     "generate": "prisma generate --schema ./prisma",
     "generate:sql": "prisma generate --schema ./prisma --sql",
+    "dev:start": "prisma dev --name='devdb' --port=5432 --host=localhost",
+    "dev:stop": "prisma dev stop devdb",
     "migrate": "prisma migrate dev --schema ./prisma",
     "seed": "prisma db seed --schema ./prisma"
   },

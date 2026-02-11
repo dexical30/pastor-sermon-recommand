@@ -10,14 +10,14 @@ import {
 } from "@/components/ui/table";
 import { usersListQueryOptions } from "@/features/users/react-query/query";
 import { format } from "@/shared/datetime/format";
-import type { BaseUserDto } from "@packages/api";
+import type { UserResponseDto } from "@packages/api";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Pencil, Search, Trash2 } from "lucide-react";
 
 interface UserTableProps {
   search: string;
   onSearchChange: (value: string) => void;
-  onEdit: (user: BaseUserDto) => void;
+  onEdit: (user: UserResponseDto) => void;
   onDelete: (id: number) => void;
 }
 

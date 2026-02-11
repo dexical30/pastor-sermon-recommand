@@ -66,7 +66,7 @@ function SearchPage() {
       const sermons = await Promise.allSettled(
         sermonIds.map(async (sermonId) => {
           const { data } = await sermonControllerFindOne({
-            path: { id: String(sermonId) },
+            path: { id: Number(sermonId) },
           });
           return [sermonId, data as SermonWithPastor | undefined] as const;
         })
@@ -151,7 +151,7 @@ function SearchPage() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">전체</SelectItem>
-                    {pastors?.items?.map((p) => (
+                    {pastors && 'items' in pastors && pastors.items?.map((p: { id: number; name: string }) => (
                       <SelectItem key={p.id} value={String(p.id)}>
                         {p.name}
                       </SelectItem>
