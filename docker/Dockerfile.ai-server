@@ -14,7 +14,5 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY apps/ai-server ./
 
-COPY docker/.env.ai-server.production ./apps/ai-server/.env
-
 # Worker runs indefinitely (BLPOP on Redis)
 CMD ["python", "main.py"]

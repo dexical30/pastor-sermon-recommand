@@ -35,8 +35,6 @@ COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/apps/backend/dist ./dist
 COPY --from=builder /app/packages/prisma/prisma ./packages/prisma/prisma
 
-COPY docker/.env.backend.production ./apps/backend/.env
-
 EXPOSE 3000
 
 CMD ["node", "dist/main"]
