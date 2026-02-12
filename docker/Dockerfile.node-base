@@ -13,3 +13,10 @@ COPY apps ./apps
 
 # Monorepo 전체 의존성 설치 (immutable 모드로 lockfile 기반 설치)
 RUN yarn install --immutable --frozen-lockfile
+
+RUN yarn workspace @apps/backend generate-swagger
+
+# backend/swagger.json을 packages/api/swagger.json 으로 복사
+RUN cp apps/backend/swagger.json packages/api/swagger.json
+
+RUN yarn workspace @packages/api apigen

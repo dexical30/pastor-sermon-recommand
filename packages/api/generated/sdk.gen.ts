@@ -20,7 +20,7 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
 
 export const authControllerLogin = <ThrowOnError extends boolean = false>(options: Options<AuthControllerLoginData, ThrowOnError>) => (options.client ?? client).post<AuthControllerLoginResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/auth/login',
+    url: '/auth/login',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -30,25 +30,25 @@ export const authControllerLogin = <ThrowOnError extends boolean = false>(option
 
 export const authControllerMe = <ThrowOnError extends boolean = false>(options?: Options<AuthControllerMeData, ThrowOnError>) => (options?.client ?? client).get<AuthControllerMeResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/auth/me',
+    url: '/auth/me',
     ...options
 });
 
 export const authControllerRefresh = <ThrowOnError extends boolean = false>(options?: Options<AuthControllerRefreshData, ThrowOnError>) => (options?.client ?? client).post<AuthControllerRefreshResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/auth/refresh',
+    url: '/auth/refresh',
     ...options
 });
 
 export const userControllerFindAll = <ThrowOnError extends boolean = false>(options?: Options<UserControllerFindAllData, ThrowOnError>) => (options?.client ?? client).get<UserControllerFindAllResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/user',
+    url: '/user',
     ...options
 });
 
 export const userControllerUpdateMe = <ThrowOnError extends boolean = false>(options: Options<UserControllerUpdateMeData, ThrowOnError>) => (options.client ?? client).patch<UserControllerUpdateMeResponses, UserControllerUpdateMeErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/user/update',
+    url: '/user/update',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -58,13 +58,13 @@ export const userControllerUpdateMe = <ThrowOnError extends boolean = false>(opt
 
 export const userControllerFindOne = <ThrowOnError extends boolean = false>(options: Options<UserControllerFindOneData, ThrowOnError>) => (options.client ?? client).get<UserControllerFindOneResponses, UserControllerFindOneErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/user/{id}',
+    url: '/user/{id}',
     ...options
 });
 
 export const adminUserControllerCreate = <ThrowOnError extends boolean = false>(options: Options<AdminUserControllerCreateData, ThrowOnError>) => (options.client ?? client).post<AdminUserControllerCreateResponses, AdminUserControllerCreateErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/admin/user',
+    url: '/admin/user',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -74,13 +74,13 @@ export const adminUserControllerCreate = <ThrowOnError extends boolean = false>(
 
 export const adminUserControllerRemove = <ThrowOnError extends boolean = false>(options: Options<AdminUserControllerRemoveData, ThrowOnError>) => (options.client ?? client).delete<AdminUserControllerRemoveResponses, AdminUserControllerRemoveErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/admin/user/{id}',
+    url: '/admin/user/{id}',
     ...options
 });
 
 export const adminUserControllerUpdate = <ThrowOnError extends boolean = false>(options: Options<AdminUserControllerUpdateData, ThrowOnError>) => (options.client ?? client).patch<AdminUserControllerUpdateResponses, AdminUserControllerUpdateErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/admin/user/{id}',
+    url: '/admin/user/{id}',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -92,7 +92,8 @@ export const adminUserControllerUpdate = <ThrowOnError extends boolean = false>(
  * 설교 내용 시맨틱 검색
  */
 export const chatControllerSearch = <ThrowOnError extends boolean = false>(options: Options<ChatControllerSearchData, ThrowOnError>) => (options.client ?? client).post<ChatControllerSearchResponses, unknown, ThrowOnError>({
-    url: '/api/v1/chat/search',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/chat/search',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -104,7 +105,8 @@ export const chatControllerSearch = <ThrowOnError extends boolean = false>(optio
  * 설교 내용 기반 AI 답변 생성 (RAG)
  */
 export const chatControllerAsk = <ThrowOnError extends boolean = false>(options: Options<ChatControllerAskData, ThrowOnError>) => (options.client ?? client).post<ChatControllerAskResponses, unknown, ThrowOnError>({
-    url: '/api/v1/chat/ask',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/chat/ask',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -116,7 +118,8 @@ export const chatControllerAsk = <ThrowOnError extends boolean = false>(options:
  * 목사님 전체 설교 내용 기반 AI 답변 생성 (RAG)
  */
 export const chatControllerAskPastor = <ThrowOnError extends boolean = false>(options: Options<ChatControllerAskPastorData, ThrowOnError>) => (options.client ?? client).post<ChatControllerAskPastorResponses, unknown, ThrowOnError>({
-    url: '/api/v1/chat/ask-pastor',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/chat/ask-pastor',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -124,48 +127,60 @@ export const chatControllerAskPastor = <ThrowOnError extends boolean = false>(op
     }
 });
 
-export const chatControllerGetChunks = <ThrowOnError extends boolean = false>(options: Options<ChatControllerGetChunksData, ThrowOnError>) => (options.client ?? client).get<ChatControllerGetChunksResponses, unknown, ThrowOnError>({ url: '/api/v1/chat/chunks', ...options });
+export const chatControllerGetChunks = <ThrowOnError extends boolean = false>(options: Options<ChatControllerGetChunksData, ThrowOnError>) => (options.client ?? client).get<ChatControllerGetChunksResponses, unknown, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/chat/chunks',
+    ...options
+});
 
-export const chatControllerGetChunkById = <ThrowOnError extends boolean = false>(options: Options<ChatControllerGetChunkByIdData, ThrowOnError>) => (options.client ?? client).get<ChatControllerGetChunkByIdResponses, unknown, ThrowOnError>({ url: '/api/v1/chat/chunks/{id}', ...options });
+export const chatControllerGetChunkById = <ThrowOnError extends boolean = false>(options: Options<ChatControllerGetChunkByIdData, ThrowOnError>) => (options.client ?? client).get<ChatControllerGetChunkByIdResponses, unknown, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/chat/chunks/{id}',
+    ...options
+});
 
 /**
  * 설교 요약 목록 조회
  */
-export const chatControllerGetSummaries = <ThrowOnError extends boolean = false>(options: Options<ChatControllerGetSummariesData, ThrowOnError>) => (options.client ?? client).get<ChatControllerGetSummariesResponses, unknown, ThrowOnError>({ url: '/api/v1/chat/summaries/{sermonId}', ...options });
+export const chatControllerGetSummaries = <ThrowOnError extends boolean = false>(options: Options<ChatControllerGetSummariesData, ThrowOnError>) => (options.client ?? client).get<ChatControllerGetSummariesResponses, unknown, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/chat/summaries/{sermonId}',
+    ...options
+});
 
 export const sermonControllerListByPastorId = <ThrowOnError extends boolean = false>(options: Options<SermonControllerListByPastorIdData, ThrowOnError>) => (options.client ?? client).get<SermonControllerListByPastorIdResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/sermon/pastor/{pastorId}',
+    url: '/sermon/pastor/{pastorId}',
     ...options
 });
 
 export const sermonControllerGetTimeline = <ThrowOnError extends boolean = false>(options: Options<SermonControllerGetTimelineData, ThrowOnError>) => (options.client ?? client).get<SermonControllerGetTimelineResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/sermon/{id}/timeline',
+    url: '/sermon/{id}/timeline',
     ...options
 });
 
 export const sermonControllerGetSummary = <ThrowOnError extends boolean = false>(options: Options<SermonControllerGetSummaryData, ThrowOnError>) => (options.client ?? client).get<SermonControllerGetSummaryResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/sermon/{id}/summary',
+    url: '/sermon/{id}/summary',
     ...options
 });
 
 export const sermonControllerAsk = <ThrowOnError extends boolean = false>(options: Options<SermonControllerAskData, ThrowOnError>) => (options.client ?? client).get<SermonControllerAskResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/sermon/{id}/ask',
+    url: '/sermon/{id}/ask',
     ...options
 });
 
 export const sermonControllerFindOne = <ThrowOnError extends boolean = false>(options: Options<SermonControllerFindOneData, ThrowOnError>) => (options.client ?? client).get<SermonControllerFindOneResponses, SermonControllerFindOneErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/sermon/{id}',
+    url: '/sermon/{id}',
     ...options
 });
 
 export const adminSermonControllerCreateSermonByYoutubeUrl = <ThrowOnError extends boolean = false>(options: Options<AdminSermonControllerCreateSermonByYoutubeUrlData, ThrowOnError>) => (options.client ?? client).post<AdminSermonControllerCreateSermonByYoutubeUrlResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/admin/sermon/create',
+    url: '/admin/sermon/create',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -175,32 +190,32 @@ export const adminSermonControllerCreateSermonByYoutubeUrl = <ThrowOnError exten
 
 export const adminSermonJobControllerList = <ThrowOnError extends boolean = false>(options?: Options<AdminSermonJobControllerListData, ThrowOnError>) => (options?.client ?? client).get<AdminSermonJobControllerListResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/admin/sermon-job',
+    url: '/admin/sermon-job',
     ...options
 });
 
 export const adminSermonJobControllerRetry = <ThrowOnError extends boolean = false>(options: Options<AdminSermonJobControllerRetryData, ThrowOnError>) => (options.client ?? client).post<AdminSermonJobControllerRetryResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/admin/sermon-job/{id}/retry',
+    url: '/admin/sermon-job/{id}/retry',
     ...options
 });
 
 export const pastorControllerFindAll = <ThrowOnError extends boolean = false>(options?: Options<PastorControllerFindAllData, ThrowOnError>) => (options?.client ?? client).get<PastorControllerFindAllResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/pastor',
+    url: '/pastor',
     ...options
 });
 
 export const pastorControllerFindOne = <ThrowOnError extends boolean = false>(options: Options<PastorControllerFindOneData, ThrowOnError>) => (options.client ?? client).get<PastorControllerFindOneResponses, PastorControllerFindOneErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/pastor/{id}',
+    url: '/pastor/{id}',
     ...options
 });
 
 export const adminPastorControllerCreate = <ThrowOnError extends boolean = false>(options: Options<AdminPastorControllerCreateData, ThrowOnError>) => (options.client ?? client).post<AdminPastorControllerCreateResponses, unknown, ThrowOnError>({
     ...formDataBodySerializer,
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/admin/pastor',
+    url: '/admin/pastor',
     ...options,
     headers: {
         'Content-Type': null,
@@ -210,13 +225,13 @@ export const adminPastorControllerCreate = <ThrowOnError extends boolean = false
 
 export const adminYoutubeControllerGetPlaylistVideos = <ThrowOnError extends boolean = false>(options: Options<AdminYoutubeControllerGetPlaylistVideosData, ThrowOnError>) => (options.client ?? client).get<AdminYoutubeControllerGetPlaylistVideosResponses, AdminYoutubeControllerGetPlaylistVideosErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/admin/youtube/playlist/{playlistId}',
+    url: '/admin/youtube/playlist/{playlistId}',
     ...options
 });
 
 export const adminYoutubeControllerSyncPlaylist = <ThrowOnError extends boolean = false>(options: Options<AdminYoutubeControllerSyncPlaylistData, ThrowOnError>) => (options.client ?? client).post<AdminYoutubeControllerSyncPlaylistResponses, AdminYoutubeControllerSyncPlaylistErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/admin/youtube/playlist/sync',
+    url: '/admin/youtube/playlist/sync',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -226,7 +241,7 @@ export const adminYoutubeControllerSyncPlaylist = <ThrowOnError extends boolean 
 
 export const adminYoutubeControllerGetVideoDetails = <ThrowOnError extends boolean = false>(options: Options<AdminYoutubeControllerGetVideoDetailsData, ThrowOnError>) => (options.client ?? client).post<AdminYoutubeControllerGetVideoDetailsResponses, AdminYoutubeControllerGetVideoDetailsErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/admin/youtube/videos/details',
+    url: '/admin/youtube/videos/details',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -234,4 +249,4 @@ export const adminYoutubeControllerGetVideoDetails = <ThrowOnError extends boole
     }
 });
 
-export const healthControllerHealth = <ThrowOnError extends boolean = false>(options?: Options<HealthControllerHealthData, ThrowOnError>) => (options?.client ?? client).get<HealthControllerHealthResponses, unknown, ThrowOnError>({ url: '/api/v1/health', ...options });
+export const healthControllerHealth = <ThrowOnError extends boolean = false>(options?: Options<HealthControllerHealthData, ThrowOnError>) => (options?.client ?? client).get<HealthControllerHealthResponses, unknown, ThrowOnError>({ url: '/health', ...options });

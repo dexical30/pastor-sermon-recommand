@@ -18,7 +18,8 @@
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "jest --config ./test/jest-e2e.json",
-    "command": "ts-node -r tsconfig-paths/register --project tsconfig.command.json scripts/run-command.ts"
+    "command": "ts-node -r tsconfig-paths/register --project tsconfig.command.json scripts/run-command.ts",
+    "generate-swagger": "ts-node -r tsconfig-paths/register --project tsconfig.command.json scripts/generate-swagger.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",

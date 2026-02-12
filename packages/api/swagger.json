@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.0",
   "paths": {
-    "/api/v1/auth/login": {
+    "/auth/login": {
       "post": {
         "operationId": "AuthController_login",
         "parameters": [],
@@ -37,7 +37,7 @@
         ]
       }
     },
-    "/api/v1/auth/me": {
+    "/auth/me": {
       "get": {
         "operationId": "AuthController_me",
         "parameters": [],
@@ -56,7 +56,7 @@
         ]
       }
     },
-    "/api/v1/auth/refresh": {
+    "/auth/refresh": {
       "post": {
         "operationId": "AuthController_refresh",
         "parameters": [],
@@ -82,7 +82,7 @@
         ]
       }
     },
-    "/api/v1/user": {
+    "/user": {
       "get": {
         "operationId": "UserController_findAll",
         "parameters": [
@@ -131,7 +131,7 @@
         ]
       }
     },
-    "/api/v1/user/update": {
+    "/user/update": {
       "patch": {
         "operationId": "UserController_updateMe",
         "parameters": [],
@@ -170,7 +170,7 @@
         ]
       }
     },
-    "/api/v1/user/{id}": {
+    "/user/{id}": {
       "get": {
         "operationId": "UserController_findOne",
         "parameters": [
@@ -208,7 +208,7 @@
         ]
       }
     },
-    "/api/v1/admin/user": {
+    "/admin/user": {
       "post": {
         "operationId": "AdminUserController_create",
         "parameters": [],
@@ -247,7 +247,7 @@
         ]
       }
     },
-    "/api/v1/admin/user/{id}": {
+    "/admin/user/{id}": {
       "patch": {
         "operationId": "AdminUserController_update",
         "parameters": [
@@ -324,7 +324,7 @@
         ]
       }
     },
-    "/api/v1/chat/search": {
+    "/chat/search": {
       "post": {
         "operationId": "ChatController_search",
         "parameters": [],
@@ -350,13 +350,18 @@
             }
           }
         },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
         "summary": "설교 내용 시맨틱 검색",
         "tags": [
           "Chat"
         ]
       }
     },
-    "/api/v1/chat/ask": {
+    "/chat/ask": {
       "post": {
         "operationId": "ChatController_ask",
         "parameters": [],
@@ -382,13 +387,18 @@
             }
           }
         },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
         "summary": "설교 내용 기반 AI 답변 생성 (RAG)",
         "tags": [
           "Chat"
         ]
       }
     },
-    "/api/v1/chat/ask-pastor": {
+    "/chat/ask-pastor": {
       "post": {
         "operationId": "ChatController_askPastor",
         "parameters": [],
@@ -414,13 +424,18 @@
             }
           }
         },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
         "summary": "목사님 전체 설교 내용 기반 AI 답변 생성 (RAG)",
         "tags": [
           "Chat"
         ]
       }
     },
-    "/api/v1/chat/chunks": {
+    "/chat/chunks": {
       "get": {
         "operationId": "ChatController_getChunks",
         "parameters": [
@@ -446,12 +461,17 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
         "tags": [
           "Chat"
         ]
       }
     },
-    "/api/v1/chat/chunks/{id}": {
+    "/chat/chunks/{id}": {
       "get": {
         "operationId": "ChatController_getChunkById",
         "parameters": [
@@ -476,12 +496,17 @@
             }
           }
         },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
         "tags": [
           "Chat"
         ]
       }
     },
-    "/api/v1/chat/summaries/{sermonId}": {
+    "/chat/summaries/{sermonId}": {
       "get": {
         "operationId": "ChatController_getSummaries",
         "parameters": [
@@ -506,13 +531,18 @@
             }
           }
         },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
         "summary": "설교 요약 목록 조회",
         "tags": [
           "Chat"
         ]
       }
     },
-    "/api/v1/sermon/pastor/{pastorId}": {
+    "/sermon/pastor/{pastorId}": {
       "get": {
         "operationId": "SermonController_listByPastorId",
         "parameters": [
@@ -547,7 +577,7 @@
         ]
       }
     },
-    "/api/v1/sermon/{id}/timeline": {
+    "/sermon/{id}/timeline": {
       "get": {
         "operationId": "SermonController_getTimeline",
         "parameters": [
@@ -582,7 +612,7 @@
         ]
       }
     },
-    "/api/v1/sermon/{id}/summary": {
+    "/sermon/{id}/summary": {
       "get": {
         "operationId": "SermonController_getSummary",
         "parameters": [
@@ -617,7 +647,7 @@
         ]
       }
     },
-    "/api/v1/sermon/{id}/ask": {
+    "/sermon/{id}/ask": {
       "get": {
         "operationId": "SermonController_ask",
         "parameters": [
@@ -660,7 +690,7 @@
         ]
       }
     },
-    "/api/v1/sermon/{id}": {
+    "/sermon/{id}": {
       "get": {
         "operationId": "SermonController_findOne",
         "parameters": [
@@ -698,7 +728,7 @@
         ]
       }
     },
-    "/api/v1/admin/sermon/create": {
+    "/admin/sermon/create": {
       "post": {
         "operationId": "AdminSermonController_createSermonByYoutubeUrl",
         "parameters": [],
@@ -727,7 +757,7 @@
         ]
       }
     },
-    "/api/v1/admin/sermon-job": {
+    "/admin/sermon-job": {
       "get": {
         "operationId": "AdminSermonJobController_list",
         "parameters": [
@@ -776,7 +806,7 @@
         ]
       }
     },
-    "/api/v1/admin/sermon-job/{id}/retry": {
+    "/admin/sermon-job/{id}/retry": {
       "post": {
         "operationId": "AdminSermonJobController_retry",
         "parameters": [
@@ -811,7 +841,7 @@
         ]
       }
     },
-    "/api/v1/pastor": {
+    "/pastor": {
       "get": {
         "operationId": "PastorController_findAll",
         "parameters": [],
@@ -837,7 +867,7 @@
         ]
       }
     },
-    "/api/v1/pastor/{id}": {
+    "/pastor/{id}": {
       "get": {
         "operationId": "PastorController_findOne",
         "parameters": [
@@ -875,7 +905,7 @@
         ]
       }
     },
-    "/api/v1/admin/pastor": {
+    "/admin/pastor": {
       "post": {
         "operationId": "AdminPastorController_create",
         "parameters": [],
@@ -911,7 +941,7 @@
         ]
       }
     },
-    "/api/v1/admin/youtube/playlist/{playlistId}": {
+    "/admin/youtube/playlist/{playlistId}": {
       "get": {
         "operationId": "AdminYoutubeController_getPlaylistVideos",
         "parameters": [
@@ -949,7 +979,7 @@
         ]
       }
     },
-    "/api/v1/admin/youtube/playlist/sync": {
+    "/admin/youtube/playlist/sync": {
       "post": {
         "operationId": "AdminYoutubeController_syncPlaylist",
         "parameters": [],
@@ -988,7 +1018,7 @@
         ]
       }
     },
-    "/api/v1/admin/youtube/videos/details": {
+    "/admin/youtube/videos/details": {
       "post": {
         "operationId": "AdminYoutubeController_getVideoDetails",
         "parameters": [],
@@ -1027,7 +1057,7 @@
         ]
       }
     },
-    "/api/v1/health": {
+    "/health": {
       "get": {
         "operationId": "HealthController_health",
         "parameters": [],

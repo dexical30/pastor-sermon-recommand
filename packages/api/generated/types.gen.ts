@@ -617,7 +617,7 @@ export type AuthControllerLoginData = {
     body: LoginRequestDto;
     path?: never;
     query?: never;
-    url: '/api/v1/auth/login';
+    url: '/auth/login';
 };
 
 export type AuthControllerLoginResponses = {
@@ -630,7 +630,7 @@ export type AuthControllerMeData = {
     body?: never;
     path?: never;
     query?: never;
-    url: '/api/v1/auth/me';
+    url: '/auth/me';
 };
 
 export type AuthControllerMeResponses = {
@@ -644,7 +644,7 @@ export type AuthControllerRefreshData = {
     body?: never;
     path?: never;
     query?: never;
-    url: '/api/v1/auth/refresh';
+    url: '/auth/refresh';
 };
 
 export type AuthControllerRefreshResponses = {
@@ -666,7 +666,7 @@ export type UserControllerFindAllData = {
          */
         page?: number;
     };
-    url: '/api/v1/user';
+    url: '/user';
 };
 
 export type UserControllerFindAllResponses = {
@@ -679,7 +679,7 @@ export type UserControllerUpdateMeData = {
     body: UpdateUserRequestDto;
     path?: never;
     query?: never;
-    url: '/api/v1/user/update';
+    url: '/user/update';
 };
 
 export type UserControllerUpdateMeErrors = {
@@ -701,7 +701,7 @@ export type UserControllerFindOneData = {
         id: number;
     };
     query?: never;
-    url: '/api/v1/user/{id}';
+    url: '/user/{id}';
 };
 
 export type UserControllerFindOneErrors = {
@@ -721,7 +721,7 @@ export type AdminUserControllerCreateData = {
     body: AdminCreateUserRequestDto;
     path?: never;
     query?: never;
-    url: '/api/v1/admin/user';
+    url: '/admin/user';
 };
 
 export type AdminUserControllerCreateErrors = {
@@ -743,7 +743,7 @@ export type AdminUserControllerRemoveData = {
         id: number;
     };
     query?: never;
-    url: '/api/v1/admin/user/{id}';
+    url: '/admin/user/{id}';
 };
 
 export type AdminUserControllerRemoveErrors = {
@@ -768,7 +768,7 @@ export type AdminUserControllerUpdateData = {
         id: number;
     };
     query?: never;
-    url: '/api/v1/admin/user/{id}';
+    url: '/admin/user/{id}';
 };
 
 export type AdminUserControllerUpdateErrors = {
@@ -788,7 +788,7 @@ export type ChatControllerSearchData = {
     body: SearchQueryDto;
     path?: never;
     query?: never;
-    url: '/api/v1/chat/search';
+    url: '/chat/search';
 };
 
 export type ChatControllerSearchResponses = {
@@ -801,7 +801,7 @@ export type ChatControllerAskData = {
     body: AskQueryDto;
     path?: never;
     query?: never;
-    url: '/api/v1/chat/ask';
+    url: '/chat/ask';
 };
 
 export type ChatControllerAskResponses = {
@@ -814,7 +814,7 @@ export type ChatControllerAskPastorData = {
     body: AskPastorQueryDto;
     path?: never;
     query?: never;
-    url: '/api/v1/chat/ask-pastor';
+    url: '/chat/ask-pastor';
 };
 
 export type ChatControllerAskPastorResponses = {
@@ -830,7 +830,7 @@ export type ChatControllerGetChunksData = {
         limit: number;
         offset: number;
     };
-    url: '/api/v1/chat/chunks';
+    url: '/chat/chunks';
 };
 
 export type ChatControllerGetChunksResponses = {
@@ -843,7 +843,7 @@ export type ChatControllerGetChunkByIdData = {
         id: number;
     };
     query?: never;
-    url: '/api/v1/chat/chunks/{id}';
+    url: '/chat/chunks/{id}';
 };
 
 export type ChatControllerGetChunkByIdResponses = {
@@ -858,7 +858,7 @@ export type ChatControllerGetSummariesData = {
         sermonId: number;
     };
     query?: never;
-    url: '/api/v1/chat/summaries/{sermonId}';
+    url: '/chat/summaries/{sermonId}';
 };
 
 export type ChatControllerGetSummariesResponses = {
@@ -873,7 +873,7 @@ export type SermonControllerListByPastorIdData = {
         pastorId: number;
     };
     query?: never;
-    url: '/api/v1/sermon/pastor/{pastorId}';
+    url: '/sermon/pastor/{pastorId}';
 };
 
 export type SermonControllerListByPastorIdResponses = {
@@ -888,7 +888,7 @@ export type SermonControllerGetTimelineData = {
         id: number;
     };
     query?: never;
-    url: '/api/v1/sermon/{id}/timeline';
+    url: '/sermon/{id}/timeline';
 };
 
 export type SermonControllerGetTimelineResponses = {
@@ -903,7 +903,7 @@ export type SermonControllerGetSummaryData = {
         id: number;
     };
     query?: never;
-    url: '/api/v1/sermon/{id}/summary';
+    url: '/sermon/{id}/summary';
 };
 
 export type SermonControllerGetSummaryResponses = {
@@ -920,7 +920,7 @@ export type SermonControllerAskData = {
     query: {
         question: string;
     };
-    url: '/api/v1/sermon/{id}/ask';
+    url: '/sermon/{id}/ask';
 };
 
 export type SermonControllerAskResponses = {
@@ -935,7 +935,7 @@ export type SermonControllerFindOneData = {
         id: number;
     };
     query?: never;
-    url: '/api/v1/sermon/{id}';
+    url: '/sermon/{id}';
 };
 
 export type SermonControllerFindOneErrors = {
@@ -955,7 +955,7 @@ export type AdminSermonControllerCreateSermonByYoutubeUrlData = {
     body: SermonCreateRequestDto;
     path?: never;
     query?: never;
-    url: '/api/v1/admin/sermon/create';
+    url: '/admin/sermon/create';
 };
 
 export type AdminSermonControllerCreateSermonByYoutubeUrlResponses = {
@@ -978,7 +978,7 @@ export type AdminSermonJobControllerListData = {
          */
         page?: number;
     };
-    url: '/api/v1/admin/sermon-job';
+    url: '/admin/sermon-job';
 };
 
 export type AdminSermonJobControllerListResponses = {
@@ -993,7 +993,7 @@ export type AdminSermonJobControllerRetryData = {
         id: number;
     };
     query?: never;
-    url: '/api/v1/admin/sermon-job/{id}/retry';
+    url: '/admin/sermon-job/{id}/retry';
 };
 
 export type AdminSermonJobControllerRetryResponses = {
@@ -1006,7 +1006,7 @@ export type PastorControllerFindAllData = {
     body?: never;
     path?: never;
     query?: never;
-    url: '/api/v1/pastor';
+    url: '/pastor';
 };
 
 export type PastorControllerFindAllResponses = {
@@ -1021,7 +1021,7 @@ export type PastorControllerFindOneData = {
         id: number;
     };
     query?: never;
-    url: '/api/v1/pastor/{id}';
+    url: '/pastor/{id}';
 };
 
 export type PastorControllerFindOneErrors = {
@@ -1041,7 +1041,7 @@ export type AdminPastorControllerCreateData = {
     body: AdminCreatePastorRequestDto;
     path?: never;
     query?: never;
-    url: '/api/v1/admin/pastor';
+    url: '/admin/pastor';
 };
 
 export type AdminPastorControllerCreateResponses = {
@@ -1056,7 +1056,7 @@ export type AdminYoutubeControllerGetPlaylistVideosData = {
         playlistId: string;
     };
     query?: never;
-    url: '/api/v1/admin/youtube/playlist/{playlistId}';
+    url: '/admin/youtube/playlist/{playlistId}';
 };
 
 export type AdminYoutubeControllerGetPlaylistVideosErrors = {
@@ -1079,7 +1079,7 @@ export type AdminYoutubeControllerSyncPlaylistData = {
     body: PlaylistSyncRequestDto;
     path?: never;
     query?: never;
-    url: '/api/v1/admin/youtube/playlist/sync';
+    url: '/admin/youtube/playlist/sync';
 };
 
 export type AdminYoutubeControllerSyncPlaylistErrors = {
@@ -1102,7 +1102,7 @@ export type AdminYoutubeControllerGetVideoDetailsData = {
     body: VideoDetailsRequestDto;
     path?: never;
     query?: never;
-    url: '/api/v1/admin/youtube/videos/details';
+    url: '/admin/youtube/videos/details';
 };
 
 export type AdminYoutubeControllerGetVideoDetailsErrors = {
@@ -1125,7 +1125,7 @@ export type HealthControllerHealthData = {
     body?: never;
     path?: never;
     query?: never;
-    url: '/api/v1/health';
+    url: '/health';
 };
 
 export type HealthControllerHealthResponses = {
