@@ -11,7 +11,7 @@ WORKDIR /app
 COPY apps/app ./apps/app
 COPY packages ./packages
 
-COPY docker/.env.web.production ./apps/app/.env
+COPY docker/.env.app.production ./apps/app/.env
 
 # Expo web export outputs to apps/app/dist
 # 의존성은 이미 node-base에서 설치됨

@@ -14,7 +14,7 @@ const DOCKERFILES = [
     tag: "churchpastor/admin:prod",
     name: "admin",
   },
-  { file: "docker/Dockerfile.web", tag: "churchpastor/web:prod", name: "web" },
+  { file: "docker/Dockerfile.app", tag: "churchpastor/app:prod", name: "app" },
   {
     file: "docker/Dockerfile.ai-server",
     tag: "churchpastor/ai-server:prod",
@@ -80,33 +80,44 @@ if (targets.length > 0) {
   }
 }
 
-// Step 1: Build node-base if requested
-if (argv.updateBase) {
-  console.log(chalk.green("Building node-base image..."));
-  await build("docker/Dockerfile.node-base", "churchpastor/node-base:latest");
-} else {
-  console.log(
-    chalk.yellow("Skipping node-base build (use --update-base to rebuild)")
-  );
-}
+// step 0: start ci container
+await $`docker compose -f docker-compose.ci.yml up -d`;
 
-// Step 2: Build selected app images
-const filesToBuild =
-  targets.length > 0
-    ? DOCKERFILES.filter((d) => targets.includes(d.name))
-    : DOCKERFILES;
+try {
+  // Step 1: Build node-base if requested
+  if (argv.updateBase) {
+    console.log(chalk.green("Building node-base image..."));
+    await build("docker/Dockerfile.node-base", "churchpastor/node-base:latest");
+  } else {
+    console.log(
+      chalk.yellow("Skipping node-base build (use --update-base to rebuild)")
+    );
+  }
 
-if (filesToBuild.length === 0) {
-  console.log(chalk.yellow("No targets to build."));
-  process.exit(0);
-}
+  // Step 2: Build selected app images
+  const filesToBuild =
+    targets.length > 0
+      ? DOCKERFILES.filter((d) => targets.includes(d.name))
+      : DOCKERFILES;
 
-if (targets.length > 0) {
-  console.log(chalk.cyan(`Building selected targets: ${targets.join(", ")}`));
-}
+  if (filesToBuild.length === 0) {
+    console.log(chalk.yellow("No targets to build."));
+    process.exit(0);
+  }
 
-for (const { file, tag } of filesToBuild) {
-  await build(file, tag);
+  if (targets.length > 0) {
+    console.log(chalk.cyan(`Building selected targets: ${targets.join(", ")}`));
+  }
+
+  for (const { file, tag } of filesToBuild) {
+    await build(file, tag);
+  }
+} catch (error) {
+  console.error(chalk.red("Error building images:"));
+  console.error(error);
+  process.exit(1);
+} finally {
+  await $`docker compose -f docker-compose.ci.yml down`;
 }
 
 console.log(
