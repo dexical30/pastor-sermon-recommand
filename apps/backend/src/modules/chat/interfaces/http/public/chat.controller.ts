@@ -1,3 +1,4 @@
+import { ApiAuth } from "@/infra/swagger/auth-api";
 import {
   Body,
   Controller,
@@ -8,25 +9,24 @@ import {
   Query,
 } from "@nestjs/common";
 import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
-import { Public } from "@/common/auth/guard";
 import { ChatService } from "../../../application/chat.service";
 import {
+  AskPastorQueryDto,
+  AskQueryDto,
+  AskResultDto,
+  ChunkDto,
   SearchQueryDto,
   SearchResultDto,
-  ChunkDto,
-  AskQueryDto,
-  AskPastorQueryDto,
-  AskResultDto,
   SummaryResultDto,
 } from "./dto";
 
 @ApiTags("Chat")
+@ApiAuth()
 @Controller("chat")
 export class ChatController {
   constructor(private readonly chatService: ChatService) {}
 
   @Post("search")
-  @Public()
   @ApiOkResponse({ type: SearchResultDto })
   @ApiOperation({ summary: "설교 내용 시맨틱 검색" })
   search(@Body() searchQuery: SearchQueryDto): Promise<SearchResultDto> {
@@ -34,7 +34,6 @@ export class ChatController {
   }
 
   @Post("ask")
-  @Public()
   @ApiOkResponse({ type: AskResultDto })
   @ApiOperation({ summary: "설교 내용 기반 AI 답변 생성 (RAG)" })
   ask(@Body() askQuery: AskQueryDto): Promise<AskResultDto> {
@@ -42,7 +41,6 @@ export class ChatController {
   }
 
   @Post("ask-pastor")
-  @Public()
   @ApiOkResponse({ type: AskResultDto })
   @ApiOperation({ summary: "목사님 전체 설교 내용 기반 AI 답변 생성 (RAG)" })
   askPastor(@Body() askQuery: AskPastorQueryDto): Promise<AskResultDto> {
@@ -50,7 +48,6 @@ export class ChatController {
   }
 
   @Get("chunks")
-  @Public()
   @ApiOkResponse()
   getChunks(
     @Query("limit") limit?: number,
@@ -63,14 +60,12 @@ export class ChatController {
   }
 
   @Get("chunks/:id")
-  @Public()
   @ApiOkResponse({ type: ChunkDto })
   getChunkById(@Param("id", ParseIntPipe) id: number): Promise<ChunkDto> {
     return this.chatService.getChunkById(id);
   }
 
   @Get("summaries/:sermonId")
-  @Public()
   @ApiOkResponse({ type: SummaryResultDto })
   @ApiOperation({ summary: "설교 요약 목록 조회" })
   getSummaries(
