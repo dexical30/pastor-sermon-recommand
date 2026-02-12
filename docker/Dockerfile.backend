@@ -17,7 +17,7 @@ COPY apps/backend ./apps/backend
 COPY packages ./packages
 
 # 환경 변수 파일 복사 (.env.production이 반드시 존재해야 함)
-COPY apps/backend/.env.production ./apps/backend/.env
+COPY docker/.env.backend.production ./apps/backend/.env
 
 # Prisma 생성 및 빌드 (의존성은 이미 node-base에서 설치됨)
 RUN yarn workspace @packages/prisma generate
@@ -34,6 +34,8 @@ ENV NODE_ENV=production
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/apps/backend/dist ./dist
 COPY --from=builder /app/packages/prisma/prisma ./packages/prisma/prisma
+
+COPY docker/.env.backend.production ./apps/backend/.env
 
 EXPOSE 3000
 

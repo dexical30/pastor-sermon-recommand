@@ -17,7 +17,7 @@ COPY apps/admin ./apps/admin
 COPY packages ./packages
 
 # 환경 변수 파일 복사 (.env.production이 반드시 존재해야 함)
-COPY apps/admin/.env.production ./apps/admin/.env
+COPY docker/.env.admin.production ./apps/admin/.env
 
 # 빌드만 실행 (의존성은 이미 node-base에서 설치됨)
 RUN yarn workspace @apps/admin build

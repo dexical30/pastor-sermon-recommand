@@ -4,17 +4,33 @@ import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
 const DOCKERFILES = [
-  { file: "docker/Dockerfile.backend", tag: "churchpastor/backend:prod", name: "backend" },
-  { file: "docker/Dockerfile.admin", tag: "churchpastor/admin:prod", name: "admin" },
+  {
+    file: "docker/Dockerfile.backend",
+    tag: "churchpastor/backend:prod",
+    name: "backend",
+  },
+  {
+    file: "docker/Dockerfile.admin",
+    tag: "churchpastor/admin:prod",
+    name: "admin",
+  },
   { file: "docker/Dockerfile.web", tag: "churchpastor/web:prod", name: "web" },
-  { file: "docker/Dockerfile.ai-server", tag: "churchpastor/ai-server:prod", name: "ai-server" },
+  {
+    file: "docker/Dockerfile.ai-server",
+    tag: "churchpastor/ai-server:prod",
+    name: "ai-server",
+  },
 ];
 
 const VALID_TARGETS = DOCKERFILES.map((d) => d.name);
 
 async function build(dockerfile, tag) {
   console.log(chalk.blue(`Building ${tag}...`));
-  await $`docker build -f ${dockerfile} -t ${tag} . --build-arg CI=true`;
+  if (process.platform === "linux") {
+    await $`docker build -f ${dockerfile} -t ${tag} . --build-arg CI=true --add-host=host.docker.internal:host-gateway`;
+  } else {
+    await $`docker build -f ${dockerfile} -t ${tag} . --build-arg CI=true`;
+  }
 }
 
 // Parse arguments with yargs
@@ -29,7 +45,8 @@ const argv = await yargs(hideBin(process.argv))
     alias: "t",
     type: "array",
     string: true,
-    description: "Build specific targets only (can be specified multiple times)",
+    description:
+      "Build specific targets only (can be specified multiple times)",
     choices: VALID_TARGETS,
   })
   .option("help", {
@@ -41,8 +58,14 @@ const argv = await yargs(hideBin(process.argv))
   .example("$0", "Build all apps (use existing node-base)")
   .example("$0 --update-base", "Rebuild node-base, then build all apps")
   .example("$0 --target admin", "Build admin app only")
-  .example("$0 --target admin --target backend", "Build admin and backend apps only")
-  .example("$0 -t admin -t backend -u", "Rebuild node-base, then build admin and backend")
+  .example(
+    "$0 --target admin --target backend",
+    "Build admin and backend apps only"
+  )
+  .example(
+    "$0 -t admin -t backend -u",
+    "Rebuild node-base, then build admin and backend"
+  )
   .help()
   .parse();
 
@@ -62,13 +85,16 @@ if (argv.updateBase) {
   console.log(chalk.green("Building node-base image..."));
   await build("docker/Dockerfile.node-base", "churchpastor/node-base:latest");
 } else {
-  console.log(chalk.yellow("Skipping node-base build (use --update-base to rebuild)"));
+  console.log(
+    chalk.yellow("Skipping node-base build (use --update-base to rebuild)")
+  );
 }
 
 // Step 2: Build selected app images
-const filesToBuild = targets.length > 0
-  ? DOCKERFILES.filter((d) => targets.includes(d.name))
-  : DOCKERFILES;
+const filesToBuild =
+  targets.length > 0
+    ? DOCKERFILES.filter((d) => targets.includes(d.name))
+    : DOCKERFILES;
 
 if (filesToBuild.length === 0) {
   console.log(chalk.yellow("No targets to build."));
@@ -83,4 +109,6 @@ for (const { file, tag } of filesToBuild) {
   await build(file, tag);
 }
 
-console.log(chalk.green("Done. Run: docker compose -f docker-compose.prod.yml up -d"));
+console.log(
+  chalk.green("Done. Run: docker compose -f docker-compose.prod.yml up -d")
+);

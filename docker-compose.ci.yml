@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: churchpastor-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: churchpastor
+      POSTGRES_PASSWORD: churchpastor
+      POSTGRES_DB: churchpastor
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U churchpastor -d churchpastor"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7
+    container_name: churchpastor-redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  pg_data:
