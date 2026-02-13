@@ -1,11 +1,9 @@
 import { Button } from "@/components/ui/button";
-import { usersListKey } from "@/features/users/react-query/keys";
 import {
-  createAdminUserMutationOptions,
-  deleteAdminUserMutationOptions,
-  updateAdminUserMutationOptions,
-} from "@/features/users/react-query/mutation";
-import { usersListQueryOptions } from "@/features/users/react-query/query";
+  userMutations,
+  userQueries,
+  userQueryKeys,
+} from "@/entities/user";
 import type { UserResponseDto } from "@packages/api";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
@@ -25,16 +23,16 @@ import { UserTable } from "./-components/user-table";
 
 function UsersPage() {
   const queryClient = useQueryClient();
-  useQuery(usersListQueryOptions);
+  useQuery(userQueries.list());
 
   const { mutateAsync: createUser } = useMutation(
-    createAdminUserMutationOptions
+    userMutations.createAdmin()
   );
   const { mutateAsync: updateUser } = useMutation(
-    updateAdminUserMutationOptions
+    userMutations.updateAdmin()
   );
   const { mutateAsync: deleteUser } = useMutation(
-    deleteAdminUserMutationOptions
+    userMutations.removeAdmin()
   );
 
   const [search, setSearch] = useState("");
@@ -48,7 +46,7 @@ function UsersPage() {
         password: values.password,
         nickname: values.nickname,
       });
-      queryClient.invalidateQueries({ queryKey: usersListKey });
+      queryClient.invalidateQueries({ queryKey: userQueryKeys.root() });
       toast.success("사용자가 생성되었습니다.");
     } catch {
       toast.error("사용자 생성에 실패했습니다.");
@@ -58,7 +56,7 @@ function UsersPage() {
   const handleDelete = async (id: number) => {
     try {
       await deleteUser(id);
-      queryClient.invalidateQueries({ queryKey: usersListKey });
+      queryClient.invalidateQueries({ queryKey: userQueryKeys.root() });
       toast.success("사용자가 삭제되었습니다.");
     } catch {
       toast.error("사용자 삭제에 실패했습니다.");
@@ -74,7 +72,7 @@ function UsersPage() {
     if (!editTarget) return;
     try {
       await updateUser({ id: editTarget.id, nickname: values.nickname });
-      queryClient.invalidateQueries({ queryKey: usersListKey });
+      queryClient.invalidateQueries({ queryKey: userQueryKeys.root() });
       toast.success("사용자 정보가 수정되었습니다.");
     } catch {
       toast.error("사용자 수정에 실패했습니다.");

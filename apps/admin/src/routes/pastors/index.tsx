@@ -9,12 +9,12 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { pastorListWithCountsKey } from "@/features/pastor/react-query/keys";
-import { createAdminPastorMutationOptions } from "@/features/pastor/react-query/mutation";
 import {
-  pastorListWithCountsQueryOptions,
+  pastorMutations,
+  pastorQueries,
+  pastorQueryKeys,
   type PastorWithSermonCount,
-} from "@/features/pastor/react-query/query";
+} from "@/entities/pastor";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Plus, Search } from "lucide-react";
@@ -31,10 +31,10 @@ function PastorsPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { mutateAsync: createPastor } = useMutation(
-    createAdminPastorMutationOptions
+    pastorMutations.create()
   );
   const { data, isLoading, error } = useQuery(
-    pastorListWithCountsQueryOptions
+    pastorQueries.listWithCounts()
   );
 
   const filteredPastors = useMemo(() => {
@@ -51,7 +51,9 @@ function PastorsPage() {
   const handleCreate = async (values: CreatePastorFormValues) => {
     try {
       await createPastor(values);
-      queryClient.invalidateQueries({ queryKey: pastorListWithCountsKey });
+      queryClient.invalidateQueries({
+        queryKey: pastorQueryKeys.listWithCounts(),
+      });
       toast.success("목사님이 생성되었습니다.");
     } catch {
       toast.error("목사님 생성에 실패했습니다.");

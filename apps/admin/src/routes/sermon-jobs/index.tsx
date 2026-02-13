@@ -8,14 +8,14 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { sermonJobsListKey } from "@/features/sermon-job/react-query/keys";
-import { retrySermonJobMutationOptions } from "@/features/sermon-job/react-query/mutation";
 import {
-  sermonJobsListQueryOptions,
+  sermonJobMutations,
+  sermonJobQueries,
+  sermonJobQueryKeys,
   type SermonJobResponseDto,
   type SermonJobStatus,
   type SermonJobStep,
-} from "@/features/sermon-job/react-query/query";
+} from "@/entities/sermon-job";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { toast } from "sonner";
@@ -55,15 +55,15 @@ const formatDateTime = (value?: string) => {
 
 function SermonJobsPage() {
   const queryClient = useQueryClient();
-  const { data, isLoading, error } = useQuery(sermonJobsListQueryOptions);
+  const { data, isLoading, error } = useQuery(sermonJobQueries.list());
   const { mutateAsync: retryJob, isPending } = useMutation(
-    retrySermonJobMutationOptions
+    sermonJobMutations.retry()
   );
 
   const handleRetry = async (job: SermonJobResponseDto) => {
     try {
       await retryJob(job.id);
-      queryClient.invalidateQueries({ queryKey: sermonJobsListKey });
+      queryClient.invalidateQueries({ queryKey: sermonJobQueryKeys.list() });
       toast.success("작업을 다시 큐에 등록했습니다.");
     } catch {
       toast.error("작업 재등록에 실패했습니다.");

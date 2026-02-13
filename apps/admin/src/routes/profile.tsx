@@ -9,8 +9,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
-import { meQueryOptions } from "@/features/users/react-query/query";
-import { updateMyProfileMutationOptions } from "@/features/users/react-query/mutation";
+import { userMutations, userQueries } from "@/entities/user";
 import { useAuthStore } from "@/store/auth-store";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
@@ -21,9 +20,9 @@ function ProfilePage() {
   const { actions } = useAuthStore();
   const queryClient = useQueryClient();
 
-  const { data: user } = useQuery(meQueryOptions);
+  const { data: user } = useQuery(userQueries.me());
   const { mutateAsync: updateProfile, isPending } = useMutation(
-    updateMyProfileMutationOptions
+    userMutations.updateMe()
   );
 
   const [nickname, setNickname] = useState("");

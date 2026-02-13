@@ -19,14 +19,11 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { sermonAskMutationOptions } from "@/features/sermon/react-query/mutation";
 import {
-  sermonChunksQueryOptions,
-  sermonDetailQueryOptions,
-  sermonSummaryQueryOptions,
-  sermonTimelineQueryOptions,
+  sermonMutations,
+  sermonQueries,
   type ChunkListItem,
-} from "@/features/sermon/react-query/query";
+} from "@/entities/sermon";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Check, Pencil, Send, X } from "lucide-react";
@@ -64,12 +61,12 @@ function SermonDetailPage() {
     data: sermon,
     isLoading,
     error,
-  } = useQuery(sermonDetailQueryOptions(id));
-  const { data: timelineData } = useQuery(sermonTimelineQueryOptions(id));
-  const { data: summaryData } = useQuery(sermonSummaryQueryOptions(id));
-  const { data: chunkData } = useQuery(sermonChunksQueryOptions(id));
+  } = useQuery(sermonQueries.detail(id));
+  const { data: timelineData } = useQuery(sermonQueries.timeline(id));
+  const { data: summaryData } = useQuery(sermonQueries.summary(id));
+  const { data: chunkData } = useQuery(sermonQueries.chunks(id));
   const { mutateAsync: askSermon, isPending: isAsking } = useMutation(
-    sermonAskMutationOptions
+    sermonMutations.ask()
   );
 
   const [chatInput, setChatInput] = useState("");

@@ -1,0 +1,1 @@
+export { searchMutations } from "./model";

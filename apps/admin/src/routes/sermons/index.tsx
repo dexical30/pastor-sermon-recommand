@@ -15,16 +15,14 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { pastorListQueryOptions } from "@/features/pastor/react-query/query";
-import { sermonsListKey } from "@/features/sermon/react-query/keys";
+import { pastorQueries } from "@/entities/pastor";
 import {
-  createAdminSermonMutationOptions,
+  sermonMutations,
+  sermonQueries,
+  sermonQueryKeys,
   type AdminCreateSermonInput,
-} from "@/features/sermon/react-query/mutation";
-import {
-  sermonsListQueryOptions,
   type SermonWithPastor,
-} from "@/features/sermon/react-query/query";
+} from "@/entities/sermon";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useSearch } from "@tanstack/react-router";
 import { Plus, Search } from "lucide-react";
@@ -47,14 +45,14 @@ function SermonsPage() {
   const pastorId = pastorFilter === "all" ? undefined : Number(pastorFilter);
   const queryClient = useQueryClient();
   const { mutateAsync: createSermon } = useMutation(
-    createAdminSermonMutationOptions
+    sermonMutations.createByYoutubeUrl()
   );
-  const { data: pastors } = useQuery(pastorListQueryOptions);
+  const { data: pastors } = useQuery(pastorQueries.list());
   const {
     data: sermonsList,
     isLoading,
     error,
-  } = useQuery(sermonsListQueryOptions(pastorId));
+  } = useQuery(sermonQueries.list(pastorId));
 
   const pastorNameMap = useMemo(() => {
     const map = new Map<number, string>();
@@ -100,7 +98,7 @@ function SermonsPage() {
 
     try {
       await createSermon(payload);
-      queryClient.invalidateQueries({ queryKey: sermonsListKey });
+      queryClient.invalidateQueries({ queryKey: sermonQueryKeys.list() });
       toast.success("설교가 추가되었습니다.");
     } catch {
       toast.error("설교 추가에 실패했습니다.");

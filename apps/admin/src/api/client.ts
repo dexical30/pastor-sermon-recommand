@@ -16,6 +16,7 @@ client.setConfig({
     return;
   },
   baseUrl: adminConfig.apiUrl,
+  throwOnError: true,
 });
 
 export { client };

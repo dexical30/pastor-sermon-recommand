@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { meQueryOptions } from "@/features/users/react-query/query";
+import { userQueries } from "@/entities/user";
 import { useAuthStore } from "@/store/auth-store";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
@@ -18,7 +18,7 @@ import { LogOut, User } from "lucide-react";
 
 export function AppHeader() {
   const { actions } = useAuthStore();
-  const { data: user } = useQuery(meQueryOptions);
+  const { data: user } = useQuery(userQueries.me());
 
   return (
     <header className="flex h-14 shrink-0 items-center gap-2 border-b px-4">

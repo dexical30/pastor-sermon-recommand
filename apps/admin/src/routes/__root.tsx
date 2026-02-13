@@ -2,7 +2,7 @@ import { AppHeader } from "@/components/app-header";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { Toaster } from "@/components/ui/sonner";
-import { refreshOnce } from "@/features/auth/refresh";
+import { refreshOnce } from "@/shared/auth/refresh";
 import { useAuthStore } from "@/store/auth-store";
 import {
   createRootRoute,

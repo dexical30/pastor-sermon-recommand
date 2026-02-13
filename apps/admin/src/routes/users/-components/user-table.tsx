@@ -8,7 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { usersListQueryOptions } from "@/features/users/react-query/query";
+import { userQueries } from "@/entities/user";
 import { format } from "@/shared/datetime/format";
 import type { UserResponseDto } from "@packages/api";
 import { useSuspenseQuery } from "@tanstack/react-query";
@@ -27,7 +27,7 @@ export function UserTable({
   onEdit,
   onDelete,
 }: UserTableProps) {
-  const { data: users } = useSuspenseQuery(usersListQueryOptions);
+  const { data: users } = useSuspenseQuery(userQueries.list());
   const filteredUsers = users?.items?.filter((u) =>
     u.nickname.toLowerCase().includes(search.toLowerCase())
   );

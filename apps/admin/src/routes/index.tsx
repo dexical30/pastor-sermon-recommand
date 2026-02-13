@@ -16,12 +16,12 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useQuery, queryOptions } from "@tanstack/react-query";
-import { pastorListWithCountsQueryOptions } from "@/features/pastor/react-query/query";
+import { pastorQueries } from "@/entities/pastor";
 import {
-  sermonsListQueryOptions,
+  sermonQueries,
   type ChunkListResponseDto,
-} from "@/features/sermon/react-query/query";
-import { usersListQueryOptions } from "@/features/users/react-query/query";
+} from "@/entities/sermon";
+import { userQueries } from "@/entities/user";
 import { chatControllerGetChunks } from "@packages/api/sdk.gen";
 
 const chunkSummaryQueryOptions = queryOptions({
@@ -38,9 +38,9 @@ const chunkSummaryQueryOptions = queryOptions({
 });
 
 function DashboardPage() {
-  const { data: pastors } = useQuery(pastorListWithCountsQueryOptions);
-  const { data: sermons } = useQuery(sermonsListQueryOptions());
-  const { data: users } = useQuery(usersListQueryOptions);
+  const { data: pastors } = useQuery(pastorQueries.listWithCounts());
+  const { data: sermons } = useQuery(sermonQueries.list());
+  const { data: users } = useQuery(userQueries.list());
   const { data: chunkSummary } = useQuery(chunkSummaryQueryOptions);
 
   const totalPastors = pastors?.items?.length ?? 0;

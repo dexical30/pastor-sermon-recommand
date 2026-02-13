@@ -4,7 +4,7 @@ import { queryOptions } from "@tanstack/react-query";
 export const summarySermon = async (sermonId: number) => {
   const response = await chatControllerGetSummaries({
     path: {
-      sermonId: sermonId.toString(),
+      sermonId: sermonId,
     },
   });
 
@@ -13,9 +13,10 @@ export const summarySermon = async (sermonId: number) => {
   }
 
   return response.data;
-}
+};
 
-export const querySummarySermonOptions = (sermonId: number) => queryOptions({
-  queryKey: ["summary-sermon", sermonId],
-  queryFn: () => summarySermon(sermonId),
-});
+export const querySummarySermonOptions = (sermonId: number) =>
+  queryOptions({
+    queryKey: ["summary-sermon", sermonId],
+    queryFn: () => summarySermon(sermonId),
+  });

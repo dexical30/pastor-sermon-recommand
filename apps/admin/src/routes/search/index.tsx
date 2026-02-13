@@ -22,9 +22,9 @@ import {
 import { useMutation, useQuery } from "@tanstack/react-query";
 import type { ChunkDto } from "@packages/api/types.gen";
 import { sermonControllerFindOne } from "@packages/api/sdk.gen";
-import { searchSermonMutationOptions } from "@/features/search/react-query/mutation";
-import { pastorListQueryOptions } from "@/features/pastor/react-query/query";
-import type { SermonWithPastor } from "@/features/sermon/react-query/query";
+import { pastorQueries } from "@/entities/pastor";
+import type { SermonWithPastor } from "@/entities/sermon";
+import { searchMutations } from "@/entities/search";
 import { toast } from "sonner";
 
 interface SearchResultItem extends ChunkDto {
@@ -39,9 +39,9 @@ function SearchPage() {
   const [results, setResults] = useState<SearchResultItem[]>([]);
   const [searched, setSearched] = useState(false);
 
-  const { data: pastors } = useQuery(pastorListQueryOptions);
+  const { data: pastors } = useQuery(pastorQueries.list());
   const { mutateAsync: searchSermons, isPending } = useMutation(
-    searchSermonMutationOptions
+    searchMutations.searchSermon()
   );
 
   const handleSearch = async (e: React.FormEvent) => {
