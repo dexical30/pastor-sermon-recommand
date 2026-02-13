@@ -6,6 +6,7 @@ model Sermon {
   title String
   description String
   summary String?
+  allText String? @map("all_text")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

@@ -143,7 +143,7 @@ class ProcessMain:
             session.execute(
                 update(Sermon)
                 .where(Sermon.id == sermon_id)
-                .values(summary=None, updatedAt=now)
+                .values(summary=None, allText=None, updatedAt=now)
             )
 
     def _update_job(
