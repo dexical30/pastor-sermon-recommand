@@ -7,10 +7,12 @@ const DEFAULT_BASE_URL = "https://churchpastor-api.zenithmaker.com";
 client.setConfig({
   auth: async (auth: Auth) => {
     if (auth.scheme === "bearer") {
-      return getAccessToken();
-    }
+      const accessToken = await getAccessToken();
 
-    return;
+      if (accessToken) {
+        return accessToken;
+      }
+    }
   },
   baseUrl: process.env.EXPO_PUBLIC_API_URL ?? DEFAULT_BASE_URL,
 });

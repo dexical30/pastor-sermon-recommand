@@ -16,6 +16,18 @@ const ENV = {
   EAS_RUNTIME_VERSION: "1.0.0",
 };
 
+const CI_PLUGINS = [
+  [
+    "@dexical/expo-store-signing",
+    {
+      storeFile: `/opt/app-ci/credentials/androidkey/${ENV.IDENTIFIER}.jks`,
+      storePassword: ENV.ANDROID_KEYSTORE_PASSWORD,
+      keyAlias: ENV.ANDROID_KEY_ALIAS,
+      keyPassword: ENV.ANDROID_KEY_PASSWORD,
+    },
+  ],
+];
+
 module.exports = {
   expo: {
     owner: "zenithmaker",
@@ -69,15 +81,7 @@ module.exports = {
           launchMode: "most-recent",
         },
       ],
-      [
-        "@dexical/expo-store-signing",
-        {
-          storeFile: `/opt/app-ci/credentials/androidkey/${ENV.IDENTIFIER}.jks`,
-          storePassword: ENV.ANDROID_KEYSTORE_PASSWORD,
-          keyAlias: ENV.ANDROID_KEY_ALIAS,
-          keyPassword: ENV.ANDROID_KEY_PASSWORD,
-        },
-      ],
+      ...(process.env.NODE_ENV === "production" ? CI_PLUGINS : []),
     ],
     experiments: {
       reactCompiler: true,

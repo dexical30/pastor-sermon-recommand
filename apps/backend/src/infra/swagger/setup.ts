@@ -1,6 +1,5 @@
 import { INestApplication } from "@nestjs/common";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
-import fs from "fs";
 import { ACCESS_TOKEN_NAME } from "./auth-api";
 
 export const swaggerConfig = new DocumentBuilder()
@@ -23,6 +22,4 @@ export const setupSwagger = (app: INestApplication) => {
   const documentFactory = () => SwaggerModule.createDocument(app, config);
 
   SwaggerModule.setup("docs", app, documentFactory);
-
-  fs.writeFileSync("./swagger.json", JSON.stringify(document, null, 2));
 };

@@ -1,5 +1,6 @@
+import Input from "@/src/components/ui/Input";
 import { loginIdPW } from "@/src/features/auth/login";
-import type { LoginScreenProps } from "./navigation-types";
+import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import {
   ActivityIndicator,
@@ -7,43 +8,46 @@ import {
   KeyboardAvoidingView,
   Platform,
   Pressable,
-  SafeAreaView,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import type { LoginScreenProps } from "./navigation-types";
 
 export default function LoginScreen({ navigation }: LoginScreenProps) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const handleLogin = async () => {
-    if (!username.trim() || !password.trim()) {
-      setErrorMessage("아이디와 비밀번호를 모두 입력해주세요.");
-      return;
-    }
+  const {
+    mutate: login,
+    isPending,
+    error,
+  } = useMutation({
+    mutationFn: async ({
+      username,
+      password,
+    }: {
+      username: string;
+      password: string;
+    }) => {
+      if (!username.trim() || !password.trim()) {
+        throw new Error("아이디와 비밀번호를 모두 입력해주세요.");
+      }
 
-    try {
-      setLoading(true);
-      setErrorMessage(null);
-
-      await loginIdPW(username.trim(), password);
-
+      return await loginIdPW(username, password);
+    },
+    onSuccess: () => {
       Alert.alert("로그인 성공", "안녕하세요!");
       navigation.getParent()?.navigate("pastor", {
         screen: "detail",
         params: { pastorId: 1 },
       });
-    } catch (error) {
-      console.error(error);
-      setErrorMessage("아이디 또는 비밀번호가 올바르지 않습니다.");
-    } finally {
-      setLoading(false);
-    }
-  };
+    },
+    onError: (error) => {
+      Alert.alert("로그인 실패", error.message);
+    },
+  });
 
   return (
     <SafeAreaView style={styles.container}>
@@ -56,7 +60,7 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
           <Text style={styles.subtitle}>아이디/비밀번호로 로그인하세요.</Text>
 
           <View style={styles.form}>
-            <TextInput
+            <Input
               autoCapitalize="none"
               autoCorrect={false}
               onChangeText={setUsername}
@@ -64,7 +68,7 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
               style={styles.input}
               value={username}
             />
-            <TextInput
+            <Input
               onChangeText={setPassword}
               placeholder="비밀번호"
               secureTextEntry
@@ -72,18 +76,18 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
               value={password}
             />
 
-            {errorMessage && <Text style={styles.error}>{errorMessage}</Text>}
+            {error && <Text style={styles.error}>{error.message}</Text>}
 
             <Pressable
-              disabled={loading}
-              onPress={handleLogin}
+              disabled={isPending}
+              onPress={() => login({ username, password })}
               style={({ pressed }) => [
                 styles.button,
                 pressed && styles.buttonPressed,
-                loading && styles.buttonDisabled,
+                isPending && styles.buttonDisabled,
               ]}
             >
-              {loading ? (
+              {isPending ? (
                 <ActivityIndicator color="#ffffff" />
               ) : (
                 <Text style={styles.buttonText}>로그인</Text>
