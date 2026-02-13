@@ -26,6 +26,14 @@ async function bootstrap() {
       origin: devOrigins,
       credentials: true,
     });
+  } else {
+    app.enableCors({
+      origin: [
+        "https://churchpastor.zenithmaker.com",
+        "https://churchpastor-admin.zenithmaker.com",
+      ],
+      credentials: true,
+    });
   }
 
   setupSwagger(app);
