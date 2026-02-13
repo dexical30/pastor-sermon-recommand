@@ -10,7 +10,7 @@ import { useCallback, useState } from "react";
 import { FlatList, Modal, Pressable, ScrollView, View } from "react-native";
 import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 import { StyleSheet } from "react-native-unistyles";
-import { TalkScreenProps } from "./navigation-types";
+import { TalkScreenProps } from "../navigation-types";
 
 interface Message {
   id: string;

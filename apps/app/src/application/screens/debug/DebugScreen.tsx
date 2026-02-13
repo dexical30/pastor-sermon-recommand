@@ -9,7 +9,7 @@ type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 interface NavigationItem {
   id: string;
   title: string;
-  category: "auth" | "pastor";
+  category: "auth" | "home";
   screen: string;
   params?: Record<string, any>;
 }
@@ -18,10 +18,10 @@ const navigationItems: NavigationItem[] = [
   // Auth Screens
   { id: "auth-login", title: "Login", category: "auth", screen: "login" },
   { id: "auth-signup", title: "Signup", category: "auth", screen: "signup" },
-  // Pastor Screens
-  { id: "pastor-home", title: "Home", category: "pastor", screen: "home" },
-  { id: "pastor-detail", title: "Detail", category: "pastor", screen: "detail", params: { pastorId: 1 } },
-  { id: "pastor-talk", title: "Talk", category: "pastor", screen: "talk", params: { sermonId: 1 } },
+  // Home Screens
+  { id: "home-home", title: "Home Tab", category: "home", screen: "tabs", params: { screen: "home" } },
+  { id: "home-detail", title: "Detail", category: "home", screen: "detail", params: { pastorId: 1 } },
+  { id: "home-talk", title: "Talk", category: "home", screen: "talk", params: { pastorId: 1 } },
 ];
 
 export default function DebugScreen() {
@@ -32,8 +32,8 @@ export default function DebugScreen() {
       const params: any = item.params || undefined;
       if (item.category === "auth") {
         navigation.navigate("auth", { screen: item.screen as any, params });
-      } else if (item.category === "pastor") {
-        navigation.navigate("pastor", { screen: item.screen as any, params });
+      } else if (item.category === "home") {
+        navigation.navigate("home", { screen: item.screen as any, params });
       }
     },
     [navigation]
@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
     borderLeftWidth: 4,
     borderLeftColor: "#007AFF",
   },
-  pastor: {
+  home: {
     borderLeftWidth: 4,
     borderLeftColor: "#34C759",
   },

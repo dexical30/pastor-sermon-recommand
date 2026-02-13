@@ -3,7 +3,7 @@ import Box from "@/src/components/ui/Box";
 import Button from "@/src/components/ui/Button";
 import Text from "@/src/components/ui/Text";
 import { sermonQueries } from "@/src/entities/sermon";
-import { SermonDetailScreenProps } from "@/src/screens/pastor/navigation-types";
+import { SermonDetailScreenProps } from "../navigation-types";
 import { useQuery } from "@tanstack/react-query";
 import { LinearGradient } from "expo-linear-gradient";
 import { useMemo, useState } from "react";

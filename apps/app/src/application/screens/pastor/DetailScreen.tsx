@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { SermonResponseDto } from "@packages/api";
 import { pastorQueries } from "@/src/entities/pastor";
-import { DetailScreenProps } from "@/src/screens/pastor/navigation-types";
+import { DetailScreenProps } from "../navigation-types";
 import { Image } from "expo-image";
 import { ScrollView, View } from "react-native";
 

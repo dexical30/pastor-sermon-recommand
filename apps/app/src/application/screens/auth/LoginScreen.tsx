@@ -12,9 +12,9 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
     ...loginIDPWMutationOptions,
     onSuccess: () => {
       Alert.alert("로그인 성공", "안녕하세요!");
-      navigation.getParent()?.navigate("pastor", {
-        screen: "user",
-        params: { pastorId: 1 },
+      navigation.getParent()?.navigate("home", {
+        screen: "tabs",
+        params: { screen: "home" },
       });
     },
     onError: (mutationError) => {
