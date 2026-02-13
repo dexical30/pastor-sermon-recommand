@@ -1,8 +1,6 @@
-# Admin App (Church Pastor Admin) – Agent Skill
-
-Church Pastor Mono의 **admin** 앱은 설교·목사·사용자·설교 작업을 관리하는 React 웹 관리자 클라이언트입니다.  
-도메인 로직은 **entities**에만 두고, **features**는 인증(auth) 등 앱 전용 플로우만 유지합니다.
-
+---
+name: feature sliced design 적용하는방법
+description: 기능, 페이지를 추가할때 꼭 참고해야합니다
 ---
 
 ## 1. 디렉터리 구조
@@ -73,14 +71,14 @@ entities/{domain}/
 
 ### 2.2 규칙
 
-| 파일 | 역할 |
-|------|------|
-| **queryKeys** | `root()`, `list()`, `detail(id)` 등 쿼리 키 배열 반환. 무효화 시 `queryKey: entityQueryKeys.root()` 또는 `list()` 사용. |
-| **queries** | `queryOptions()` 반환 객체. 예: `list()`, `listWithCounts()`, `detail(id)`. |
-| **mutation** | `mutationOptions()` 반환 객체. 예: `create()`, `retry()`, `updateMe()`. 메서드는 인자 없이 호출하고, `mutationFn` 인자는 `useMutation` 사용처에서 전달. |
-| **types** | DTO·입력 타입 정의 또는 `@packages/api/types.gen` re-export. |
-| **model/index** | `entityQueryKeys`, `entityQueries`, `entityMutations`, 타입들을 named export. |
-| **entity index** | model에서 공개할 것만 re-export. |
+| 파일             | 역할                                                                                                                                                    |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **queryKeys**    | `root()`, `list()`, `detail(id)` 등 쿼리 키 배열 반환. 무효화 시 `queryKey: entityQueryKeys.root()` 또는 `list()` 사용.                                 |
+| **queries**      | `queryOptions()` 반환 객체. 예: `list()`, `listWithCounts()`, `detail(id)`.                                                                             |
+| **mutation**     | `mutationOptions()` 반환 객체. 예: `create()`, `retry()`, `updateMe()`. 메서드는 인자 없이 호출하고, `mutationFn` 인자는 `useMutation` 사용처에서 전달. |
+| **types**        | DTO·입력 타입 정의 또는 `@packages/api/types.gen` re-export.                                                                                            |
+| **model/index**  | `entityQueryKeys`, `entityQueries`, `entityMutations`, 타입들을 named export.                                                                           |
+| **entity index** | model에서 공개할 것만 re-export.                                                                                                                        |
 
 ### 2.3 사용 예시 (routes/컴포넌트)
 
@@ -108,13 +106,13 @@ queryClient.invalidateQueries({ queryKey: sermonJobQueryKeys.list() });
 
 ## 3. 도메인별 Entity 요약
 
-| Entity | queryKeys | queries | mutations | 비고 |
-|--------|-----------|---------|-----------|------|
-| **pastor** | root, list, listWithCounts | list, listWithCounts | create | `fetchPastors` export (sermon에서 사용) |
-| **sermon** | list, detail, timeline, summary, chunks | 동일 이름 메서드 | ask, createByYoutubeUrl | pastor의 `fetchPastors` 의존 |
-| **sermon-job** | root, list | list | retry | list 옵션 고정 (page/limit) |
-| **user** | root, list, me, detail | me, list, detail | createAdmin, updateAdmin, removeAdmin, updateMe | auth(me) 포함 |
-| **search** | 없음 | 없음 | searchSermon | 검색 전용 뮤테이션만 |
+| Entity         | queryKeys                               | queries              | mutations                                       | 비고                                    |
+| -------------- | --------------------------------------- | -------------------- | ----------------------------------------------- | --------------------------------------- |
+| **pastor**     | root, list, listWithCounts              | list, listWithCounts | create                                          | `fetchPastors` export (sermon에서 사용) |
+| **sermon**     | list, detail, timeline, summary, chunks | 동일 이름 메서드     | ask, createByYoutubeUrl                         | pastor의 `fetchPastors` 의존            |
+| **sermon-job** | root, list                              | list                 | retry                                           | list 옵션 고정 (page/limit)             |
+| **user**       | root, list, me, detail                  | me, list, detail     | createAdmin, updateAdmin, removeAdmin, updateMe | auth(me) 포함                           |
+| **search**     | 없음                                    | 없음                 | searchSermon                                    | 검색 전용 뮤테이션만                    |
 
 ---
 
@@ -172,13 +170,13 @@ features/{feature-name}/          # 예: auth/login
 └── index.ts                      # feature 공개 API (외부는 여기서만 import)
 ```
 
-| 세그먼트 | 역할 | 의존 |
-|----------|------|------|
-| **api** | API 호출 함수만 (예: `loginIdPW`). **반드시 `@packages/api`(sdk.gen 등)를 통해서만 호출.** store/전역 설정 사용 가능. | shared, **@packages/api** |
-| **lib** | 해당 feature 전용 zod 스키마, 타입, 헬퍼. | shared |
-| **model** | mutationOptions / queryOptions, 비즈니스 로직. api·lib 참조 가능. | api, lib, shared |
-| **ui** | 순수 UI. `onSubmit`, `error`, `isPending` 등 props로 동작. **직접 api/model 호출 금지.** | shared UI, lib 타입만 |
-| **index** | 외부에 노출할 ui, model, 타입만 re-export. |
+| 세그먼트  | 역할                                                                                                                  | 의존                      |
+| --------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| **api**   | API 호출 함수만 (예: `loginIdPW`). **반드시 `@packages/api`(sdk.gen 등)를 통해서만 호출.** store/전역 설정 사용 가능. | shared, **@packages/api** |
+| **lib**   | 해당 feature 전용 zod 스키마, 타입, 헬퍼.                                                                             | shared                    |
+| **model** | mutationOptions / queryOptions, 비즈니스 로직. api·lib 참조 가능.                                                     | api, lib, shared          |
+| **ui**    | 순수 UI. `onSubmit`, `error`, `isPending` 등 props로 동작. **직접 api/model 호출 금지.**                              | shared UI, lib 타입만     |
+| **index** | 외부에 노출할 ui, model, 타입만 re-export.                                                                            |
 
 - **페이지/라우트**는 `@/features/auth/login` 처럼 **feature index**에서만 import하고, model(뮤테이션 등)과 ui를 연결합니다.
 - **API 호출**: 백엔드 통신은 **`@packages/api`만 사용**한다. `sdk.gen`(생성된 API 클라이언트), `types.gen`(타입)을 쓰고, feature의 api 세그먼트에서 이 패키지를 import해 래퍼 함수를 두는 형태로 작성한다. 직접 `fetch`/`axios` 호출은 하지 않는다.
