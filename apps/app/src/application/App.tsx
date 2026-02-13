@@ -1,5 +1,5 @@
 import "@components/unistyle/configure";
-import "./api/client";
+import "@shared/api/client";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import Router from "./screens/Router";
 

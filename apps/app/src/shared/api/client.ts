@@ -1,6 +1,6 @@
 import type { Auth } from "@packages/api/client";
 import { client } from "@packages/api/client.gen";
-import { getAccessToken } from "../features/auth/storage";
+import { getAccessToken } from "@shared/auth/storage";
 
 const DEFAULT_BASE_URL = "https://churchpastor-api.zenithmaker.com/api/v1";
 

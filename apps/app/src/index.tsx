@@ -1,6 +1,6 @@
 import { registerRootComponent } from "expo";
-import App from "./App";
-import constants from "./constants/constnats";
+import App from "./application/App";
+import constants from "./shared/constants/constnats";
 
 let AppEntryPoint = App;
 

@@ -1,5 +1,5 @@
 import { authControllerLogin } from "@packages/api/sdk.gen";
-import { setAccessToken } from "../../storage";
+import { setAccessToken } from "@shared/auth/storage";
 
 export const loginIdPW = async (username: string, password: string) => {
   const { data } = await authControllerLogin({
