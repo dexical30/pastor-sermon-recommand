@@ -1,7 +1,7 @@
 import { SermonResponseDto } from "@packages/api";
 import Box from "@/src/components/ui/Box";
 import Text from "@/src/components/ui/Text";
-import { querySermonListByPastorIdOptions } from "@/src/features/sermon/qeury";
+import { sermonQueries } from "@/src/entities/sermon";
 import { useQuery } from "@tanstack/react-query";
 import { FlatList, FlatListProps, Pressable, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
@@ -14,7 +14,7 @@ interface SermonListProps extends Omit<FlatListProps<SermonResponseDto>, "data" 
 const SermonList = ({ pastorId, onItemPress, ...props }: SermonListProps) => {
 
   const { data: sermons } = useQuery({
-    ...querySermonListByPastorIdOptions(pastorId),
+    ...sermonQueries.list(pastorId),
   });
 
   if (!sermons?.data?.items || sermons.data.items.length === 0) {

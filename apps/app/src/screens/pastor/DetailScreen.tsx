@@ -4,7 +4,7 @@ import Text from "@/src/components/ui/Text";
 import { useQuery } from "@tanstack/react-query";
 
 import { SermonResponseDto } from "@packages/api";
-import { queryPastorDetailOptions } from "@/src/features/pastor/pastor-detail";
+import { pastorQueries } from "@/src/entities/pastor";
 import { DetailScreenProps } from "@/src/screens/pastor/navigation-types";
 import { Image } from "expo-image";
 import { ScrollView, View } from "react-native";
@@ -18,7 +18,7 @@ export default function DetailScreen({ route, navigation }: DetailScreenProps) {
   const { pastorId } = route.params;
 
   const { data: pastor } = useQuery({
-    ...queryPastorDetailOptions(pastorId),
+    ...pastorQueries.detail(pastorId),
   });
 
   const handleSermonPress = (sermon: SermonResponseDto) => {

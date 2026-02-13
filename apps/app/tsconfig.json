@@ -4,11 +4,28 @@
     "strict": true,
     "strictNullChecks": true,
     "paths": {
-      "@/*": ["./*"],
-      "@components/*": ["./src/components/*"],
-      "@ui": ["./src/components/ui/index.ts"],
-      "@ui/*": ["./src/components/ui/*"]
+      "@/*": [
+        "./*"
+      ],
+      "@components/*": [
+        "./src/components/*"
+      ],
+      "@ui": [
+        "./src/components/ui/index.ts"
+      ],
+      "@ui/*": [
+        "./src/components/ui/*"
+      ],
+      "@entities/*": [
+        "./src/entities/*"
+      ],
+      "@features/*": [
+        "./src/features/*"
+      ]
     }
   },
-  "include": ["**/*.ts", "**/*.tsx"]
+  "include": [
+    "**/*.ts",
+    "**/*.tsx"
+  ]
 }
