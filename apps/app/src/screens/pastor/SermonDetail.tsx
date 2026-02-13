@@ -2,7 +2,7 @@ import BaseLayout from "@/src/components/layout/BaseLayout";
 import Box from "@/src/components/ui/Box";
 import Button from "@/src/components/ui/Button";
 import Text from "@/src/components/ui/Text";
-import { querySermonDetailOptions } from "@/src/features/sermon/qeury";
+import { sermonQueries } from "@/src/entities/sermon";
 import { SermonDetailScreenProps } from "@/src/screens/pastor/navigation-types";
 import { useQuery } from "@tanstack/react-query";
 import { LinearGradient } from "expo-linear-gradient";
@@ -23,7 +23,7 @@ export default function SermonDetail({ route, navigation }: SermonDetailProps) {
   const [activeTab, setActiveTab] = useState<TabType>("summary");
 
   const { data: sermon } = useQuery({
-    ...querySermonDetailOptions(sermonId),
+    ...sermonQueries.detail(sermonId),
   });
 
   const sermonData = sermon?.data;

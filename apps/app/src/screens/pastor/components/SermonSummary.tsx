@@ -1,15 +1,15 @@
 
 
 
-import { SummaryDto } from "@packages/api";
+import { SummaryItemDto } from "@packages/api";
 import Box from "@/src/components/ui/Box";
 import Text from "@/src/components/ui/Text";
-import { querySermonSummaryOptions } from "@/src/features/sermon/qeury";
+import { sermonQueries } from "@/src/entities/sermon";
 import { useQuery } from "@tanstack/react-query";
 import { FlatListProps } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
-interface SermonSummaryProps extends Omit<FlatListProps<SummaryDto>, "data" | "renderItem" | "keyExtractor"> {
+interface SermonSummaryProps extends Omit<FlatListProps<SummaryItemDto>, "data" | "renderItem" | "keyExtractor"> {
   sermonId: number
 }
 
@@ -17,7 +17,7 @@ const SermonSummary = ({ sermonId, ...props }: SermonSummaryProps) => {
 
 
   const { data: summaries } = useQuery({
-    ...querySermonSummaryOptions(sermonId),
+    ...sermonQueries.summary(sermonId),
   });
 
   
@@ -28,12 +28,11 @@ const SermonSummary = ({ sermonId, ...props }: SermonSummaryProps) => {
   return (
     <SummaryItem 
       item={summary}
-      index={0}
     />
   )
 }
 
-const SummaryItem = ({ item, index }: { item: SummaryDto; index: number }) => {
+const SummaryItem = ({ item }: { item: SummaryItemDto }) => {
   return (
     <Box style={itemStyles.container}>
       <Box style={itemStyles.content}>

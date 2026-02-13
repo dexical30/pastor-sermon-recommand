@@ -1,42 +1,15 @@
-import Input from "@/src/components/ui/Input";
-import { loginIdPW } from "@/src/features/auth/login";
+import { IDPWLoginForm, loginIDPWMutationOptions } from "@/src/features/auth/login";
+import Box from "@ui/Box";
+import Text from "@ui/Text";
 import { useMutation } from "@tanstack/react-query";
-import { useState } from "react";
-import {
-  ActivityIndicator,
-  Alert,
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { Alert, KeyboardAvoidingView, Platform, Pressable } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { StyleSheet } from "react-native-unistyles";
 import type { LoginScreenProps } from "./navigation-types";
 
 export default function LoginScreen({ navigation }: LoginScreenProps) {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-
-  const {
-    mutate: login,
-    isPending,
-    error,
-  } = useMutation({
-    mutationFn: async ({
-      username,
-      password,
-    }: {
-      username: string;
-      password: string;
-    }) => {
-      if (!username.trim() || !password.trim()) {
-        throw new Error("아이디와 비밀번호를 모두 입력해주세요.");
-      }
-
-      return await loginIdPW(username, password);
-    },
+  const { mutate: login, isPending, error } = useMutation({
+    ...loginIDPWMutationOptions,
     onSuccess: () => {
       Alert.alert("로그인 성공", "안녕하세요!");
       navigation.getParent()?.navigate("pastor", {
@@ -44,8 +17,8 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
         params: { pastorId: 1 },
       });
     },
-    onError: (error) => {
-      Alert.alert("로그인 실패", error.message);
+    onError: (mutationError) => {
+      Alert.alert("로그인 실패", mutationError.message);
     },
   });
 
@@ -55,50 +28,20 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
         behavior={Platform.OS === "ios" ? "padding" : undefined}
         style={styles.keyboardContainer}
       >
-        <View style={styles.content}>
+        <Box style={styles.content}>
           <Text style={styles.title}>로그인</Text>
           <Text style={styles.subtitle}>아이디/비밀번호로 로그인하세요.</Text>
 
-          <View style={styles.form}>
-            <Input
-              autoCapitalize="none"
-              autoCorrect={false}
-              onChangeText={setUsername}
-              placeholder="아이디"
-              style={styles.input}
-              value={username}
-            />
-            <Input
-              onChangeText={setPassword}
-              placeholder="비밀번호"
-              secureTextEntry
-              style={styles.input}
-              value={password}
-            />
-
-            {error && <Text style={styles.error}>{error.message}</Text>}
-
-            <Pressable
-              disabled={isPending}
-              onPress={() => login({ username, password })}
-              style={({ pressed }) => [
-                styles.button,
-                pressed && styles.buttonPressed,
-                isPending && styles.buttonDisabled,
-              ]}
-            >
-              {isPending ? (
-                <ActivityIndicator color="#ffffff" />
-              ) : (
-                <Text style={styles.buttonText}>로그인</Text>
-              )}
-            </Pressable>
-          </View>
+          <IDPWLoginForm
+            onSubmit={(values) => login(values)}
+            error={error?.message ?? null}
+            isPending={isPending}
+          />
 
           <Pressable onPress={() => navigation.navigate("signup")}>
             <Text style={styles.link}>회원가입 하러가기</Text>
           </Pressable>
-        </View>
+        </Box>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -126,39 +69,6 @@ const styles = StyleSheet.create({
     color: "#666",
     fontSize: 14,
     marginBottom: 12,
-  },
-  form: {
-    gap: 12,
-  },
-  input: {
-    borderColor: "#ddd",
-    borderRadius: 10,
-    borderWidth: 1,
-    fontSize: 16,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-  },
-  button: {
-    alignItems: "center",
-    backgroundColor: "#111",
-    borderRadius: 10,
-    minHeight: 48,
-    justifyContent: "center",
-  },
-  buttonPressed: {
-    opacity: 0.9,
-  },
-  buttonDisabled: {
-    opacity: 0.6,
-  },
-  buttonText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "600",
-  },
-  error: {
-    color: "#cc0000",
-    fontSize: 13,
   },
   link: {
     color: "#2563eb",

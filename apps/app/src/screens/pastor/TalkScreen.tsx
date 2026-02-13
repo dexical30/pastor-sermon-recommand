@@ -4,7 +4,7 @@ import BaseLayout from "@/src/components/layout/BaseLayout";
 import Box from "@/src/components/ui/Box";
 import Button from "@/src/components/ui/Button";
 import Text from "@/src/components/ui/Text";
-import { askPastor } from "@/src/features/pastor/ask-sermon";
+import { chatMutations } from "@/src/entities/chat";
 import { useMutation } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import { FlatList, Modal, Pressable, ScrollView, View } from "react-native";
@@ -22,9 +22,7 @@ interface Message {
 export default function TalkScreen({ navigation, route }: TalkScreenProps) {
   const { pastorId } = route.params;
 
-  const { mutate: askSermonMutation, isPending } = useMutation({
-    mutationFn: (question: string) => askPastor(pastorId, question),
-  })
+  const { mutate: askSermonMutation, isPending } = useMutation(chatMutations.askPastor(pastorId));
 
   const [inputText, setInputText] = useState("");
   const [messages, setMessages] = useState<Message[]>([
