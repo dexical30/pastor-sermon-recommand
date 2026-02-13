@@ -9,22 +9,48 @@ Church Pastor Mono의 **admin** 앱은 설교·목사·사용자·설교 작업�
 
 ```
 apps/admin/src/
-├── components/          # 공통 UI (header, sidebar, theme 등)
-├── entities/             # 도메인 모델·쿼리·뮤테이션 (공통 패턴)
+├── application/         # 앱 조합·라우팅·전역 상태
+│   ├── routes/          # TanStack Router 페이지
+│   ├── providers/       # ThemeProvider 등
+│   └── store/           # zustand 등 전역 상태 (auth-store)
+├── components/          # 공통 UI + hooks, lib
+│   ├── ui/              # shadcn/ui 컴포넌트
+│   ├── hooks/           # use-mobile 등
+│   └── lib/             # cn (utils) 등
+├── entities/            # 도메인 모델·쿼리·뮤테이션 (공통 패턴)
 │   ├── pastor/
 │   ├── sermon/
 │   ├── sermon-job/
 │   ├── user/
 │   └── search/
-├── features/             # 앱 전용 플로우 (auth만 사용)
+├── features/            # 앱 전용 플로우 (auth만 사용)
 │   └── auth/
-├── routes/               # TanStack Router 페이지
-├── shared/               # 유틸·상수 (pagination 등)
-└── store/                # 전역 상태 (auth 등)
+└── shared/              # 앱 공용 인프라
+    ├── api/             # API 클라이언트 설정 (client.ts)
+    ├── config/          # env 기반 설정
+    ├── auth/            # refresh 등
+    ├── pagination/
+    └── datetime/
 ```
 
 - **도메인 데이터/API 연동**: `@/entities/*` 만 사용한다.
 - **인증 로직·UI**: `@/features/auth/*` 에서 처리한다.
+
+### 1.1 다음 작업자를 위한 규칙
+
+- **shared/**  
+  API 클라이언트·설정 등 앱 공용 인프라는 `@/shared/*` 만 사용한다. 백엔드 호출은 `@packages/api`만 쓴다(8.1 참고).
+
+- **components/**  
+  공통 UI와 `hooks/`, `lib/`(utils, cn)는 여기만 둔다. shadcn/ui는 `components/ui`에 추가한다.  
+  **Alias**: `@components` 로 `src/components` 를 가리킨다. (`@components/ui/button`, `@components/lib/utils`, `@components/hooks/use-mobile`)
+
+- **application/**  
+  라우팅(`routes`), 프로바이더(`providers`), 전역 상태(`store`)는 `@/application/*` 에서만 import한다.  
+  Vite: `routesDirectory`는 `src/application/routes` 이다.
+
+- **shadcn**  
+  새 컴포넌트 추가 시 `components.json`의 aliases(`@components`, `@components/lib/utils`, `@components/hooks` 등)를 사용한다.
 
 ---
 
