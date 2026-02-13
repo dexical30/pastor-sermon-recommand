@@ -12,19 +12,12 @@
     "lint": "turbo run lint",
     "test": "turbo run test",
     "test:e2e": "turbo run test:e2e",
-    "prisma:generate": "turbo run prisma:generate",
-    "prisma:migrate": "turbo run prisma:migrate",
-    "prisma:seed": "turbo run prisma:seed",
-    "apigen": "turbo run apigen",
-    "app": "yarn workspace @apps/app",
-    "backend": "yarn workspace @apps/backend",
-    "admin": "yarn workspace admin",
-    "prisma": "yarn workspace @packages/prisma",
     "docker:dev": "docker compose -f docker-compose.dev.yml",
     "docker:prod": "docker compose -f docker-compose.prod.yml",
     "build:images": "yarn dlx zx scripts/build_image.mjs",
     "cloudflare": "cloudflared tunnel run macbook",
-    "deploy:app": "yarn app deploy"
+    "deploy:app": "yarn app deploy",
+    "update:api": "./packages/api/update-swagger.sh && yarn workspace @packages/api apigen"
   },
   "devDependencies": {
     "turbo": "^2.3.0",
