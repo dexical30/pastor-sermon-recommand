@@ -7,7 +7,9 @@ from typing import Iterable, List
 import whisper
 
 from .database import create_session_factory, session_scope
-from .models import SermonTimeline
+from sqlalchemy import update
+
+from .models import Sermon, SermonTimeline
 
 
 @dataclass
@@ -45,6 +47,7 @@ class ProcessOpenaiWhisper:
         """
         created_count = 0
         now = datetime.datetime.utcnow()
+        merged_texts: list[str] = []
         with session_scope(self.session_factory) as session:
             for segment in segments:
                 start_ms = int(segment.get("start", 0) * 1000)
@@ -52,6 +55,7 @@ class ProcessOpenaiWhisper:
                 text = (segment.get("text") or "").strip()
                 if not text:
                     continue
+                merged_texts.append(text)
                 timeline = SermonTimeline(
                     sermonId=self.options.sermon_id,
                     startAt=start_ms,
@@ -62,4 +66,12 @@ class ProcessOpenaiWhisper:
                 )
                 session.add(timeline)
                 created_count += 1
+
+            all_text = " ".join(merged_texts).strip() or None
+            session.execute(
+                update(Sermon)
+                .where(Sermon.id == self.options.sermon_id)
+                .values(allText=all_text, updatedAt=now)
+            )
+
         return created_count
