@@ -6,6 +6,7 @@ import { PastorStackParamList } from "./navigation-types";
 import SermonDetail from "./SermonDetail";
 import TalkScreen from "./TalkScreen";
 import TalkSermonScreen from "./TalkSermonScreen";
+import UserScreen from "./UserScreen";
 
 const Stack = createNativeStackNavigator<PastorStackParamList>();
 
@@ -13,6 +14,13 @@ export default function PastorRouter() {
   return (
     <Stack.Navigator>
       <Stack.Screen name="home" component={HomeScreen} />
+      <Stack.Screen
+        name="user"
+        component={UserScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
       <Stack.Screen name="detail" component={DetailScreen} options={{
         headerShown: false,
       }} />

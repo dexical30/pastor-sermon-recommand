@@ -26,7 +26,7 @@ export default function Router() {
           routes: [
             {
               name: "pastor",
-              params: { screen: "detail", params: { pastorId: 1 } },
+              params: { screen: "user", params: { pastorId: 1 } },
             },
           ],
         });

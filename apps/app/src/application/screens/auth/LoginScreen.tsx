@@ -13,7 +13,7 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
     onSuccess: () => {
       Alert.alert("로그인 성공", "안녕하세요!");
       navigation.getParent()?.navigate("pastor", {
-        screen: "detail",
+        screen: "user",
         params: { pastorId: 1 },
       });
     },
