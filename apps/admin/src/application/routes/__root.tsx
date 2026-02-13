@@ -3,7 +3,7 @@ import { AppSidebar } from "@/components/app-sidebar";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { Toaster } from "@/components/ui/sonner";
 import { refreshOnce } from "@/shared/auth/refresh";
-import { useAuthStore } from "@/store/auth-store";
+import { useAuthStore } from "@/application/store/auth-store";
 import {
   createRootRoute,
   Outlet,

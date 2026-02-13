@@ -1,6 +1,6 @@
 "use client";
 
-import { useTheme } from "@/providers/theme-provider";
+import { useTheme } from "@/application/providers/theme-provider";
 import {
   CircleCheckIcon,
   InfoIcon,

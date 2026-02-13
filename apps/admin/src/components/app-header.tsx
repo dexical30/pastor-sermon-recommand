@@ -11,7 +11,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { userQueries } from "@/entities/user";
-import { useAuthStore } from "@/store/auth-store";
+import { useAuthStore } from "@/application/store/auth-store";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { LogOut, User } from "lucide-react";

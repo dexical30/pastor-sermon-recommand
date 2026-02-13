@@ -8,17 +8,17 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root'
-import { Route as SignInRouteImport } from './routes/sign-in'
-import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as ProfileRouteImport } from './routes/profile'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as UsersIndexRouteImport } from './routes/users/index'
-import { Route as SermonsIndexRouteImport } from './routes/sermons/index'
-import { Route as SermonJobsIndexRouteImport } from './routes/sermon-jobs/index'
-import { Route as SearchIndexRouteImport } from './routes/search/index'
-import { Route as PastorsIndexRouteImport } from './routes/pastors/index'
-import { Route as SermonsIdRouteImport } from './routes/sermons/$id'
+import { Route as rootRouteImport } from './application/routes/__root'
+import { Route as SignInRouteImport } from './application/routes/sign-in'
+import { Route as SettingsRouteImport } from './application/routes/settings'
+import { Route as ProfileRouteImport } from './application/routes/profile'
+import { Route as IndexRouteImport } from './application/routes/index'
+import { Route as UsersIndexRouteImport } from './application/routes/users/index'
+import { Route as SermonsIndexRouteImport } from './application/routes/sermons/index'
+import { Route as SermonJobsIndexRouteImport } from './application/routes/sermon-jobs/index'
+import { Route as SearchIndexRouteImport } from './application/routes/search/index'
+import { Route as PastorsIndexRouteImport } from './application/routes/pastors/index'
+import { Route as SermonsIdRouteImport } from './application/routes/sermons/$id'
 
 const SignInRoute = SignInRouteImport.update({
   id: '/sign-in',

@@ -6,13 +6,14 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [
-    TanStackRouterVite({ routesDirectory: "src/routes" }),
+    TanStackRouterVite({ routesDirectory: "src/application/routes" }),
     react(),
     tailwindcss(),
   ],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
+      "@components": path.resolve(__dirname, "./src/components"),
     },
   },
   build: {
@@ -25,15 +26,15 @@ export default defineConfig({
           }
 
           // 페이지(라우트)별 청크 분리
-          if (id.includes("/src/routes/sermons/")) return "route-sermons";
-          if (id.includes("/src/routes/sermon-jobs/"))
+          if (id.includes("/src/application/routes/sermons/")) return "route-sermons";
+          if (id.includes("/src/application/routes/sermon-jobs/"))
             return "route-sermon-jobs";
-          if (id.includes("/src/routes/users/")) return "route-users";
-          if (id.includes("/src/routes/pastors/")) return "route-pastors";
-          if (id.includes("/src/routes/search/")) return "route-search";
-          if (id.includes("/src/routes/settings")) return "route-settings";
-          if (id.includes("/src/routes/profile")) return "route-profile";
-          if (id.includes("/src/routes/sign-in")) return "route-sign-in";
+          if (id.includes("/src/application/routes/users/")) return "route-users";
+          if (id.includes("/src/application/routes/pastors/")) return "route-pastors";
+          if (id.includes("/src/application/routes/search/")) return "route-search";
+          if (id.includes("/src/application/routes/settings")) return "route-settings";
+          if (id.includes("/src/application/routes/profile")) return "route-profile";
+          if (id.includes("/src/application/routes/sign-in")) return "route-sign-in";
 
           return undefined;
         },
