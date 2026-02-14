@@ -140,6 +140,7 @@ class Sermon(Base):
     deletedAt: Mapped[Optional[datetime.datetime]] = mapped_column(TIMESTAMP(precision=3))
     summary: Mapped[Optional[str]] = mapped_column(Text)
     allText: Mapped[Optional[str]] = mapped_column('all_text', Text)
+    keyward: Mapped[Optional[str]] = mapped_column(Text)
 
     pastor: Mapped['Pastor'] = relationship('Pastor', back_populates='sermon')
     sermon_chunk: Mapped[list['SermonChunk']] = relationship('SermonChunk', back_populates='sermon')
