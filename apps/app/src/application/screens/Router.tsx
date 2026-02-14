@@ -1,19 +1,22 @@
+import { checkUserLogined } from "@/src/shared/auth/check-user-logined";
 import {
   NavigationContainer,
   NavigationContainerRef,
 } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { getAccessToken } from "@shared/auth/storage";
 import { useCallback, useRef } from "react";
 import AuthFlowRouter from "./auth/Router";
 import DebugRouter from "./debug/Router";
 import HomeRouter from "./home/Router";
+import type {
+  HomeStackParamList,
+  RootStackParamList,
+} from "./navigation-types";
 import Header from "./pastor/components/Header";
 import DetailScreen from "./pastor/DetailScreen";
 import SermonDetail from "./pastor/SermonDetail";
 import TalkScreen from "./pastor/TalkScreen";
 import TalkSermonScreen from "./pastor/TalkSermonScreen";
-import type { HomeStackParamList, RootStackParamList } from "./navigation-types";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const HomeStack = createNativeStackNavigator<HomeStackParamList>();
@@ -21,7 +24,11 @@ const HomeStack = createNativeStackNavigator<HomeStackParamList>();
 function AuthRouter() {
   return (
     <HomeStack.Navigator>
-      <HomeStack.Screen name="tabs" component={HomeRouter} options={{ headerShown: false }} />
+      <HomeStack.Screen
+        name="tabs"
+        component={HomeRouter}
+        options={{ headerShown: false }}
+      />
       <HomeStack.Screen
         name="detail"
         component={DetailScreen}
@@ -63,9 +70,9 @@ export default function Router() {
 
   const onReady = useCallback(() => {
     const initializeRoute = async () => {
-      const accessToken = await getAccessToken();
+      const isUserLogined = await checkUserLogined();
 
-      if (accessToken) {
+      if (isUserLogined) {
         navigationRef.current?.reset({
           index: 0,
           routes: [
@@ -84,12 +91,12 @@ export default function Router() {
       });
     };
 
-    void initializeRoute();
+    initializeRoute();
   }, []);
 
   return (
     <NavigationContainer ref={navigationRef} onReady={onReady}>
-        <Stack.Navigator
+      <Stack.Navigator
         initialRouteName="auth"
         screenOptions={{ headerShown: false }}
       >

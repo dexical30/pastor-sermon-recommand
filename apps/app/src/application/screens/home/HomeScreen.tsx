@@ -2,6 +2,9 @@ import BaseLayout from "@/src/components/layout/BaseLayout";
 import Box from "@/src/components/ui/Box";
 import Button from "@/src/components/ui/Button";
 import Text from "@/src/components/ui/Text";
+import { sermonQueries } from "@/src/entities/sermon";
+import { SermonResponseDto } from "@packages/api/types.gen";
+import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { FlatList, Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -35,7 +38,10 @@ const PASTOR_AVATARS: PastorAvatarItem[] = [
   { id: 7, name: "윤목사", hasNewVideo: false, isWatched: true },
 ];
 
-function createRecommendations(start: number, count: number): RecommendedSermon[] {
+function createRecommendations(
+  start: number,
+  count: number
+): RecommendedSermon[] {
   return Array.from({ length: count }, (_, index) => {
     const no = start + index + 1;
 
@@ -43,14 +49,21 @@ function createRecommendations(start: number, count: number): RecommendedSermon[
       id: no,
       title: `추천 설교 ${no}`,
       pastorName: `${["김", "박", "이", "최", "정", "한", "윤"][no % 7]}목사`,
-      summary: "은혜와 회복에 대한 메시지를 중심으로 오늘의 삶에 적용할 수 있는 내용을 정리했습니다.",
+      summary:
+        "은혜와 회복에 대한 메시지를 중심으로 오늘의 삶에 적용할 수 있는 내용을 정리했습니다.",
     };
   });
 }
 
 export default function HomeScreen({ navigation }: HomeTabScreenProps<"home">) {
-  const [items, setItems] = useState<RecommendedSermon[]>(() => createRecommendations(0, PAGE_SIZE));
+  const [items, setItems] = useState<RecommendedSermon[]>(() =>
+    createRecommendations(0, PAGE_SIZE)
+  );
   const [isFetchingMore, setIsFetchingMore] = useState(false);
+
+  const { data: sermons, isLoading: isLoadingSermons } = useQuery(
+    sermonQueries.list(1)
+  );
 
   const hasMore = items.length < MAX_ITEMS;
 
@@ -75,31 +88,36 @@ export default function HomeScreen({ navigation }: HomeTabScreenProps<"home">) {
     setIsFetchingMore(true);
 
     setTimeout(() => {
-      setItems((prev) => [...prev, ...createRecommendations(prev.length, PAGE_SIZE)]);
+      setItems((prev) => [
+        ...prev,
+        ...createRecommendations(prev.length, PAGE_SIZE),
+      ]);
       setIsFetchingMore(false);
     }, 300);
   };
 
-  const renderSermonItem = ({ item }: { item: RecommendedSermon }) => (
+  const renderSermonItem = ({ item }: { item: SermonResponseDto }) => (
     <Pressable
       style={styles.sermonCard}
-      onPress={() => navigation.getParent()?.navigate("sermonDetail", { sermonId: item.id })}
+      onPress={() =>
+        navigation.getParent()?.navigate("sermonDetail", { sermonId: item.id })
+      }
     >
       <Text style={styles.sermonTitle}>{item.title}</Text>
-      <Text style={styles.sermonPastor}>{item.pastorName}</Text>
+      <Text style={styles.sermonPastor}>{item.pastor?.name}</Text>
       <Text style={styles.sermonSummary} numberOfLines={2}>
-        {item.summary}
+        {item.description}
       </Text>
     </Pressable>
   );
 
-  const keyExtractor = (item: RecommendedSermon) => `${item.id}`;
+  const keyExtractor = (item: SermonResponseDto) => `${item.id}`;
 
   return (
     <BaseLayout>
       <SafeAreaView style={styles.safeArea} edges={["top"]}>
         <FlatList
-          data={items}
+          data={sermons?.items ?? []}
           keyExtractor={keyExtractor}
           renderItem={renderSermonItem}
           contentContainerStyle={styles.listContent}
@@ -111,7 +129,9 @@ export default function HomeScreen({ navigation }: HomeTabScreenProps<"home">) {
               <Box style={styles.verseCard} gap={0.75}>
                 <Text style={styles.sectionTitle}>{todayVerse.title}</Text>
                 <Text style={styles.verseText}>{todayVerse.verse}</Text>
-                <Text style={styles.verseReference}>{todayVerse.reference}</Text>
+                <Text style={styles.verseReference}>
+                  {todayVerse.reference}
+                </Text>
               </Box>
 
               <View style={styles.sectionHeaderRow}>
@@ -121,7 +141,11 @@ export default function HomeScreen({ navigation }: HomeTabScreenProps<"home">) {
                 </Button>
               </View>
 
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.avatarRow}>
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.avatarRow}
+              >
                 {PASTOR_AVATARS.map((pastor) => {
                   const borderColor = pastor.hasNewVideo
                     ? "#ef4444"
@@ -136,7 +160,9 @@ export default function HomeScreen({ navigation }: HomeTabScreenProps<"home">) {
                       onPress={() => onPressPastor(pastor.id)}
                     >
                       <View style={[styles.avatarCircle, { borderColor }]}>
-                        <Text style={styles.avatarText}>{pastor.name.charAt(0)}</Text>
+                        <Text style={styles.avatarText}>
+                          {pastor.name.charAt(0)}
+                        </Text>
                       </View>
                       <Text style={styles.avatarName} numberOfLines={1}>
                         {pastor.name}
@@ -151,7 +177,13 @@ export default function HomeScreen({ navigation }: HomeTabScreenProps<"home">) {
           }
           ListFooterComponent={
             <View style={styles.footer}>
-              <Text style={styles.footerText}>{isFetchingMore ? "불러오는 중..." : hasMore ? "" : "모든 설교를 불러왔습니다."}</Text>
+              <Text style={styles.footerText}>
+                {isFetchingMore
+                  ? "불러오는 중..."
+                  : hasMore
+                    ? ""
+                    : "모든 설교를 불러왔습니다."}
+              </Text>
             </View>
           }
         />

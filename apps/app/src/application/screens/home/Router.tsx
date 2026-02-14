@@ -35,8 +35,16 @@ export default function HomeRouter() {
         tabBarInactiveBackgroundColor: "#e5e7eb",
       }}
     >
-      <Tab.Screen name="home" component={HomeScreen} options={{ title: "홈" }} />
-      <Tab.Screen name="aiSearch" component={AISearchScreen} options={{ title: "AI서치" }} />
+      <Tab.Screen
+        name="home"
+        component={HomeScreen}
+        options={{ title: "홈" }}
+      />
+      <Tab.Screen
+        name="aiSearch"
+        component={AISearchScreen}
+        options={{ title: "AI서치" }}
+      />
       <Tab.Screen name="my" component={MyScreen} options={{ title: "마이" }} />
     </Tab.Navigator>
   );
