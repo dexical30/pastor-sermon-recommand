@@ -16,6 +16,7 @@ from .models import (
 )
 from .process_chunk import ProcessChunk, ProcessChunkOptions
 from .process_openai_embedding import ProcessOpenaiEmbedding, ProcessOpenaiEmbeddingOptions
+from .process_openai_keyword import ProcessOpenaiKeyword, ProcessOpenaiKeywordOptions
 from .process_openai_whisper import ProcessOpenaiWhisper, ProcessOpenaiWhisperOptions
 from .process_ytdlp_download import ProcessYTDLPDownload, ProcessYTDLPOptions
 
@@ -69,6 +70,16 @@ class ProcessMain:
             if self.openai_api_key
             else None
         )
+        self.process_keyword = (
+            ProcessOpenaiKeyword(
+                options=ProcessOpenaiKeywordOptions(
+                    sermon_id=options.sermon_id,
+                    openai_api_key=self.openai_api_key,
+                )
+            )
+            if self.openai_api_key
+            else None
+        )
 
     def process(self) -> None:
         """
@@ -82,7 +93,7 @@ class ProcessMain:
             # - sermon_chunk (→ sermon_chunk_vector 는 FK on delete CASCADE)
             # - sermon_summary
             # - sermon_timeline
-            # - sermon.summary 컬럼
+            # - sermon.summary / sermon.all_text / sermon.keyward 컬럼
             self._reset_sermon_data()
 
             self._update_job(status="PROCESSING", step="DOWNLOADING", error=None)
@@ -92,6 +103,9 @@ class ProcessMain:
             self._update_job(status="PROCESSING", step="TRANSCRIBING")
             print("📝 [2/4] Whisper 전사 + timeline 저장")
             self.process_transcribe.process()
+            if self.process_keyword:
+                print("🏷️ [2/4] 키워드 추출 + 저장")
+                self.process_keyword.process()
 
             self._update_job(status="PROCESSING", step="CHUNKING")
             print("🧩 [3/4] Chunk 생성")
@@ -118,7 +132,7 @@ class ProcessMain:
         - sermon_chunk (및 FK 로 연결된 sermon_chunk_vector)
         - sermon_summary
         - sermon_timeline
-        - sermon.summary 컬럼
+        - sermon.summary / sermon.all_text / sermon.keyward 컬럼
         """
         now = datetime.datetime.utcnow()
         sermon_id = self.options.sermon_id
@@ -139,11 +153,11 @@ class ProcessMain:
                 delete(SermonTimeline).where(SermonTimeline.sermonId == sermon_id)
             )
 
-            # Sermon.summary 초기화
+            # Sermon 본문 요약/전문/키워드 초기화
             session.execute(
                 update(Sermon)
                 .where(Sermon.id == sermon_id)
-                .values(summary=None, allText=None, updatedAt=now)
+                .values(summary=None, allText=None, keyward=None, updatedAt=now)
             )
 
     def _update_job(

@@ -7,6 +7,7 @@ model Sermon {
   description String
   summary String?
   allText String? @map("all_text")
+  keyward String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
