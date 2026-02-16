@@ -81,6 +81,53 @@ module.exports = {
           launchMode: "most-recent",
         },
       ],
+      [
+        "expo-font",
+        {
+          fonts: [
+            {
+              name: "Pretendard",
+              path: "./assets/fonts/Pretendard-Regular.otf",
+            },
+            {
+              name: "Pretendard-Bold",
+              path: "./assets/fonts/Pretendard-Bold.otf",
+            },
+            {
+              name: "Pretendard-Medium",
+              path: "./assets/fonts/Pretendard-Medium.otf",
+            },
+            {
+              name: "Pretendard-SemiBold",
+              path: "./assets/fonts/Pretendard-SemiBold.otf",
+            },
+            {
+              name: "Pretendard-Light",
+              path: "./assets/fonts/Pretendard-Light.otf",
+            },
+            {
+              name: "Pretendard-Thin",
+              path: "./assets/fonts/Pretendard-Thin.otf",
+            },
+            {
+              name: "Pretendard-ExtraLight",
+              path: "./assets/fonts/Pretendard-ExtraLight.otf",
+            },
+            {
+              name: "Pretendard-Black",
+              path: "./assets/fonts/Pretendard-Black.otf",
+            },
+            {
+              name: "Pretendard-ExtraBold",
+              path: "./assets/fonts/Pretendard-ExtraBold.otf",
+            },
+            {
+              name: "NanumNaMuJeongWeon",
+              path: "./assets/fonts/NanumNaMuJeongWeon.ttf",
+            },
+          ],
+        },
+      ],
       ...(process.env.NODE_ENV === "production" ? CI_PLUGINS : []),
     ],
     experiments: {

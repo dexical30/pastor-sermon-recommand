@@ -10,7 +10,9 @@
       "@ui/*": ["./src/components/ui/*"],
       "@entities/*": ["./src/entities/*"],
       "@features/*": ["./src/features/*"],
-      "@shared/*": ["./src/shared/*"]
+      "@shared/*": ["./src/shared/*"],
+      "~assets/*": ["./assets/*"],
+      "~storybook/*": ["./storybook/*"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx"]
