@@ -1,9 +1,8 @@
 import { SourceDto } from "@packages/api";
 import { Bubble, MessageBox, MessageRole } from "@/src/components/chat";
 import BaseLayout from "@/src/components/layout/BaseLayout";
-import Box from "@/src/components/ui/Box";
+import { Box, Text } from "@ui";
 import Button from "@/src/components/ui/Button";
-import Text from "@/src/components/ui/Text";
 import { chatMutations } from "@/src/entities/chat";
 import { useMutation } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
@@ -227,14 +226,14 @@ const styles = StyleSheet.create((theme) => ({
     marginBottom: theme.gap(2),
   },
   modalTitle: {
-    fontSize: theme.text.title,
+    fontSize: theme.text.title.fontSize,
     fontWeight: "700",
     marginBottom: theme.gap(0.5),
     color: theme.colors.text,
     textAlign: 'center',
   },
   modalSubtitle: {
-    fontSize: theme.text.caption,
+    fontSize: theme.text.caption.fontSize,
     color: theme.colors.text,
     opacity: 0.6,
     textAlign: 'center',
@@ -256,7 +255,7 @@ const styles = StyleSheet.create((theme) => ({
     minHeight: 100,
   },
   modalText: {
-    fontSize: theme.text.body,
+    fontSize: theme.text.body.fontSize,
     lineHeight: 24,
     color: theme.colors.text,
     flexShrink: 1,

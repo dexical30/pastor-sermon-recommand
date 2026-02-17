@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-native";
-import { Text } from "@ui/Text";
+import { Text } from "@ui";
 import { StoryWrapper } from "~storybook/ui";
 
 const meta = {

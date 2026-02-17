@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Pressable, PressableProps, ActivityIndicator, StyleProp, ViewStyle } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
-import Box from "../Box";
-import Icon, { IconProps } from "../Icon";
-import Text from "../Text";
+import { Box, Text } from "@ui";
+import { Icon, type IconProps } from "../Icon";
 import { Context, Slot, State, useButtonSlotRegister, useButtonContext } from "./context";
 
 export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "danger";
@@ -224,7 +223,7 @@ const styles = StyleSheet.create((theme) => ({
   },
   text: {
     fontWeight: '600',
-    fontSize: theme.text.body,
+    fontSize: theme.text.body.fontSize,
   },
   textPrimary: {
     color: '#FFFFFF',

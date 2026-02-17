@@ -52,6 +52,13 @@ export const lightTheme = {
       fontWeight: "400",
       lineHeight: 20,
     },
+    /** 제목용 (스크린 타이틀 등) */
+    title: {
+      fontFamily: "Pretendard-Bold",
+      fontSize: 20,
+      fontWeight: "700",
+      lineHeight: 28,
+    },
     fontFamily: {
       default: "Pretendard-Regular",
       verse: "NanumNaMuJeongWeon",

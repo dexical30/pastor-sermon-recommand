@@ -1,8 +1,7 @@
 import { SourceDto } from "@packages/api";
 import { Pressable, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
-import Box from "../ui/Box";
-import Text from "../ui/Text";
+import { Box, Text } from "@ui";
 
 export type MessageRole = "sender" | "receiver";
 

@@ -2,8 +2,7 @@
 
 
 import { SummaryItemDto } from "@packages/api";
-import Box from "@/src/components/ui/Box";
-import Text from "@/src/components/ui/Text";
+import { Box, Text } from "@ui";
 import { sermonQueries } from "@/src/entities/sermon";
 import { useQuery } from "@tanstack/react-query";
 import { FlatListProps } from "react-native";
@@ -21,7 +20,7 @@ const SermonSummary = ({ sermonId, ...props }: SermonSummaryProps) => {
   });
 
   
-  const summary = summaries?.data?.items?.at(-1);
+  const summary = summaries?.items?.at(-1);
 
   if (!summary) return null;
 
@@ -88,7 +87,7 @@ const itemStyles = StyleSheet.create((theme) => ({
     minWidth: 0,
   },
   summaryText: {
-    fontSize: theme.text.body,
+    fontSize: theme.text.body.fontSize,
     lineHeight: 24,
     color: theme.colors.text,
   },

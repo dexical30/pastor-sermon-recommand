@@ -1,6 +1,5 @@
 import BaseLayout from "@/src/components/layout/BaseLayout";
-import Box from "@/src/components/ui/Box";
-import Text from "@/src/components/ui/Text";
+import { Box, Text } from "@ui";
 import { useQuery } from "@tanstack/react-query";
 
 import { SermonResponseDto } from "@packages/api";
@@ -163,14 +162,14 @@ const styles = StyleSheet.create((theme) => ({
     width: '100%',
   },
   pastorName: {
-    fontSize: theme.text.title + 4,
+    fontSize: theme.text.title.fontSize + 4,
     fontWeight: '700',
     color: theme.colors.text,
     textAlign: 'center',
     marginBottom: theme.gap(0.5),
   },
   pastorDescription: {
-    fontSize: theme.text.body,
+    fontSize: theme.text.body.fontSize,
     color: theme.colors.text,
     textAlign: 'center',
     lineHeight: 24,
@@ -187,7 +186,7 @@ const styles = StyleSheet.create((theme) => ({
     position: 'relative',
   },
   sectionTitle: {
-    fontSize: theme.text.title,
+    fontSize: theme.text.title.fontSize,
     fontWeight: '700',
     color: theme.colors.text,
     marginBottom: theme.gap(1),

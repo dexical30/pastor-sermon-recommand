@@ -1,6 +1,5 @@
 import { SermonResponseDto } from "@packages/api";
-import Box from "@/src/components/ui/Box";
-import Text from "@/src/components/ui/Text";
+import { Box, Text } from "@ui";
 import { sermonQueries } from "@/src/entities/sermon";
 import { useQuery } from "@tanstack/react-query";
 import { FlatList, FlatListProps, Pressable, View } from "react-native";
@@ -17,7 +16,7 @@ const SermonList = ({ pastorId, onItemPress, ...props }: SermonListProps) => {
     ...sermonQueries.list(pastorId),
   });
 
-  if (!sermons?.data?.items || sermons.data.items.length === 0) {
+  if (!sermons?.items || sermons.items.length === 0) {
     return (
       <Box style={emptyStyles.container}>
         <Text style={emptyStyles.text}>아직 등록된 설교가 없습니다</Text>
@@ -28,7 +27,7 @@ const SermonList = ({ pastorId, onItemPress, ...props }: SermonListProps) => {
   return (
     <FlatList
       {...props}  
-      data={sermons?.data?.items}
+      data={sermons?.items}
       renderItem={({ item, index }) => (
         <SermonItem 
           sermon={item} 
@@ -132,13 +131,13 @@ const itemStyles = StyleSheet.create((theme) => ({
     justifyContent: 'center',
   },
   title: {
-    fontSize: theme.text.subtitle,
+    fontSize: theme.text.body.fontSize,
     fontWeight: '700',
     color: theme.colors.text,
     lineHeight: 24,
   },
   description: {
-    fontSize: theme.text.caption,
+    fontSize: theme.text.caption.fontSize,
     color: theme.colors.text,
     opacity: 0.7,
     lineHeight: 20,
@@ -164,7 +163,7 @@ const emptyStyles = StyleSheet.create((theme) => ({
     minHeight: 200,
   },
   text: {
-    fontSize: theme.text.body,
+    fontSize: theme.text.body.fontSize,
     color: theme.colors.text,
     opacity: 0.5,
   },

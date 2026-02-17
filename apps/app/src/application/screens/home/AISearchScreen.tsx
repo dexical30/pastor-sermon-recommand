@@ -1,6 +1,5 @@
 import BaseLayout from "@/src/components/layout/BaseLayout";
-import Box from "@/src/components/ui/Box";
-import Text from "@/src/components/ui/Text";
+import { Box, Text } from "@ui";
 import { MessageBox } from "@/src/components/chat";
 import { chatMutations } from "@/src/entities/chat";
 import { useMutation } from "@tanstack/react-query";
@@ -89,12 +88,12 @@ const styles = StyleSheet.create((theme) => ({
   },
   title: {
     color: theme.colors.text,
-    fontSize: theme.text.title,
+    fontSize: theme.text.title.fontSize,
     fontWeight: "700",
   },
   subtitle: {
     color: theme.colors.text,
-    fontSize: theme.text.caption,
+    fontSize: theme.text.caption.fontSize,
     marginTop: theme.gap(0.5),
     opacity: 0.7,
   },
@@ -117,12 +116,12 @@ const styles = StyleSheet.create((theme) => ({
   },
   resultTitle: {
     color: theme.colors.primary,
-    fontSize: theme.text.caption,
+    fontSize: theme.text.caption.fontSize,
     fontWeight: "700",
   },
   resultText: {
     color: theme.colors.text,
-    fontSize: theme.text.body,
+    fontSize: theme.text.body.fontSize,
     lineHeight: 22,
   },
 }));

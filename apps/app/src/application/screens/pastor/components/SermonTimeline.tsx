@@ -1,6 +1,5 @@
 import { TimelineItemDto } from "@packages/api";
-import Box from "@/src/components/ui/Box";
-import Text from "@/src/components/ui/Text";
+import { Box, Text } from "@ui";
 import { sermonQueries } from "@/src/entities/sermon";
 import { useQuery } from "@tanstack/react-query";
 import { FlatList, FlatListProps, View } from "react-native";
@@ -22,7 +21,7 @@ const SermonTimeline = ({ sermonId, ...props }: SermonTimelineProps) => {
   return (
     <FlatList
       {...props}
-      data={sermon?.data?.items}
+      data={sermon?.items}
       renderItem={({ item }) => <TimelineItem item={item} />}
       keyExtractor={(item) => item.startAt.toString()}
       contentContainerStyle={listStyles.listContent}
@@ -92,13 +91,13 @@ const itemStyles = StyleSheet.create((theme) => ({
     alignItems: 'center',
   },
   time: {
-    fontSize: theme.text.caption,
+    fontSize: theme.text.caption.fontSize,
     fontWeight: '600',
     color: theme.colors.text,
     fontVariant: ['tabular-nums'],
   },
   timeSeparator: {
-    fontSize: theme.text.caption,
+    fontSize: theme.text.caption.fontSize,
     color: theme.colors.text,
     opacity: 0.5,
     marginHorizontal: theme.gap(0.5),
@@ -107,7 +106,7 @@ const itemStyles = StyleSheet.create((theme) => ({
     marginTop: theme.gap(0.5),
   },
   text: {
-    fontSize: theme.text.body,
+    fontSize: theme.text.body.fontSize,
     lineHeight: 24,
     color: theme.colors.text,
   },

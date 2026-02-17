@@ -1,14 +1,14 @@
-import { Box, Input, InputProps, Text } from "@ui";
+import { Box, Text, TextInput, type TextInputProps } from "@ui";
 import { useImperativeHandle, useRef } from "react";
-import { Pressable, StyleSheet, TextInput } from "react-native";
+import { Pressable, StyleSheet, TextInput as RNTextInput } from "react-native";
 
-export interface SecureInputProps extends InputProps {
+export interface SecureInputProps extends TextInputProps {
   /** 텍스트 입력시 각 글자 대신 보여줄 컴포넌트 */
   renderSecureText?: (index: number) => React.ReactNode;
   /** 글자 간격 */
   gap?: number;
   /** ref (React 19+) */
-  ref?: React.Ref<TextInput>;
+  ref?: React.Ref<RNTextInput>;
 }
 
 export default function SecureInput({
@@ -20,7 +20,7 @@ export default function SecureInput({
   ref,
   ...props
 }: SecureInputProps) {
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<RNTextInput>(null);
   const handlePress = () => {
     inputRef.current?.focus();
   };
@@ -29,8 +29,8 @@ export default function SecureInput({
 
   return (
     <Pressable onPress={handlePress} style={[styles.container, style]}>
-      {/* 숨겨진 실제 Input */}
-      <Input
+      {/* 숨겨진 실제 TextInput */}
+      <TextInput
         ref={inputRef}
         value={value}
         onChangeText={onChangeText}

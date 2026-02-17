@@ -1,7 +1,7 @@
 import { TextInput, TextInputProps } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StyleSheet } from "react-native-unistyles";
-import Box from "../ui/Box";
+import { Box } from "@ui";
 import Button from "../ui/Button";
 
 export interface MessageBoxProps {

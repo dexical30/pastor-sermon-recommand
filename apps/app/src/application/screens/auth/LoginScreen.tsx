@@ -1,6 +1,5 @@
 import { IDPWLoginForm, loginIDPWMutationOptions } from "@/src/features/auth/login";
-import Box from "@ui/Box";
-import Text from "@ui/Text";
+import { Box, Text } from "@ui";
 import { useMutation } from "@tanstack/react-query";
 import { Alert, KeyboardAvoidingView, Platform, Pressable } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";

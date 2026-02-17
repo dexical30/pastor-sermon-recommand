@@ -1,7 +1,6 @@
 import BaseLayout from "@/src/components/layout/BaseLayout";
-import Box from "@/src/components/ui/Box";
+import { Box, Text } from "@ui";
 import Button from "@/src/components/ui/Button";
-import Text from "@/src/components/ui/Text";
 import { sermonQueries } from "@/src/entities/sermon";
 import { SermonResponseDto } from "@packages/api/types.gen";
 import { useQuery } from "@tanstack/react-query";
@@ -208,7 +207,7 @@ const styles = StyleSheet.create((theme) => ({
   },
   sectionTitle: {
     color: theme.colors.text,
-    fontSize: theme.text.body,
+    fontSize: theme.text.body.fontSize,
     fontWeight: "700",
   },
   verseCard: {
@@ -220,13 +219,13 @@ const styles = StyleSheet.create((theme) => ({
   },
   verseText: {
     color: "#312e81",
-    fontSize: theme.text.body,
+    fontSize: theme.text.body.fontSize,
     fontWeight: "700",
     lineHeight: 24,
   },
   verseReference: {
     color: "#4338ca",
-    fontSize: theme.text.caption,
+    fontSize: theme.text.caption.fontSize,
     fontWeight: "600",
   },
   sectionHeaderRow: {
@@ -272,12 +271,12 @@ const styles = StyleSheet.create((theme) => ({
   },
   sermonTitle: {
     color: theme.colors.text,
-    fontSize: theme.text.body,
+    fontSize: theme.text.body.fontSize,
     fontWeight: "700",
   },
   sermonPastor: {
     color: "#4b5563",
-    fontSize: theme.text.caption,
+    fontSize: theme.text.caption.fontSize,
     fontWeight: "600",
   },
   sermonSummary: {
@@ -291,6 +290,6 @@ const styles = StyleSheet.create((theme) => ({
   },
   footerText: {
     color: "#6b7280",
-    fontSize: theme.text.caption,
+    fontSize: theme.text.caption.fontSize,
   },
 }));

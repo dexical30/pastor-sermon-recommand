@@ -1,6 +1,6 @@
 import BaseLayout from "@/src/components/layout/BaseLayout";
 import Button from "@/src/components/ui/Button";
-import Text from "@/src/components/ui/Text";
+import { Text } from "@ui";
 import { clearAccessToken } from "@/src/shared/auth/storage";
 import { Alert, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -56,12 +56,12 @@ const styles = StyleSheet.create((theme) => ({
   },
   title: {
     color: theme.colors.text,
-    fontSize: theme.text.title,
+    fontSize: theme.text.title.fontSize,
     fontWeight: "700",
   },
   subtitle: {
     color: theme.colors.text,
-    fontSize: theme.text.caption,
+    fontSize: theme.text.caption.fontSize,
     marginTop: theme.gap(0.5),
     opacity: 0.7,
   },

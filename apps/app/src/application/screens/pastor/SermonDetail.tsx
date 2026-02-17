@@ -1,7 +1,6 @@
 import BaseLayout from "@/src/components/layout/BaseLayout";
-import Box from "@/src/components/ui/Box";
+import { Box, Text } from "@ui";
 import Button from "@/src/components/ui/Button";
-import Text from "@/src/components/ui/Text";
 import { sermonQueries } from "@/src/entities/sermon";
 import { SermonDetailScreenProps } from "../navigation-types";
 import { useQuery } from "@tanstack/react-query";
@@ -22,11 +21,9 @@ export default function SermonDetail({ route, navigation }: SermonDetailProps) {
   const { sermonId } = route.params;
   const [activeTab, setActiveTab] = useState<TabType>("summary");
 
-  const { data: sermon } = useQuery({
+  const { data: sermonData } = useQuery({
     ...sermonQueries.detail(sermonId),
   });
-
-  const sermonData = sermon?.data;
 
   // 유튜브 비디오 ID 추출 및 임베드 URL 생성
   const videoId = useMemo(() => {
@@ -201,14 +198,14 @@ const styles = StyleSheet.create((theme) => ({
     flex: 1,
   },
   headerTitle: {
-    fontSize: theme.text.title + 2,
+    fontSize: theme.text.title.fontSize + 2,
     fontWeight: '700',
     color: '#FFFFFF',
     marginBottom: theme.gap(1),
     lineHeight: 32,
   },
   headerSubtitle: {
-    fontSize: theme.text.body,
+    fontSize: theme.text.body.fontSize,
     color: 'rgba(255, 255, 255, 0.9)',
     lineHeight: 22,
   },
@@ -234,7 +231,7 @@ const styles = StyleSheet.create((theme) => ({
     backgroundColor: theme.colors.primary,
   },
   tabText: {
-    fontSize: theme.text.body,
+    fontSize: theme.text.body.fontSize,
     fontWeight: '600',
     color: theme.colors.text,
     opacity: 0.6,

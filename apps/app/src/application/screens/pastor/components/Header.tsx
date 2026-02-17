@@ -1,4 +1,4 @@
-import Text from "@/src/components/ui/Text";
+import { Text } from "@ui";
 import { NativeStackHeaderProps } from "@react-navigation/native-stack";
 import { Pressable, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
