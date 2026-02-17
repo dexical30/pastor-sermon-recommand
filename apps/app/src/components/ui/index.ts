@@ -1,6 +1,6 @@
-import Box, { BoxProps } from "./Box";
-import Input, { InputProps } from "./Input";
-import Text, { TextProps } from "./Text";
+import { Box, BoxProps } from "./Box";
+import { Text, TextProps } from "./Text";
+import { TextInput, TextInputProps } from "./TextInput";
 
-export { Box, Input, Text };
-export type { BoxProps, InputProps, TextProps };
+export { Box, Text, TextInput };
+export type { BoxProps, TextInputProps, TextProps };

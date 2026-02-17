@@ -1,6 +1,4 @@
-import Box from "@ui/Box";
-import Input from "@ui/Input";
-import Text from "@ui/Text";
+import { Box, Text, TextInput } from "@ui";
 import { useState } from "react";
 import { ActivityIndicator, Pressable } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
@@ -12,13 +10,17 @@ type Props = {
   isPending?: boolean;
 };
 
-export default function IDPWLoginForm({ onSubmit, error, isPending = false }: Props) {
+export default function IDPWLoginForm({
+  onSubmit,
+  error,
+  isPending = false,
+}: Props) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
   return (
     <Box style={styles.form}>
-      <Input
+      <TextInput
         autoCapitalize="none"
         autoCorrect={false}
         onChangeText={setUsername}
@@ -26,7 +28,7 @@ export default function IDPWLoginForm({ onSubmit, error, isPending = false }: Pr
         style={styles.input}
         value={username}
       />
-      <Input
+      <TextInput
         onChangeText={setPassword}
         placeholder="비밀번호"
         secureTextEntry
@@ -39,9 +41,17 @@ export default function IDPWLoginForm({ onSubmit, error, isPending = false }: Pr
       <Pressable
         disabled={isPending}
         onPress={() => onSubmit({ username, password })}
-        style={({ pressed }) => [styles.button, pressed && styles.buttonPressed, isPending && styles.buttonDisabled]}
+        style={({ pressed }) => [
+          styles.button,
+          pressed && styles.buttonPressed,
+          isPending && styles.buttonDisabled,
+        ]}
       >
-        {isPending ? <ActivityIndicator color="#ffffff" /> : <Text style={styles.buttonText}>로그인</Text>}
+        {isPending ? (
+          <ActivityIndicator color="#ffffff" />
+        ) : (
+          <Text style={styles.buttonText}>로그인</Text>
+        )}
       </Pressable>
     </Box>
   );
