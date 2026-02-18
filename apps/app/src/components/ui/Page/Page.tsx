@@ -3,9 +3,9 @@ import { Box, BoxProps } from "../Box";
 
 export interface PageProps extends BoxProps {}
 
-export default function Page({ children, ...props }: PageProps) {
+export default function Page({ children, style, ...props }: PageProps) {
   return (
-    <Box full style={styles.container} {...props}>
+    <Box full style={[styles.container, style]} {...props}>
       {children}
     </Box>
   );
