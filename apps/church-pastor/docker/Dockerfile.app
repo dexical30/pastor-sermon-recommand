@@ -1,7 +1,7 @@
 # apps/church-pastor/app - Expo web build
-# Build context: repository root (docker build -f docker/Dockerfile.app .)
+# Build context: repository root (docker build -f apps/church-pastor/docker/Dockerfile.app .)
 # Prerequisite: node-base 이미지가 먼저 빌드되어 있어야 함
-#   docker build -f docker/Dockerfile.node-base -t node-base:latest .
+#   docker build -f apps/church-pastor/docker/Dockerfile.node-base -t node-base:latest .
 FROM churchpastor/node-base:latest AS builder
 
 WORKDIR /app
@@ -11,7 +11,7 @@ WORKDIR /app
 COPY apps/church-pastor/app ./apps/church-pastor/app
 COPY packages ./packages
 
-COPY docker/.env.app.production ./apps/church-pastor/app/.env
+COPY apps/church-pastor/docker/.env.app.production ./apps/church-pastor/app/.env
 
 # Expo web export outputs to apps/church-pastor/app/dist
 # 의존성은 이미 node-base에서 설치됨

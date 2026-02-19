@@ -1,5 +1,5 @@
-# apps/ai-server - Python ML worker (Redis queue)
-# Build from repo root: docker build -f apps/ai-server/Dockerfile -t churchpastor/ai-server:prod .
+# apps/church-pastor/ai-server - Python ML worker (Redis queue)
+# Build from repo root: docker build -f apps/church-pastor/docker/Dockerfile.ai-server -t churchpastor/ai-server:prod .
 FROM python:3.13-slim
 
 WORKDIR /app
@@ -9,10 +9,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ffmpeg \
     && rm -rf /var/lib/apt/lists/*
 
-COPY apps/ai-server/requirements.txt ./
+COPY apps/church-pastor/ai-server/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY apps/ai-server ./
+COPY apps/church-pastor/ai-server ./
 
 # Worker runs indefinitely (BLPOP on Redis)
 CMD ["python", "main.py"]

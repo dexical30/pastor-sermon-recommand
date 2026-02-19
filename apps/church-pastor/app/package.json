@@ -17,7 +17,7 @@
     "storybook-generate": "sb-rn-get-stories",
     "deploy": "/opt/developer/app-ci/scripts/deploy.sh",
     "ota": "eas update --channel production",
-    "docker:build": "docker build -f docker/Dockerfile.app -t churchpastor/app:prod ."
+    "docker:build": "cd ../../.. && docker build -f apps/church-pastor/docker/Dockerfile.app -t churchpastor/app:prod ."
   },
   "dependencies": {
     "@babel/core": "^7.28.5",

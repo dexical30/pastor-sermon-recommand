@@ -1,9 +1,9 @@
 # Production stack. Build images from repo root:
-#   docker build -f apps/backend/Dockerfile -t churchpastor/backend:prod .
-#   docker build -f apps/admin/Dockerfile -t churchpastor/admin:prod .
-#   docker build -f apps/app/Dockerfile -t churchpastor/app:prod .
-#   docker build -f apps/ai-server/Dockerfile -t churchpastor/ai-server:prod .
-# Then: docker compose -f docker-compose.prod.yml up -d
+#   docker build -f apps/church-pastor/docker/Dockerfile.backend -t churchpastor/backend:prod .
+#   docker build -f apps/church-pastor/docker/Dockerfile.admin -t churchpastor/admin:prod .
+#   docker build -f apps/church-pastor/docker/Dockerfile.app -t churchpastor/app:prod .
+#   docker build -f apps/church-pastor/docker/Dockerfile.ai-server -t churchpastor/ai-server:prod .
+# Then: docker compose -f apps/church-pastor/docker/docker-compose.prod.yml up -d
 #
 # Backend requires SERVER_JWT_SECRET (and optionally SERVER_OPENAI_API_KEY, etc.) via env file or environment.
 # ai-server requires OPEN_API_KEY, DB and Redis; use env_file or environment.
@@ -40,7 +40,7 @@ services:
     image: churchpastor/backend:prod
     container_name: churchpastor-backend-prod
     env_file:
-      - docker/.env.backend.production
+      - ./.env.backend.production
     ports:
       - "3000:3000"
     environment:
@@ -57,7 +57,7 @@ services:
     image: churchpastor/admin:prod
     container_name: churchpastor-admin-prod
     env_file:
-      - docker/.env.admin.production
+      - ./.env.admin.production
     ports:
       - "3001:80"
     depends_on:
@@ -69,7 +69,7 @@ services:
     image: churchpastor/app:prod
     container_name: churchpastor-app-prod
     env_file:
-      - docker/.env.app.production
+      - ./.env.app.production
     ports:
       - "3002:80"
     depends_on:
@@ -81,7 +81,7 @@ services:
     image: churchpastor/ai-server:prod
     container_name: churchpastor-ai-server-prod
     env_file:
-      - docker/.env.ai-server.production
+      - ./.env.ai-server.production
     environment:
       DATABASE_HOST: postgres
       DATABASE_PORT: 5432

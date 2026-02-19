@@ -3,20 +3,28 @@
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
+const DOCKER_DIR = "apps/church-pastor/docker";
+const COMPOSE_CI_FILE = `${DOCKER_DIR}/docker-compose.ci.yml`;
+const COMPOSE_PROD_FILE = `${DOCKER_DIR}/docker-compose.prod.yml`;
+
 const DOCKERFILES = [
   {
-    file: "docker/Dockerfile.backend",
+    file: `${DOCKER_DIR}/Dockerfile.backend`,
     tag: "churchpastor/backend:prod",
     name: "backend",
   },
   {
-    file: "docker/Dockerfile.admin",
+    file: `${DOCKER_DIR}/Dockerfile.admin`,
     tag: "churchpastor/admin:prod",
     name: "admin",
   },
-  { file: "docker/Dockerfile.app", tag: "churchpastor/app:prod", name: "app" },
   {
-    file: "docker/Dockerfile.ai-server",
+    file: `${DOCKER_DIR}/Dockerfile.app`,
+    tag: "churchpastor/app:prod",
+    name: "app",
+  },
+  {
+    file: `${DOCKER_DIR}/Dockerfile.ai-server`,
     tag: "churchpastor/ai-server:prod",
     name: "ai-server",
   },
@@ -81,13 +89,16 @@ if (targets.length > 0) {
 }
 
 // step 0: start ci container
-await $`docker compose -f docker-compose.ci.yml up -d`;
+await $`docker compose -f ${COMPOSE_CI_FILE} up -d`;
 
 try {
   // Step 1: Build node-base if requested
   if (argv.updateBase) {
     console.log(chalk.green("Building node-base image..."));
-    await build("docker/Dockerfile.node-base", "churchpastor/node-base:latest");
+    await build(
+      `${DOCKER_DIR}/Dockerfile.node-base`,
+      "churchpastor/node-base:latest"
+    );
   } else {
     console.log(
       chalk.yellow("Skipping node-base build (use --update-base to rebuild)")
@@ -117,9 +128,9 @@ try {
   console.error(error);
   process.exit(1);
 } finally {
-  await $`docker compose -f docker-compose.ci.yml down`;
+  await $`docker compose -f ${COMPOSE_CI_FILE} down`;
 }
 
 console.log(
-  chalk.green("Done. Run: docker compose -f docker-compose.prod.yml up -d")
+  chalk.green(`Done. Run: docker compose -f ${COMPOSE_PROD_FILE} up -d`)
 );
