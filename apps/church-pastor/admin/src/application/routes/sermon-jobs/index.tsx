@@ -53,6 +53,16 @@ const formatDateTime = (value?: string) => {
   return date.toLocaleString("ko-KR");
 };
 
+const formatErrorMessage = (value: unknown) => {
+  if (!value) return "-";
+  if (typeof value === "string") return value;
+  try {
+    return JSON.stringify(value);
+  } catch {
+    return String(value);
+  }
+};
+
 function SermonJobsPage() {
   const queryClient = useQueryClient();
   const { data, isLoading, error } = useQuery(sermonJobQueries.list());
@@ -154,7 +164,7 @@ function SermonJobsPage() {
                     {formatDateTime(job.updatedAt)}
                   </TableCell>
                   <TableCell className="max-w-64 truncate text-xs text-destructive">
-                    {job.error ?? "-"}
+                    {formatErrorMessage(job.error)}
                   </TableCell>
                   <TableCell>
                     <Button

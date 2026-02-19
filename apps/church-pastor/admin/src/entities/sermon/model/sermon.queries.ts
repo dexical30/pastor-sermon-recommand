@@ -9,6 +9,7 @@ import type {
   OffsetPaginationMeta,
   PastorResponseDto,
   SermonListResponseDto,
+  SermonSummaryResponseDto,
   SermonTimelineResponseDto,
   SummaryMetaDto,
 } from "@packages/api/types.gen";
@@ -138,7 +139,7 @@ const sermonQueries = {
           data ?? ({
             items: [],
             meta: emptySummaryMeta,
-          } as { items: unknown[]; meta: SummaryMetaDto })
+          } as SermonSummaryResponseDto)
         );
       },
     }),

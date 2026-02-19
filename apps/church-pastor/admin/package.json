@@ -1,5 +1,5 @@
 {
-  "name": "@apps/admin",
+  "name": "@churchpastor/admin",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "docker:build": "docker build -f apps/admin/Dockerfile -t churchpastor/admin:prod ."
+    "docker:build": "docker build -f docker/Dockerfile.admin -t churchpastor/admin:prod ."
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
