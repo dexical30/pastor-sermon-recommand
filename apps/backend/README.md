@@ -1,98 +1,55 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# @apps/backend
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Church Pastor API 서버. NestJS 기반으로 설교·목사·사용자·채팅 API와 pgvector 의미론 검색, JWT 인증을 제공합니다.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## 명령어
 
-## Description
-
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
-
-## Project setup
+**모노레포 루트에서:**
 
 ```bash
-$ pnpm install
+yarn workspace @apps/backend dev          # 개발 서버 (watch, 포트 3000)
+yarn workspace @apps/backend build        # TypeScript 빌드
+yarn workspace @apps/backend lint         # ESLint (--fix)
+yarn workspace @apps/backend test         # Jest 단위 테스트
+yarn workspace @apps/backend test:watch    # 테스트 watch
+yarn workspace @apps/backend test:e2e      # E2E 테스트
 ```
 
-## Compile and run the project
+**이 디렉토리에서 직접 실행 시:** `yarn dev`, `yarn build`, `yarn lint`, `yarn test` 등 동일 스크립트 사용.
+
+### Prisma
 
 ```bash
-# development
-$ pnpm run start
-
-# watch mode
-$ pnpm run start:dev
-
-# production mode
-$ pnpm run start:prod
+yarn workspace @apps/backend prisma:migrate   # 마이그레이션 실행
+yarn workspace @apps/backend prisma:generate # Prisma 클라이언트 생성
 ```
 
-## Run tests
+(스크립트는 루트 또는 backend의 package.json에 정의된 경우 해당 명령으로 실행.)
 
-```bash
-# unit tests
-$ pnpm run test
+## API
 
-# e2e tests
-$ pnpm run test:e2e
+- **Base URL (개발):** `http://localhost:3000`
+- **Prefix:** `/api/v1`
+- **Swagger:** [http://localhost:3000/docs](http://localhost:3000/docs) (서버 실행 중)
 
-# test coverage
-$ pnpm run test:cov
+## 환경 변수
+
+`.env` 예시:
+
+```env
+DATABASE_URL=postgresql://churchpastor:churchpastor@localhost:5432/churchpastor
+SERVER_PORT=3000
+SERVER_JWT_SECRET=<secret>
+SERVER_JWT_EXPIRATION=30m
+SERVER_OPENAI_API_KEY=<key>
+SERVER_GEMINI_API_KEY=<key>
+DATABASE_REDIS_HOST=localhost
+DATABASE_REDIS_PORT=6379
 ```
 
-## Deployment
+## 아키텍처
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+Clean Architecture 스타일의 모듈 구조. 상세 디렉토리 구조, 레이어 설명, API/테스트 컨벤션은 **[CLAUDE.md](./CLAUDE.md)**를 참고하세요.
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ pnpm install -g @nestjs/mau
-$ mau deploy
-```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+- **모듈:** `auth`, `user`, `sermon`, `pastor`, `chat` 등
+- **DB:** Prisma 스키마는 `apps/prisma/prisma/` (모듈별 `models/*.prisma`)
