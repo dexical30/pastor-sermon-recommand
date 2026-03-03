@@ -1,0 +1,50 @@
+model ChatRoom {
+  id Int @id @default(autoincrement())
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  messages ChatMessage[]
+
+  @@map("chat_room")
+}
+
+enum ChatMessageRole {
+  USER
+  ASSISTANT
+}
+
+model ChatMessage {
+  id Int @id @default(autoincrement())
+
+  content String
+  role ChatMessageRole
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  chatRoomId Int
+  chatRoom ChatRoom @relation(fields: [chatRoomId], references: [id])
+
+  ChatMessageSource ChatMessageSource[]
+
+  @@map("chat_message")
+}
+
+model ChatMessageSource {
+  id Int @id @default(autoincrement())
+
+  messageId Int
+  message ChatMessage @relation(fields: [messageId], references: [id])
+
+  sourceId Int?
+  source String?
+  type ChatMessageSourceType
+}
+
+enum ChatMessageSourceType {
+  SERMON_CHUNK
+  YOUTUBE_URL
+}
