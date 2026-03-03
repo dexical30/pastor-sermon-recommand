@@ -1,5 +1,5 @@
 import { useAuthStore } from "@/application/store/auth-store";
-import { authControllerLogin } from "@packages/api/sdk.gen";
+import { authControllerLogin } from "@apps/api/sdk.gen";
 
 export const loginIdPW = async (username: string, password: string) => {
   const { data, error } = await authControllerLogin({

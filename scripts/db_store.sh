@@ -54,7 +54,7 @@ fi
 # Docker 컨테이너가 실행 중인지 확인
 if ! docker ps --format '{{.Names}}' | grep -q "^${CONTAINER_NAME}$"; then
   echo "❌ 오류: Docker 컨테이너 '${CONTAINER_NAME}'가 실행 중이 아닙니다."
-  echo "   'yarn docker:dev' 또는 'docker compose -f apps/church-pastor/docker/docker-compose.dev.yml up -d'를 실행하세요."
+  echo "   'yarn docker:dev' 또는 'docker compose -f apps/docker/docker-compose.dev.yml up -d'를 실행하세요."
   exit 1
 fi
 

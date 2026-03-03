@@ -10,13 +10,14 @@ Church Pastor Mono는 AI 기반 의미론적 검색을 사용하여 설교 콘�
 
 ```
 apps/
-├── church-pastor/
-│   ├── backend/     # NestJS API 서버 (TypeScript)
-│   ├── admin/       # Admin 대시보드 (Vite SPA)
-│   ├── app/         # React Native 모바일 앱 (Expo)
-│   ├── ai-server/   # Python ML 서비스 (설교 처리)
-│   ├── prisma/      # Prisma schema
-│   └── docker/      # Dockerfiles / Compose
+├── backend/     # NestJS API 서버 (TypeScript)
+├── admin/       # Admin 대시보드 (Vite SPA)
+├── app/         # React Native 모바일 앱 (Expo)
+├── api/         # OpenAPI 클라이언트 생성 패키지
+├── chat-web/    # Next.js 채팅 웹
+├── ai-server/   # Python ML 서비스 (설교 처리)
+├── prisma/      # Prisma schema
+└── docker/      # Dockerfiles / Compose
 packages/
 ├── typescript-config/  # 공유 TypeScript 설정
 └── eslint-config/      # 공유 ESLint 규칙
@@ -75,7 +76,7 @@ yarn app storybook              # Storybook 실행 (컴포넌트 개발용)
 ### AI Server (Python)
 
 ```bash
-cd apps/church-pastor/ai-server
+cd apps/ai-server
 python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 python main.py                  # YouTube 설교 처리 (main.py에서 URL 수정)
@@ -190,13 +191,13 @@ yarn build:images -u -t admin -t backend
 
 ```bash
 # 1. node-base 이미지 먼저 빌드 (필수)
-docker build -f apps/church-pastor/docker/Dockerfile.node-base -t churchpastor/node-base:latest .
+docker build -f apps/docker/Dockerfile.node-base -t churchpastor/node-base:latest .
 
 # 2. 각 앱 이미지 빌드
-docker build -f apps/church-pastor/docker/Dockerfile.backend -t churchpastor/backend:prod .
-docker build -f apps/church-pastor/docker/Dockerfile.admin -t churchpastor/admin:prod .
-docker build -f apps/church-pastor/docker/Dockerfile.app -t churchpastor/app:prod .
-docker build -f apps/church-pastor/docker/Dockerfile.ai-server -t churchpastor/ai-server:prod .
+docker build -f apps/docker/Dockerfile.backend -t churchpastor/backend:prod .
+docker build -f apps/docker/Dockerfile.admin -t churchpastor/admin:prod .
+docker build -f apps/docker/Dockerfile.app -t churchpastor/app:prod .
+docker build -f apps/docker/Dockerfile.ai-server -t churchpastor/ai-server:prod .
 ```
 
 ### 프로덕션 배포
@@ -208,42 +209,42 @@ docker build -f apps/church-pastor/docker/Dockerfile.ai-server -t churchpastor/a
 yarn build:images
 
 # 2. Docker Compose로 전체 스택 시작
-docker compose -f apps/church-pastor/docker/docker-compose.prod.yml up -d
+docker compose -f apps/docker/docker-compose.prod.yml up -d
 ```
 
 #### 특정 서비스만 재배포
 
 ```bash
 # 특정 서비스만 재빌드 및 재시작
-docker compose -f apps/church-pastor/docker/docker-compose.prod.yml up -d --build <서비스명>
+docker compose -f apps/docker/docker-compose.prod.yml up -d --build <서비스명>
 
 # 예시
-docker compose -f apps/church-pastor/docker/docker-compose.prod.yml up -d --build admin
-docker compose -f apps/church-pastor/docker/docker-compose.prod.yml up -d --build backend
-docker compose -f apps/church-pastor/docker/docker-compose.prod.yml up -d --build app
-docker compose -f apps/church-pastor/docker/docker-compose.prod.yml up -d --build ai-server
+docker compose -f apps/docker/docker-compose.prod.yml up -d --build admin
+docker compose -f apps/docker/docker-compose.prod.yml up -d --build backend
+docker compose -f apps/docker/docker-compose.prod.yml up -d --build app
+docker compose -f apps/docker/docker-compose.prod.yml up -d --build ai-server
 
 # 여러 서비스 동시 재배포
-docker compose -f apps/church-pastor/docker/docker-compose.prod.yml up -d --build admin backend
+docker compose -f apps/docker/docker-compose.prod.yml up -d --build admin backend
 ```
 
 #### 컨테이너 관리
 
 ```bash
 # 컨테이너 상태 확인
-docker compose -f apps/church-pastor/docker/docker-compose.prod.yml ps
+docker compose -f apps/docker/docker-compose.prod.yml ps
 
 # 특정 서비스 로그 확인
-docker compose -f apps/church-pastor/docker/docker-compose.prod.yml logs -f <서비스명>
+docker compose -f apps/docker/docker-compose.prod.yml logs -f <서비스명>
 
 # 특정 서비스 재시작 (이미지 재빌드 없이)
-docker compose -f apps/church-pastor/docker/docker-compose.prod.yml restart <서비스명>
+docker compose -f apps/docker/docker-compose.prod.yml restart <서비스명>
 
 # 전체 스택 중지
-docker compose -f apps/church-pastor/docker/docker-compose.prod.yml down
+docker compose -f apps/docker/docker-compose.prod.yml down
 
 # 전체 스택 중지 및 볼륨 제거
-docker compose -f apps/church-pastor/docker/docker-compose.prod.yml down -v
+docker compose -f apps/docker/docker-compose.prod.yml down -v
 ```
 
 ### 빌드 최적화
@@ -264,16 +265,16 @@ docker compose -f apps/church-pastor/docker/docker-compose.prod.yml down -v
 
 ```bash
 # Backend 환경 변수
-apps/church-pastor/backend/.env.production
+apps/backend/.env.production
 
 # Admin 환경 변수
-apps/church-pastor/admin/.env.production
+apps/admin/.env.production
 
 # App 환경 변수
-apps/church-pastor/app/.env.production
+apps/app/.env.production
 
 # AI Server 환경 변수
-apps/church-pastor/ai-server/.env.production
+apps/ai-server/.env.production
 ```
 
 각 앱의 환경 변수 요구사항은 해당 앱의 문서를 참조하세요.

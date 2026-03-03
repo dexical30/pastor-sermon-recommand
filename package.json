@@ -4,7 +4,6 @@
   "private": true,
   "workspaces": [
     "apps/*",
-    "apps/*/*",
     "packages/*"
   ],
   "scripts": {
@@ -13,12 +12,12 @@
     "lint": "turbo run lint",
     "test": "turbo run test",
     "test:e2e": "turbo run test:e2e",
-    "docker:dev": "docker compose -f apps/church-pastor/docker/docker-compose.dev.yml",
-    "docker:prod": "docker compose -f apps/church-pastor/docker/docker-compose.prod.yml",
+    "docker:dev": "docker compose -f apps/docker/docker-compose.dev.yml",
+    "docker:prod": "docker compose -f apps/docker/docker-compose.prod.yml",
     "build:images": "yarn dlx zx scripts/build_image.mjs",
     "cloudflare": "cloudflared tunnel run macbook",
-    "deploy:app": "yarn workspace @churchpastor/app deploy",
-    "update:api": "./apps/church-pastor/api/update-swagger.sh && yarn workspace @packages/api apigen"
+    "deploy:app": "yarn workspace @apps/app deploy",
+    "update:api": "./apps/api/update-swagger.sh && yarn workspace @apps/api apigen"
   },
   "devDependencies": {
     "turbo": "^2.3.0",

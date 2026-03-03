@@ -3,7 +3,7 @@
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
-const DOCKER_DIR = "apps/church-pastor/docker";
+const DOCKER_DIR = "apps/docker";
 const COMPOSE_CI_FILE = `${DOCKER_DIR}/docker-compose.ci.yml`;
 const COMPOSE_PROD_FILE = `${DOCKER_DIR}/docker-compose.prod.yml`;
 

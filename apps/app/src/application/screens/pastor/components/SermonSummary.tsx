@@ -1,0 +1,94 @@
+
+
+
+import { SummaryItemDto } from "@apps/api";
+import { Box, Text } from "@ui";
+import { sermonQueries } from "@/src/entities/sermon";
+import { useQuery } from "@tanstack/react-query";
+import { FlatListProps } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
+
+interface SermonSummaryProps extends Omit<FlatListProps<SummaryItemDto>, "data" | "renderItem" | "keyExtractor"> {
+  sermonId: number
+}
+
+const SermonSummary = ({ sermonId, ...props }: SermonSummaryProps) => {
+
+
+  const { data: summaries } = useQuery({
+    ...sermonQueries.summary(sermonId),
+  });
+
+  
+  const summary = summaries?.items?.at(-1);
+
+  if (!summary) return null;
+
+  return (
+    <SummaryItem 
+      item={summary}
+    />
+  )
+}
+
+const SummaryItem = ({ item }: { item: SummaryItemDto }) => {
+  return (
+    <Box style={itemStyles.container}>
+      <Box style={itemStyles.content}>
+        <Text style={itemStyles.summaryText}>{item.summary}</Text>
+      </Box>
+    </Box>
+  )
+}
+
+
+export default SermonSummary;
+
+
+const listStyles = StyleSheet.create((theme) => ({
+  listContent: {
+    gap: theme.gap(2),
+  },
+}));
+
+const itemStyles = StyleSheet.create((theme) => ({
+  container: {
+    flexDirection: 'row',
+    padding: theme.gap(3),
+    borderRadius: 16,
+    backgroundColor: theme.colors.background,
+    borderWidth: 1,
+    borderColor: theme.colors.dimmed,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 4,
+    alignItems: 'flex-start',
+  },
+  iconContainer: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: theme.colors.dimmed,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: theme.gap(2),
+    flexShrink: 0,
+  },
+  iconText: {
+    fontSize: 20,
+  },
+  content: {
+    flex: 1,
+    minWidth: 0,
+  },
+  summaryText: {
+    fontSize: theme.text.body.fontSize,
+    lineHeight: 24,
+    color: theme.colors.text,
+  },
+}));

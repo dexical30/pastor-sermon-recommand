@@ -11,20 +11,20 @@
 
 ---
 
-## 1. packages/api 통합 (app · admin이 @packages/api 사용)
+## 1. packages/api 통합 (app · admin이 @apps/api 사용)
 
 ### 현재 상태
 
 - **packages/api**: Backend OpenAPI 스펙으로 `@hey-api/openapi-ts` 코드젠 → `packages/api/generated/` 에 생성됨. 실제로는 **어느 앱에서도 import 되지 않음**.
-- **apps/admin**: `@packages/api` 의존성은 있으나, Vite alias `@api` → `./src/api/generated` 로 **로컬 생성물**만 사용. 자체 `scripts/apigen.ts` 로 동일 스펙을 다시 생성.
-- **apps/app**: `@packages/api` 미사용. 자체 `scripts/apigen.ts` 로 `src/api/` 에 생성.
+- **apps/admin**: `@apps/api` 의존성은 있으나, Vite alias `@api` → `./src/api/generated` 로 **로컬 생성물**만 사용. 자체 `scripts/apigen.ts` 로 동일 스펙을 다시 생성.
+- **apps/app**: `@apps/api` 미사용. 자체 `scripts/apigen.ts` 로 `src/api/` 에 생성.
 
 → 동일 스펙으로 **세 곳에서 코드젠**이 돌아가는 중복 구조.
 
 ### 목표
 
 - 코드젠은 **packages/api 한 곳**에서만 실행.
-- **apps/app**, **apps/admin** 은 `@packages/api` 를 의존성으로 두고, 해당 패키지의 생성 결과만 사용.
+- **apps/app**, **apps/admin** 은 `@apps/api` 를 의존성으로 두고, 해당 패키지의 생성 결과만 사용.
 
 ### 작업 항목
 
@@ -32,8 +32,8 @@
 | ---- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | 1.1  | packages/api 코드젠 입력 URL을 환경 변수로 분리 | 예: `OPENAPI_SPEC_URL` (로컬: `http://localhost:3000/api/v1/docs-json`, CI/배포: 배포 URL)                                                 |
 | 1.2  | packages/api export 구조 확인                   | app/admin에서 기존에 쓰던 `@api/index`, `@api/sdk.gen`, `@api/client.gen` 등과 매핑 가능한지 확인                                          |
-| 1.3  | **apps/admin** 전환                             | `scripts/apigen.ts` 제거, `src/api/generated/` 제거, Vite alias `@api` → `@packages/api` (또는 패키지 내부 경로) 로 변경, import 경로 정리 |
-| 1.4  | **apps/app** 전환                               | `@packages/api` 의존성 추가, `scripts/apigen.ts` 제거, `src/api/` 생성물 제거, API 호출부를 `@packages/api` 기준으로 통일                  |
+| 1.3  | **apps/admin** 전환                             | `scripts/apigen.ts` 제거, `src/api/generated/` 제거, Vite alias `@api` → `@apps/api` (또는 패키지 내부 경로) 로 변경, import 경로 정리 |
+| 1.4  | **apps/app** 전환                               | `@apps/api` 의존성 추가, `scripts/apigen.ts` 제거, `src/api/` 생성물 제거, API 호출부를 `@apps/api` 기준으로 통일                  |
 | 1.5  | 루트/CI에서 apigen 실행                         | `yarn apigen` 이 `packages/api` 만 생성하도록 유지, 필요 시 turbo 의존성 정리                                                              |
 
 ### 주의사항
@@ -97,7 +97,7 @@
 ## 4. 진행 순서 제안
 
 1. **Phase 1 – packages/api 통합**
-   - app/admin 중복 코드젠 제거, @packages/api 단일 사용.
+   - app/admin 중복 코드젠 제거, @apps/api 단일 사용.
    - 영향 범위가 명확하고, backend 코드 변경 없이 클라이언트만 정리 가능.
 
 2. **Phase 2 – packages/prisma 분리**
@@ -111,6 +111,6 @@
 
 ## 5. 완료 기준
 
-- [ ] app, admin 모두 `@packages/api` 만 사용하고, 각 앱 내 apigen 스크립트 및 로컬 generated 폴더 제거됨.
+- [ ] app, admin 모두 `@apps/api` 만 사용하고, 각 앱 내 apigen 스크립트 및 로컬 generated 폴더 제거됨.
 - [ ] Prisma 스키마와 마이그레이션이 packages/prisma 에만 존재하고, backend는 해당 패키지를 참조하여 빌드/마이그레이션 실행.
 - [ ] (선택) ai-server Prisma/Python 도입 여부가 문서로 정리되고, 도입 시 작업 범위가 정의됨.

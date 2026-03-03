@@ -1,5 +1,5 @@
 import { useAuthStore } from "@/application/store/auth-store";
-import { authControllerRefresh } from "@packages/api/sdk.gen";
+import { authControllerRefresh } from "@apps/api/sdk.gen";
 
 export const refresh = async () => {
   const { data, error } = await authControllerRefresh();

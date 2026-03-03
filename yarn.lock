@@ -164,6 +164,233 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@apps/admin@workspace:apps/admin":
+  version: 0.0.0-use.local
+  resolution: "@apps/admin@workspace:apps/admin"
+  dependencies:
+    "@apps/api": "workspace:*"
+    "@hookform/resolvers": "npm:^5.2.2"
+    "@radix-ui/react-avatar": "npm:^1.1.11"
+    "@radix-ui/react-dialog": "npm:^1.1.15"
+    "@radix-ui/react-dropdown-menu": "npm:^2.1.16"
+    "@radix-ui/react-label": "npm:^2.1.8"
+    "@radix-ui/react-scroll-area": "npm:^1.2.10"
+    "@radix-ui/react-select": "npm:^2.2.6"
+    "@radix-ui/react-separator": "npm:^1.1.8"
+    "@radix-ui/react-slot": "npm:^1.2.4"
+    "@radix-ui/react-tabs": "npm:^1.1.13"
+    "@radix-ui/react-tooltip": "npm:^1.2.8"
+    "@tailwindcss/vite": "npm:^4.0.0"
+    "@tanstack/react-query": "npm:^5.62.0"
+    "@tanstack/react-query-devtools": "npm:^5.62.0"
+    "@tanstack/react-router": "npm:^1.93.0"
+    "@tanstack/react-router-devtools": "npm:^1.93.0"
+    "@tanstack/router-plugin": "npm:^1.93.0"
+    "@types/react": "npm:^19.0.0"
+    "@types/react-dom": "npm:^19.0.0"
+    "@vitejs/plugin-react": "npm:^4.3.4"
+    class-variance-authority: "npm:^0.7.1"
+    clsx: "npm:^2.1.1"
+    date-fns: "npm:^4.1.0"
+    lucide-react: "npm:^0.563.0"
+    next-themes: "npm:^0.4.6"
+    overlay-kit: "npm:^1.8.6"
+    react: "npm:^19.0.0"
+    react-dom: "npm:^19.0.0"
+    react-hook-form: "npm:^7.71.1"
+    sonner: "npm:^2.0.7"
+    tailwind-merge: "npm:^2.6.0"
+    tailwindcss: "npm:^4.0.0"
+    tw-animate-css: "npm:^1.2.5"
+    typescript: "npm:^5.7.0"
+    vite: "npm:^6.0.0"
+    zod: "npm:^4.3.6"
+    zustand: "npm:^5.0.3"
+  languageName: unknown
+  linkType: soft
+
+"@apps/api@workspace:*, @apps/api@workspace:apps/api":
+  version: 0.0.0-use.local
+  resolution: "@apps/api@workspace:apps/api"
+  dependencies:
+    "@hey-api/openapi-ts": "npm:^0.90.4"
+    tsx: "npm:^4.21.0"
+  languageName: unknown
+  linkType: soft
+
+"@apps/app@workspace:apps/app":
+  version: 0.0.0-use.local
+  resolution: "@apps/app@workspace:apps/app"
+  dependencies:
+    "@apps/api": "workspace:*"
+    "@babel/core": "npm:^7.28.5"
+    "@dexical/expo-store-signing": "npm:^1.0.14"
+    "@expo/vector-icons": "npm:^15.0.3"
+    "@gorhom/bottom-sheet": "npm:^5.2.8"
+    "@hey-api/client-fetch": "npm:^0.10.0"
+    "@react-native-async-storage/async-storage": "npm:2.2.0"
+    "@react-native-community/datetimepicker": "npm:^8.6.0"
+    "@react-native-community/slider": "npm:^5.1.1"
+    "@react-navigation/bottom-tabs": "npm:^7.4.0"
+    "@react-navigation/elements": "npm:^2.6.3"
+    "@react-navigation/native": "npm:^7.1.8"
+    "@react-navigation/native-stack": "npm:^7.9.0"
+    "@storybook/addon-ondevice-actions": "npm:^10.1.11"
+    "@storybook/addon-ondevice-controls": "npm:^10.1.11"
+    "@storybook/react-native": "npm:^10.1.11"
+    "@tanstack/react-query": "npm:^5.90.19"
+    "@types/react": "npm:~19.1.0"
+    babel-loader: "npm:^8.4.1"
+    dotenv: "npm:^17.2.3"
+    eslint: "npm:^9.25.0"
+    eslint-config-expo: "npm:~10.0.0"
+    expo: "npm:~54.0.30"
+    expo-constants: "npm:~18.0.13"
+    expo-dev-client: "npm:~6.0.20"
+    expo-font: "npm:~14.0.10"
+    expo-haptics: "npm:~15.0.8"
+    expo-image: "npm:~3.0.11"
+    expo-linear-gradient: "npm:^15.0.8"
+    expo-linking: "npm:~8.0.11"
+    expo-splash-screen: "npm:~31.0.13"
+    expo-status-bar: "npm:~3.0.9"
+    expo-symbols: "npm:~1.0.8"
+    expo-system-ui: "npm:~6.0.9"
+    expo-updates: "npm:~29.0.16"
+    expo-web-browser: "npm:~15.0.10"
+    jest: "npm:^29.7.0"
+    lucide-react-native: "npm:^0.562.0"
+    react: "npm:19.1.0"
+    react-dom: "npm:19.1.0"
+    react-native: "npm:0.81.5"
+    react-native-edge-to-edge: "npm:^1.7.0"
+    react-native-gesture-handler: "npm:~2.28.0"
+    react-native-keyboard-controller: "npm:^1.20.6"
+    react-native-nitro-modules: "npm:^0.33.2"
+    react-native-reanimated: "npm:~4.1.1"
+    react-native-safe-area-context: "npm:^5.6.2"
+    react-native-screens: "npm:~4.16.0"
+    react-native-svg: "npm:^15.15.1"
+    react-native-unistyles: "npm:^3.0.21"
+    react-native-web: "npm:~0.21.0"
+    react-native-webview: "npm:13.15.0"
+    react-native-worklets: "npm:0.5.1"
+    react-native-youtube-iframe: "npm:^2.4.1"
+    storybook: "npm:^10.1.11"
+    typescript: "npm:~5.9.2"
+  languageName: unknown
+  linkType: soft
+
+"@apps/backend@workspace:apps/backend":
+  version: 0.0.0-use.local
+  resolution: "@apps/backend@workspace:apps/backend"
+  dependencies:
+    "@anthropic-ai/sdk": "npm:^0.39.0"
+    "@apps/prisma": "workspace:*"
+    "@google/genai": "npm:^1.34.0"
+    "@hey-api/openapi-ts": "npm:^0.90.4"
+    "@langchain/openai": "npm:^1.2.0"
+    "@nestjs/bullmq": "npm:^11.0.4"
+    "@nestjs/cli": "npm:^11.0.0"
+    "@nestjs/common": "npm:^11.0.1"
+    "@nestjs/config": "npm:^4.0.2"
+    "@nestjs/core": "npm:^11.0.1"
+    "@nestjs/jwt": "npm:^11.0.1"
+    "@nestjs/mapped-types": "npm:^2.1.0"
+    "@nestjs/passport": "npm:^11.0.5"
+    "@nestjs/platform-express": "npm:^11.0.1"
+    "@nestjs/schematics": "npm:^11.0.0"
+    "@nestjs/swagger": "npm:^11.2.3"
+    "@nestjs/testing": "npm:^11.0.1"
+    "@packages/eslint-config": "workspace:*"
+    "@packages/typescript-config": "workspace:*"
+    "@prisma/adapter-better-sqlite3": "npm:^7.0.0"
+    "@prisma/adapter-pg": "npm:^7.0.0"
+    "@sentry/nestjs": "npm:^10.38.0"
+    "@types/bcrypt": "npm:^6.0.0"
+    "@types/better-sqlite3": "npm:^7.6.12"
+    "@types/cookie-parser": "npm:^1.4.10"
+    "@types/express": "npm:^5.0.0"
+    "@types/jest": "npm:^30.0.0"
+    "@types/ms": "npm:^2.1.0"
+    "@types/multer": "npm:^2.0.0"
+    "@types/node": "npm:^22.19.1"
+    "@types/passport-jwt": "npm:^4.0.1"
+    "@types/passport-local": "npm:^1.0.38"
+    "@types/pg": "npm:^8.15.6"
+    "@types/supertest": "npm:^6.0.2"
+    bcrypt: "npm:^6.0.0"
+    better-sqlite3: "npm:^11.8.1"
+    bullmq: "npm:^5.67.2"
+    class-transformer: "npm:^0.5.1"
+    class-validator: "npm:^0.14.2"
+    cookie-parser: "npm:^1.4.7"
+    date-fns: "npm:^4.1.0"
+    dotenv: "npm:^17.2.3"
+    eslint: "npm:9.39.1"
+    googleapis: "npm:^171.0.0"
+    image-size: "npm:^1.2.1"
+    ioredis: "npm:^5.9.2"
+    jest: "npm:^30.0.0"
+    langchain: "npm:^1.2.3"
+    ms: "npm:^2.1.3"
+    openai: "npm:^6.16.0"
+    passport: "npm:^0.7.0"
+    passport-jwt: "npm:^4.0.1"
+    passport-local: "npm:^1.0.0"
+    pg: "npm:^8.16.3"
+    reflect-metadata: "npm:^0.2.2"
+    rxjs: "npm:^7.8.1"
+    source-map-support: "npm:^0.5.21"
+    supertest: "npm:^7.0.0"
+    ts-jest: "npm:^29.2.5"
+    ts-node: "npm:^10.9.2"
+    tsx: "npm:^4.21.0"
+    typescript: "npm:5.9.2"
+    zod: "npm:^4.1.13"
+  languageName: unknown
+  linkType: soft
+
+"@apps/chat-web@workspace:apps/chat-web":
+  version: 0.0.0-use.local
+  resolution: "@apps/chat-web@workspace:apps/chat-web"
+  dependencies:
+    "@apps/prisma": "workspace:*"
+    "@prisma/adapter-pg": "npm:^7.4.1"
+    "@tailwindcss/postcss": "npm:^4"
+    "@types/node": "npm:^20"
+    "@types/pg": "npm:^8"
+    "@types/react": "npm:^19"
+    "@types/react-dom": "npm:^19"
+    class-variance-authority: "npm:^0.7.1"
+    clsx: "npm:^2.1.1"
+    dotenv: "npm:^17.3.1"
+    eslint: "npm:^9"
+    eslint-config-next: "npm:16.1.6"
+    lucide-react: "npm:^0.575.0"
+    next: "npm:16.1.6"
+    pg: "npm:^8.18.0"
+    radix-ui: "npm:^1.4.3"
+    react: "npm:19.2.3"
+    react-dom: "npm:19.2.3"
+    shadcn: "npm:^3.8.5"
+    tailwind-merge: "npm:^3.5.0"
+    tailwindcss: "npm:^4"
+    tw-animate-css: "npm:^1.4.0"
+    typescript: "npm:^5"
+  languageName: unknown
+  linkType: soft
+
+"@apps/prisma@workspace:*, @apps/prisma@workspace:apps/prisma":
+  version: 0.0.0-use.local
+  resolution: "@apps/prisma@workspace:apps/prisma"
+  dependencies:
+    "@prisma/client": "npm:^7.3.0"
+    prisma: "npm:^7.3.0"
+    tsx: "npm:^4.21.0"
+  languageName: unknown
+  linkType: soft
+
 "@babel/code-frame@npm:7.10.4, @babel/code-frame@npm:~7.10.4":
   version: 7.10.4
   resolution: "@babel/code-frame@npm:7.10.4"
@@ -1321,194 +1548,6 @@ __metadata:
   checksum: 10c0/a7d99b8e9ecc8ceb0d46b5f194710768055c2b932aca316a5f1e77d8c1a6ecb8f4c5b39e4bac4dcd7189dfa5025dcdc112903511037b03a4ea88d216b68b4708
   languageName: node
   linkType: hard
-
-"@churchpastor/admin@workspace:apps/church-pastor/admin":
-  version: 0.0.0-use.local
-  resolution: "@churchpastor/admin@workspace:apps/church-pastor/admin"
-  dependencies:
-    "@hookform/resolvers": "npm:^5.2.2"
-    "@packages/api": "workspace:*"
-    "@radix-ui/react-avatar": "npm:^1.1.11"
-    "@radix-ui/react-dialog": "npm:^1.1.15"
-    "@radix-ui/react-dropdown-menu": "npm:^2.1.16"
-    "@radix-ui/react-label": "npm:^2.1.8"
-    "@radix-ui/react-scroll-area": "npm:^1.2.10"
-    "@radix-ui/react-select": "npm:^2.2.6"
-    "@radix-ui/react-separator": "npm:^1.1.8"
-    "@radix-ui/react-slot": "npm:^1.2.4"
-    "@radix-ui/react-tabs": "npm:^1.1.13"
-    "@radix-ui/react-tooltip": "npm:^1.2.8"
-    "@tailwindcss/vite": "npm:^4.0.0"
-    "@tanstack/react-query": "npm:^5.62.0"
-    "@tanstack/react-query-devtools": "npm:^5.62.0"
-    "@tanstack/react-router": "npm:^1.93.0"
-    "@tanstack/react-router-devtools": "npm:^1.93.0"
-    "@tanstack/router-plugin": "npm:^1.93.0"
-    "@types/react": "npm:^19.0.0"
-    "@types/react-dom": "npm:^19.0.0"
-    "@vitejs/plugin-react": "npm:^4.3.4"
-    class-variance-authority: "npm:^0.7.1"
-    clsx: "npm:^2.1.1"
-    date-fns: "npm:^4.1.0"
-    lucide-react: "npm:^0.563.0"
-    next-themes: "npm:^0.4.6"
-    overlay-kit: "npm:^1.8.6"
-    react: "npm:^19.0.0"
-    react-dom: "npm:^19.0.0"
-    react-hook-form: "npm:^7.71.1"
-    sonner: "npm:^2.0.7"
-    tailwind-merge: "npm:^2.6.0"
-    tailwindcss: "npm:^4.0.0"
-    tw-animate-css: "npm:^1.2.5"
-    typescript: "npm:^5.7.0"
-    vite: "npm:^6.0.0"
-    zod: "npm:^4.3.6"
-    zustand: "npm:^5.0.3"
-  languageName: unknown
-  linkType: soft
-
-"@churchpastor/app@workspace:apps/church-pastor/app":
-  version: 0.0.0-use.local
-  resolution: "@churchpastor/app@workspace:apps/church-pastor/app"
-  dependencies:
-    "@babel/core": "npm:^7.28.5"
-    "@dexical/expo-store-signing": "npm:^1.0.14"
-    "@expo/vector-icons": "npm:^15.0.3"
-    "@gorhom/bottom-sheet": "npm:^5.2.8"
-    "@hey-api/client-fetch": "npm:^0.10.0"
-    "@packages/api": "workspace:*"
-    "@react-native-async-storage/async-storage": "npm:2.2.0"
-    "@react-native-community/datetimepicker": "npm:^8.6.0"
-    "@react-native-community/slider": "npm:^5.1.1"
-    "@react-navigation/bottom-tabs": "npm:^7.4.0"
-    "@react-navigation/elements": "npm:^2.6.3"
-    "@react-navigation/native": "npm:^7.1.8"
-    "@react-navigation/native-stack": "npm:^7.9.0"
-    "@storybook/addon-ondevice-actions": "npm:^10.1.11"
-    "@storybook/addon-ondevice-controls": "npm:^10.1.11"
-    "@storybook/react-native": "npm:^10.1.11"
-    "@tanstack/react-query": "npm:^5.90.19"
-    "@types/react": "npm:~19.1.0"
-    babel-loader: "npm:^8.4.1"
-    dotenv: "npm:^17.2.3"
-    eslint: "npm:^9.25.0"
-    eslint-config-expo: "npm:~10.0.0"
-    expo: "npm:~54.0.30"
-    expo-constants: "npm:~18.0.13"
-    expo-dev-client: "npm:~6.0.20"
-    expo-font: "npm:~14.0.10"
-    expo-haptics: "npm:~15.0.8"
-    expo-image: "npm:~3.0.11"
-    expo-linear-gradient: "npm:^15.0.8"
-    expo-linking: "npm:~8.0.11"
-    expo-splash-screen: "npm:~31.0.13"
-    expo-status-bar: "npm:~3.0.9"
-    expo-symbols: "npm:~1.0.8"
-    expo-system-ui: "npm:~6.0.9"
-    expo-updates: "npm:~29.0.16"
-    expo-web-browser: "npm:~15.0.10"
-    jest: "npm:^29.7.0"
-    lucide-react-native: "npm:^0.562.0"
-    react: "npm:19.1.0"
-    react-dom: "npm:19.1.0"
-    react-native: "npm:0.81.5"
-    react-native-edge-to-edge: "npm:^1.7.0"
-    react-native-gesture-handler: "npm:~2.28.0"
-    react-native-keyboard-controller: "npm:^1.20.6"
-    react-native-nitro-modules: "npm:^0.33.2"
-    react-native-reanimated: "npm:~4.1.1"
-    react-native-safe-area-context: "npm:^5.6.2"
-    react-native-screens: "npm:~4.16.0"
-    react-native-svg: "npm:^15.15.1"
-    react-native-unistyles: "npm:^3.0.21"
-    react-native-web: "npm:~0.21.0"
-    react-native-webview: "npm:13.15.0"
-    react-native-worklets: "npm:0.5.1"
-    react-native-youtube-iframe: "npm:^2.4.1"
-    storybook: "npm:^10.1.11"
-    typescript: "npm:~5.9.2"
-  languageName: unknown
-  linkType: soft
-
-"@churchpastor/backend@workspace:apps/church-pastor/backend":
-  version: 0.0.0-use.local
-  resolution: "@churchpastor/backend@workspace:apps/church-pastor/backend"
-  dependencies:
-    "@anthropic-ai/sdk": "npm:^0.39.0"
-    "@churchpastor/prisma": "workspace:*"
-    "@google/genai": "npm:^1.34.0"
-    "@hey-api/openapi-ts": "npm:^0.90.4"
-    "@langchain/openai": "npm:^1.2.0"
-    "@nestjs/bullmq": "npm:^11.0.4"
-    "@nestjs/cli": "npm:^11.0.0"
-    "@nestjs/common": "npm:^11.0.1"
-    "@nestjs/config": "npm:^4.0.2"
-    "@nestjs/core": "npm:^11.0.1"
-    "@nestjs/jwt": "npm:^11.0.1"
-    "@nestjs/mapped-types": "npm:^2.1.0"
-    "@nestjs/passport": "npm:^11.0.5"
-    "@nestjs/platform-express": "npm:^11.0.1"
-    "@nestjs/schematics": "npm:^11.0.0"
-    "@nestjs/swagger": "npm:^11.2.3"
-    "@nestjs/testing": "npm:^11.0.1"
-    "@packages/eslint-config": "workspace:*"
-    "@packages/typescript-config": "workspace:*"
-    "@prisma/adapter-better-sqlite3": "npm:^7.0.0"
-    "@prisma/adapter-pg": "npm:^7.0.0"
-    "@sentry/nestjs": "npm:^10.38.0"
-    "@types/bcrypt": "npm:^6.0.0"
-    "@types/better-sqlite3": "npm:^7.6.12"
-    "@types/cookie-parser": "npm:^1.4.10"
-    "@types/express": "npm:^5.0.0"
-    "@types/jest": "npm:^30.0.0"
-    "@types/ms": "npm:^2.1.0"
-    "@types/multer": "npm:^2.0.0"
-    "@types/node": "npm:^22.19.1"
-    "@types/passport-jwt": "npm:^4.0.1"
-    "@types/passport-local": "npm:^1.0.38"
-    "@types/pg": "npm:^8.15.6"
-    "@types/supertest": "npm:^6.0.2"
-    bcrypt: "npm:^6.0.0"
-    better-sqlite3: "npm:^11.8.1"
-    bullmq: "npm:^5.67.2"
-    class-transformer: "npm:^0.5.1"
-    class-validator: "npm:^0.14.2"
-    cookie-parser: "npm:^1.4.7"
-    date-fns: "npm:^4.1.0"
-    dotenv: "npm:^17.2.3"
-    eslint: "npm:9.39.1"
-    googleapis: "npm:^171.0.0"
-    image-size: "npm:^1.2.1"
-    ioredis: "npm:^5.9.2"
-    jest: "npm:^30.0.0"
-    langchain: "npm:^1.2.3"
-    ms: "npm:^2.1.3"
-    openai: "npm:^6.16.0"
-    passport: "npm:^0.7.0"
-    passport-jwt: "npm:^4.0.1"
-    passport-local: "npm:^1.0.0"
-    pg: "npm:^8.16.3"
-    reflect-metadata: "npm:^0.2.2"
-    rxjs: "npm:^7.8.1"
-    source-map-support: "npm:^0.5.21"
-    supertest: "npm:^7.0.0"
-    ts-jest: "npm:^29.2.5"
-    ts-node: "npm:^10.9.2"
-    tsx: "npm:^4.21.0"
-    typescript: "npm:5.9.2"
-    zod: "npm:^4.1.13"
-  languageName: unknown
-  linkType: soft
-
-"@churchpastor/prisma@workspace:*, @churchpastor/prisma@workspace:apps/church-pastor/prisma":
-  version: 0.0.0-use.local
-  resolution: "@churchpastor/prisma@workspace:apps/church-pastor/prisma"
-  dependencies:
-    "@prisma/client": "npm:^7.3.0"
-    prisma: "npm:^7.3.0"
-    tsx: "npm:^4.21.0"
-  languageName: unknown
-  linkType: soft
 
 "@colors/colors@npm:1.5.0":
   version: 1.5.0
@@ -4097,24 +4136,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@keyword-metrix/web@workspace:apps/keyword-metrix/web":
-  version: 0.0.0-use.local
-  resolution: "@keyword-metrix/web@workspace:apps/keyword-metrix/web"
-  dependencies:
-    "@tailwindcss/postcss": "npm:^4"
-    "@types/node": "npm:^20"
-    "@types/react": "npm:^19"
-    "@types/react-dom": "npm:^19"
-    eslint: "npm:^9"
-    eslint-config-next: "npm:16.1.6"
-    next: "npm:16.1.6"
-    react: "npm:19.2.3"
-    react-dom: "npm:19.2.3"
-    tailwindcss: "npm:^4"
-    typescript: "npm:^5"
-  languageName: unknown
-  linkType: soft
-
 "@langchain/langgraph-checkpoint@npm:^1.0.0":
   version: 1.0.0
   resolution: "@langchain/langgraph-checkpoint@npm:1.0.0"
@@ -5173,15 +5194,6 @@ __metadata:
   checksum: 10c0/1774930abdad57a716662a3feffe8a7aca8e4494303356f04c3e958fddcdb1df29d464ca91db890e0501728b4fb6c4b578f3ecb83004bcdc9d7e81b739d24459
   languageName: node
   linkType: hard
-
-"@packages/api@workspace:*, @packages/api@workspace:apps/church-pastor/api":
-  version: 0.0.0-use.local
-  resolution: "@packages/api@workspace:apps/church-pastor/api"
-  dependencies:
-    "@hey-api/openapi-ts": "npm:^0.90.4"
-    tsx: "npm:^4.21.0"
-  languageName: unknown
-  linkType: soft
 
 "@packages/eslint-config@workspace:*, @packages/eslint-config@workspace:packages/eslint-config":
   version: 0.0.0-use.local
@@ -10828,36 +10840,6 @@ __metadata:
   checksum: 10c0/d8391dd412338442b3de0d3a488aa9327f8bcf74b62b8723d6bd0b85c4084d50b731320e0a7c710edb1d44de75969995d2784b80e4c13b004a6c7a0db4c6e793
   languageName: node
   linkType: hard
-
-"chat-web@workspace:apps/church-pastor/chat-web":
-  version: 0.0.0-use.local
-  resolution: "chat-web@workspace:apps/church-pastor/chat-web"
-  dependencies:
-    "@churchpastor/prisma": "workspace:*"
-    "@prisma/adapter-pg": "npm:^7.4.1"
-    "@tailwindcss/postcss": "npm:^4"
-    "@types/node": "npm:^20"
-    "@types/pg": "npm:^8"
-    "@types/react": "npm:^19"
-    "@types/react-dom": "npm:^19"
-    class-variance-authority: "npm:^0.7.1"
-    clsx: "npm:^2.1.1"
-    dotenv: "npm:^17.3.1"
-    eslint: "npm:^9"
-    eslint-config-next: "npm:16.1.6"
-    lucide-react: "npm:^0.575.0"
-    next: "npm:16.1.6"
-    pg: "npm:^8.18.0"
-    radix-ui: "npm:^1.4.3"
-    react: "npm:19.2.3"
-    react-dom: "npm:19.2.3"
-    shadcn: "npm:^3.8.5"
-    tailwind-merge: "npm:^3.5.0"
-    tailwindcss: "npm:^4"
-    tw-animate-css: "npm:^1.4.0"
-    typescript: "npm:^5"
-  languageName: unknown
-  linkType: soft
 
 "check-error@npm:^2.1.1":
   version: 2.1.3

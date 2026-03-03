@@ -27,5 +27,5 @@ yarn zx templates/admin/create.mjs apps/<project>/admin --force
 
 ## 의존성 참고
 
-- `@packages/api` 워크스페이스 패키지를 사용합니다.
+- `@apps/api` 워크스페이스 패키지를 사용합니다.
 - 새로운 프로젝트에서 API 패키지 이름이 다르면 `source/package.json`과 `source/src/shared/api/client.ts` import를 함께 수정하세요.

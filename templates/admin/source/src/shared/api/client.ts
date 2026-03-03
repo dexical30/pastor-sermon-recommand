@@ -1,6 +1,6 @@
 import { useAuthStore } from "@/application/store/auth-store";
-import type { Auth } from "@packages/api/client";
-import { client } from "@packages/api/client.gen";
+import type { Auth } from "@apps/api/client";
+import { client } from "@apps/api/client.gen";
 import { config as adminConfig } from "@/shared/config";
 
 client.setConfig({
